@@ -32,6 +32,7 @@
 - [Prestataires de services](https://www.rdvmaker.io/pour-qui/prestataires-de-services/)
 
 ## Comparatifs
+- [RDV Maker ou GoHighLevel](https://www.rdvmaker.io/comparatif/rdv-maker-vs-gohighlevel/)
 - [RDV Maker ou Calendly](https://www.rdvmaker.io/comparatif/rdv-maker-vs-calendly/)
 - [RDV Maker ou Brevo](https://www.rdvmaker.io/comparatif/rdv-maker-vs-brevo/)
 - [RDV Maker ou ActiveCampaign](https://www.rdvmaker.io/comparatif/rdv-maker-vs-activecampaign/)
