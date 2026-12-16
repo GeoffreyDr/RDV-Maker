@@ -35,6 +35,17 @@
 - [Formateurs](https://www.rdvmaker.io/pour-qui/formateurs/)
 - [Prestataires de services](https://www.rdvmaker.io/pour-qui/prestataires-de-services/)
 
+## Blog (guides)
+- [Ton agenda se remplit pendant que tu travailles : comment fonctionne RDV Maker](https://www.rdvmaker.io/blog/rdv-maker-systeme-rendez-vous-cle-en-main/) : Ce que contient RDV Maker dès l’ouverture du compte, comment un prospect devient client étape par étape, et pour qui l’outil est fait. Le guide complet.
+- [CRM : la mémoire qui t’empêche de perdre des clients](https://www.rdvmaker.io/blog/crm-definition-independant/) : Qu’est-ce qu’un CRM, à quoi il sert concrètement quand on travaille seul ou en petite équipe, et comment choisir le bon sans s’y perdre.
+- [Fini les lapins : 7 leviers contre les rendez-vous non honorés](https://www.rdvmaker.io/blog/reduire-rendez-vous-non-honores/) : Pourquoi tes clients oublient leurs rendez-vous, et les 7 leviers concrets pour les faire baisser : rappels SMS et email, acompte, politique d’annulation, reprogrammation.
+- [Logiciel de rendez-vous : les 10 questions à poser avant de t’abonner](https://www.rdvmaker.io/blog/choisir-logiciel-prise-de-rendez-vous/) : Les 10 critères qui comptent vraiment pour choisir un logiciel de prise de rendez-vous en ligne quand on est indépendant, agence ou TPE, et les pièges à éviter.
+- [8 abonnements ou un seul ? Le vrai calcul de ta pile d’outils](https://www.rdvmaker.io/blog/outil-tout-en-un-ou-outils-separes/) : Agenda, emailing, CRM, tunnels, devis, signature : combien coûte vraiment une pile d’outils séparés pour un indépendant, comparé à un outil tout-en-un. Prix sourcés.
+- [Relancer sans harceler : la méthode et les messages qui font répondre](https://www.rdvmaker.io/blog/relancer-un-prospect-sans-etre-lourd/) : Quand relancer un prospect, combien de fois, par quel canal et avec quels mots. La méthode complète, avec des modèles de messages prêts à adapter.
+- [Plus d’avis Google sans supplier tes clients : la méthode en 5 étapes](https://www.rdvmaker.io/blog/obtenir-plus-avis-google/) : Pourquoi tes clients satisfaits ne laissent pas d’avis, et la méthode en 5 étapes pour en obtenir plus, dans les règles de Google : moment, message, lien direct, relance, réponse.
+- [Où en est ce prospect ? Le pipeline qui répond en 3 secondes](https://www.rdvmaker.io/blog/pipeline-commercial-suivi-prospects/) : Qu’est-ce qu’un pipeline commercial, quelles étapes choisir quand on est indépendant ou en petite équipe, et comment l’utiliser chaque semaine pour vendre plus.
+- [7 automatisations qui te rendent tes soirées](https://www.rdvmaker.io/blog/automatisations-independant/) : Les 7 automatisations à mettre en place en priorité quand on est indépendant, agence ou TPE : confirmation, rappels, relances, bienvenue, avis, réactivation, notifications.
+
 ## Comparatifs
 - [RDV Maker ou Calendly](https://www.rdvmaker.io/comparatif/rdv-maker-vs-calendly/)
 - [RDV Maker ou Brevo](https://www.rdvmaker.io/comparatif/rdv-maker-vs-brevo/)
