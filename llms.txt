@@ -23,6 +23,9 @@
 - [Paiements, devis et contrats](https://www.rdvmaker.io/fonctionnalites/paiements-devis-contrats/) : Rendez-vous payants, devis et contrats signés en ligne.
 - [Avis clients](https://www.rdvmaker.io/fonctionnalites/avis-clients/) : Des avis 5 étoiles qui arrivent tout seuls.
 - [Site et pages de vente](https://www.rdvmaker.io/fonctionnalites/site-et-tunnels/) : Ton site, tes landing pages et ton blog, sans développeur.
+- [Espace de formation](https://www.rdvmaker.io/fonctionnalites/espace-de-formation/) : Héberge tes formations en ligne, avec ta marque.
+- [Communauté](https://www.rdvmaker.io/fonctionnalites/communaute/) : Rassemble tes clients et tes élèves dans ton propre espace.
+- [Formulaires et quiz](https://www.rdvmaker.io/fonctionnalites/formulaires-et-quiz/) : Qualifie tes prospects avant même le premier échange.
 - [Réseaux sociaux](https://www.rdvmaker.io/fonctionnalites/reseaux-sociaux/) : Planifie tes posts et lance tes publicités depuis RDV Maker.
 - [Application mobile](https://www.rdvmaker.io/fonctionnalites/application-mobile/) : Tout RDV Maker, dans ta poche.
 
@@ -33,7 +36,6 @@
 - [Prestataires de services](https://www.rdvmaker.io/pour-qui/prestataires-de-services/)
 
 ## Comparatifs
-- [RDV Maker ou GoHighLevel](https://www.rdvmaker.io/comparatif/rdv-maker-vs-gohighlevel/)
 - [RDV Maker ou Calendly](https://www.rdvmaker.io/comparatif/rdv-maker-vs-calendly/)
 - [RDV Maker ou Brevo](https://www.rdvmaker.io/comparatif/rdv-maker-vs-brevo/)
 - [RDV Maker ou ActiveCampaign](https://www.rdvmaker.io/comparatif/rdv-maker-vs-activecampaign/)
@@ -46,3 +48,4 @@
 - [RDV Maker ou Systeme.io](https://www.rdvmaker.io/comparatif/rdv-maker-vs-systeme-io/)
 - [RDV Maker et Axonaut](https://www.rdvmaker.io/comparatif/rdv-maker-et-axonaut/)
 - [RDV Maker et Sellsy](https://www.rdvmaker.io/comparatif/rdv-maker-et-sellsy/)
+- [RDV Maker ou GoHighLevel](https://www.rdvmaker.io/comparatif/rdv-maker-vs-gohighlevel/)
