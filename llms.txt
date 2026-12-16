@@ -1,0 +1,46 @@
+# RDV Maker
+
+> RDV Maker est un logiciel français tout-en-un pour les indépendants et les entreprises de service dont l'activité repose sur des rendez-vous (coachs, consultants, formateurs, prestataires). Il réunit prise de rendez-vous en ligne, rappels email et SMS, CRM, automatisations, paiements, devis et factures, demandes d'avis, site et application mobile. Chaque compte est livré avec un tunnel prêt à l'emploi : landing pages, 35 emails et messages, 11 automatisations.
+
+- Tarif : 97 € TTC par mois ou 970 € TTC par an, tout inclus (contacts, utilisateurs et rendez-vous illimités).
+- Essai gratuit de 15 jours ; satisfait ou remboursé pendant 30 jours.
+- Plus de 1 750 rendez-vous générés pour les clients, 95 % de présence aux rendez-vous.
+- Support humain en français. Éditeur : Sinensis Consulting, 15 rue des Halles, 75001 Paris. Contact : contact@rdvmaker.io.
+
+## Pages principales
+- [Accueil](https://www.rdvmaker.io/)
+- [Tarif](https://www.rdvmaker.io/tarifs/)
+- [Fonctionnalités](https://www.rdvmaker.io/fonctionnalites/)
+- [Témoignages clients](https://www.rdvmaker.io/temoignages/)
+- [Mise en place sur mesure](https://www.rdvmaker.io/accompagnement/)
+- [Contact et démonstration](https://www.rdvmaker.io/contact/)
+
+## Fonctionnalités
+- [Prise de rendez-vous](https://www.rdvmaker.io/fonctionnalites/prise-de-rendez-vous/) : Ton agenda en ligne, rempli sans aller-retour de messages.
+- [CRM et suivi client](https://www.rdvmaker.io/fonctionnalites/crm/) : Chaque contact, chaque échange, au même endroit.
+- [Emails et SMS automatisés](https://www.rdvmaker.io/fonctionnalites/emails-sms-automatises/) : 35 messages déjà écrits, 11 automatisations déjà branchées.
+- [Paiements, devis et factures](https://www.rdvmaker.io/fonctionnalites/paiements-devis-factures/) : Encaisse en ligne et facture sans changer d’outil.
+- [Avis clients](https://www.rdvmaker.io/fonctionnalites/avis-clients/) : Des avis 5 étoiles qui arrivent tout seuls.
+- [Site et pages de vente](https://www.rdvmaker.io/fonctionnalites/site-et-tunnels/) : Ton site, tes landing pages et ton blog, sans développeur.
+- [Réseaux sociaux](https://www.rdvmaker.io/fonctionnalites/reseaux-sociaux/) : Planifie tes posts et lance tes publicités depuis RDV Maker.
+- [Application mobile](https://www.rdvmaker.io/fonctionnalites/application-mobile/) : Ton activité dans ta poche, où que tu sois.
+
+## Pour qui
+- [Coachs](https://www.rdvmaker.io/pour-qui/coachs/)
+- [Consultants](https://www.rdvmaker.io/pour-qui/consultants/)
+- [Formateurs](https://www.rdvmaker.io/pour-qui/formateurs/)
+- [Prestataires de services](https://www.rdvmaker.io/pour-qui/prestataires-de-services/)
+
+## Comparatifs
+- [RDV Maker ou Calendly](https://www.rdvmaker.io/comparatif/rdv-maker-vs-calendly/)
+- [RDV Maker ou Brevo](https://www.rdvmaker.io/comparatif/rdv-maker-vs-brevo/)
+- [RDV Maker ou ActiveCampaign](https://www.rdvmaker.io/comparatif/rdv-maker-vs-activecampaign/)
+- [RDV Maker ou Mailchimp](https://www.rdvmaker.io/comparatif/rdv-maker-vs-mailchimp/)
+- [RDV Maker ou HubSpot](https://www.rdvmaker.io/comparatif/rdv-maker-vs-hubspot/)
+- [RDV Maker ou Pipedrive](https://www.rdvmaker.io/comparatif/rdv-maker-vs-pipedrive/)
+- [RDV Maker ou Kajabi](https://www.rdvmaker.io/comparatif/rdv-maker-vs-kajabi/)
+- [RDV Maker ou Learnybox](https://www.rdvmaker.io/comparatif/rdv-maker-vs-learnybox/)
+- [RDV Maker ou ClickFunnels](https://www.rdvmaker.io/comparatif/rdv-maker-vs-clickfunnels/)
+- [RDV Maker ou Systeme.io](https://www.rdvmaker.io/comparatif/rdv-maker-vs-systeme-io/)
+- [RDV Maker et Axonaut](https://www.rdvmaker.io/comparatif/rdv-maker-et-axonaut/)
+- [RDV Maker et Sellsy](https://www.rdvmaker.io/comparatif/rdv-maker-et-sellsy/)
