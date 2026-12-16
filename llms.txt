@@ -24,7 +24,7 @@
 - [Avis clients](https://www.rdvmaker.io/fonctionnalites/avis-clients/) : Des avis 5 étoiles qui arrivent tout seuls.
 - [Site et pages de vente](https://www.rdvmaker.io/fonctionnalites/site-et-tunnels/) : Ton site, tes landing pages et ton blog, sans développeur.
 - [Réseaux sociaux](https://www.rdvmaker.io/fonctionnalites/reseaux-sociaux/) : Planifie tes posts et lance tes publicités depuis RDV Maker.
-- [Application mobile](https://www.rdvmaker.io/fonctionnalites/application-mobile/) : Ton activité dans ta poche, où que tu sois.
+- [Application mobile](https://www.rdvmaker.io/fonctionnalites/application-mobile/) : Tout RDV Maker, dans ta poche.
 
 ## Pour qui
 - [Coachs](https://www.rdvmaker.io/pour-qui/coachs/)
