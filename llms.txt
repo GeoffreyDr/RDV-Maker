@@ -16,6 +16,7 @@
 - [Contact et démonstration](https://www.rdvmaker.io/contact/)
 
 ## Fonctionnalités
+- [Intelligence artificielle](https://www.rdvmaker.io/fonctionnalites/intelligence-artificielle/) : Des agents IA qui répondent, qualifient et prennent rendez-vous pour toi.
 - [Prise de rendez-vous](https://www.rdvmaker.io/fonctionnalites/prise-de-rendez-vous/) : Ton agenda en ligne, rempli sans aller-retour de messages.
 - [CRM et suivi client](https://www.rdvmaker.io/fonctionnalites/crm/) : Chaque contact, chaque échange, au même endroit.
 - [Emails et SMS automatisés](https://www.rdvmaker.io/fonctionnalites/emails-sms-automatises/) : 35 messages déjà écrits, 11 automatisations déjà branchées.
