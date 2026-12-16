@@ -6,3 +6,5 @@
 /on-genere-tes-rdv                /accompagnement/      301
 # Ancienne page de vente RDV Academy (jamais vraiment exploitée) : remplacée par /rdv-academy/
 /remplis-ton-agenda-clients       /rdv-academy/         301
+# Page fonctionnalité renommée le 16/12/2026 (factures → contrats)
+/fonctionnalites/paiements-devis-factures/  /fonctionnalites/paiements-devis-contrats/  301

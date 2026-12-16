@@ -1,6 +1,6 @@
 # RDV Maker
 
-> RDV Maker est un logiciel français tout-en-un pour les indépendants et les entreprises de service dont l'activité repose sur des rendez-vous (coachs, consultants, formateurs, prestataires). Il réunit prise de rendez-vous en ligne, rappels email et SMS, CRM, automatisations, paiements, devis et factures, demandes d'avis, site et application mobile. Chaque compte est livré avec un tunnel prêt à l'emploi : landing pages, 35 emails et messages, 11 automatisations.
+> RDV Maker est un logiciel français tout-en-un pour les indépendants et les entreprises de service dont l'activité repose sur des rendez-vous (coachs, consultants, formateurs, prestataires). Il réunit prise de rendez-vous en ligne, rappels email et SMS, CRM, automatisations, paiements, devis et contrats signés en ligne, demandes d'avis, site et application mobile. Chaque compte est livré avec un tunnel prêt à l'emploi : landing pages, 35 emails et messages, 11 automatisations.
 
 - Tarif : 97 € TTC par mois ou 970 € TTC par an, tout inclus (contacts, utilisateurs et rendez-vous illimités).
 - Essai gratuit de 15 jours ; satisfait ou remboursé pendant 30 jours.
@@ -20,7 +20,7 @@
 - [Prise de rendez-vous](https://www.rdvmaker.io/fonctionnalites/prise-de-rendez-vous/) : Ton agenda en ligne, rempli sans aller-retour de messages.
 - [CRM et suivi client](https://www.rdvmaker.io/fonctionnalites/crm/) : Chaque contact, chaque échange, au même endroit.
 - [Emails et SMS automatisés](https://www.rdvmaker.io/fonctionnalites/emails-sms-automatises/) : 35 messages déjà écrits, 11 automatisations déjà branchées.
-- [Paiements, devis et factures](https://www.rdvmaker.io/fonctionnalites/paiements-devis-factures/) : Encaisse en ligne et facture sans changer d’outil.
+- [Paiements, devis et contrats](https://www.rdvmaker.io/fonctionnalites/paiements-devis-contrats/) : Rendez-vous payants, devis et contrats signés en ligne.
 - [Avis clients](https://www.rdvmaker.io/fonctionnalites/avis-clients/) : Des avis 5 étoiles qui arrivent tout seuls.
 - [Site et pages de vente](https://www.rdvmaker.io/fonctionnalites/site-et-tunnels/) : Ton site, tes landing pages et ton blog, sans développeur.
 - [Réseaux sociaux](https://www.rdvmaker.io/fonctionnalites/reseaux-sociaux/) : Planifie tes posts et lance tes publicités depuis RDV Maker.
