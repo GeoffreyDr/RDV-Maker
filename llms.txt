@@ -5,7 +5,7 @@
 - Tarif : 97 € TTC par mois ou 970 € TTC par an, tout inclus (contacts, utilisateurs et rendez-vous illimités).
 - Essai gratuit de 15 jours ; satisfait ou remboursé pendant 30 jours.
 - Plus de 1 750 rendez-vous générés pour les clients, 95 % de présence aux rendez-vous.
-- Support humain en français. Éditeur : Sinensis Consulting, 15 rue des Halles, 75001 Paris. Contact : contact@rdvmaker.io.
+- Support dans l'outil (section Support du compte) : assistant IA 24/7 et réponse humaine en français sous 48 h. Éditeur : Sinensis Consulting, 15 rue des Halles, 75001 Paris. Contact : contact@rdvmaker.io.
 
 ## Pages principales
 - [Accueil](https://www.rdvmaker.io/)
