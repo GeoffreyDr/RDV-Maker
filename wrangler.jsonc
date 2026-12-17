@@ -3,10 +3,11 @@
   "name": "rdvmaker",
   "compatibility_date": "2025-06-01",
   "workers_dev": true,
-  // À activer le jour de la bascule (voir MIGRATION.md, étape 6). Avant : tester sur l'adresse de préproduction.
-  // "routes": [{ "pattern": "www.rdvmaker.io", "custom_domain": true }],
-  // Étape 1 (17/12) : test sur l'adresse workers.dev, en attendant l'activation de la zone rdvmaker.io
-  "routes": [{ "pattern": "nouveau.rdvmaker.io", "custom_domain": true }],
+  // Bascule du 17/12/2026 : www.rdvmaker.io servi par ce Worker. nouveau.rdvmaker.io gardé quelques semaines (à retirer avec HSTS).
+  "routes": [
+    { "pattern": "www.rdvmaker.io", "custom_domain": true },
+    { "pattern": "nouveau.rdvmaker.io", "custom_domain": true }
+  ],
   "main": "worker/index.js",
   "observability": { "enabled": true },
   "vars": {
