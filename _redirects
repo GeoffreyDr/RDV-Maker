@@ -8,3 +8,5 @@
 /remplis-ton-agenda-clients       /rdv-academy/         301
 # Page fonctionnalité renommée le 16/12/2026 (factures → contrats)
 /fonctionnalites/paiements-devis-factures/  /fonctionnalites/paiements-devis-contrats/  301
+# Ancien tunnel de démo remplacé par la page /demo/ du site (17/12/2026)
+/ta-demonstration-rdvmaker        /demo/                301
