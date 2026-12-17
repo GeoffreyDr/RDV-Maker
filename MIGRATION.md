@@ -1,5 +1,16 @@
 # Migration de www.rdvmaker.io
 
+## État : bascule faite le 17/12/2026 (≈ 19:15–20:15)
+
+- Zone `rdvmaker.io` active chez Cloudflare (serveurs de noms changés chez IONOS), 74 enregistrements importés, tous en DNS uniquement sauf l'apex.
+- `www.rdvmaker.io` servi par le Worker `rdvmaker` (dépôt GeoffreyDr/RDV-Maker, branche `site-source`, commit `be3006a`). `nouveau.rdvmaker.io` gardé quelques semaines.
+- Les 34 produits de la plateforme sur `www` déplacés vers `pages.rdvmaker.io` : 31 tunnels, 2 sites (RDV Maker, Support RDV Maker), 1 boutique (LinkTree). Chemins conservés ; seuls quelques chemins « racine » de tunnels ont été renommés par la plateforme pour conflit, sans effet sur les pages.
+- Apex `rdvmaker.io` : A 192.0.2.1 proxifié + règle de redirection 301 vers `https://www.rdvmaker.io/${1}` (chaîne de requête conservée).
+- Vérifié : pages du site 200, anciennes adresses 301, tunnels et bons de commande 200 via `www` (dont `/finalise-ton-inscription-4317-4689`, `/support`, `/pack-pubs-premium`), page inconnue 404, apex redirigé.
+- Lien Support de l'interface client : `www.rdvmaker.io/support` répond toujours (relais) — rien à changer.
+- `www.rdvmaker.io` est laissé dans les domaines de la plateforme pour un retour arrière rapide ; à retirer dans quelques semaines.
+- Reste : paiement de test sur un bon de commande (Geoffrey), sitemap dans Search Console, suppression du tunnel « TEST migration », HSTS (tâche du 18/01/2027).
+
 Objectif : le nouveau site remplace la page d'accueil actuelle, **sans casser** les tunnels, bons de commande et pages créés dans l'éditeur de tunnels de la plateforme, qui doivent rester accessibles à la même adresse `www.rdvmaker.io/...` et continuer à se gérer dans l'éditeur.
 
 ## Le choix : www reste l'adresse principale, la plateforme passe en coulisses
