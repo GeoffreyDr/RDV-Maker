@@ -13,7 +13,7 @@ const used = Object.keys(testimonialTags).filter((k) => testimonials.some((t) =>
 ---
 <Base title="Témoignages et avis clients" description="Les avis Google des indépendants qui utilisent RDV Maker : prise de rendez-vous, CRM, automatisations, support. Note de 5,0 sur 5." crumbs={[{ name: 'Témoignages', href: '/temoignages/' }]}>
   <PageHero kicker="Témoignages" title="Ils ont arrêté de jongler entre cinq outils." lead="Ces avis ont été publiés sur Google par des clients de RDV Maker. Nous les reproduisons tels quels." center>
-    <div class="mt-8 flex justify-center">
+    <div class="mt-8 flex sm:justify-center">
       {links.googleReviews ? <a href={links.googleReviews} rel="noopener"><img src={media.googleBadge} alt="Note de 5,0 sur 5 sur Google" width="180" height="29" class="h-7 w-auto" /></a> : <img src={media.googleBadge} alt="Note de 5,0 sur 5 sur Google" width="180" height="29" class="h-7 w-auto" />}
     </div>
   </PageHero>
@@ -27,7 +27,7 @@ const used = Object.keys(testimonialTags).filter((k) => testimonials.some((t) =>
   <section class="pb-20">
     <div class="wrap">
       <h2 class="h-section mb-8">Leurs avis Google</h2>
-      <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer les témoignages">
+      <div class="m-chips flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer les témoignages">
         <button type="button" class="chip aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white" aria-pressed="true" data-filter="all">Tous</button>
         {used.map((k) => <button type="button" class="chip aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white" aria-pressed="false" data-filter={k}>{testimonialTags[k]}</button>)}
       </div>

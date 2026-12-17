@@ -42,16 +42,16 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <!-- HERO -->
   <section class="relative overflow-hidden">
     <div class="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
-    <div class="wrap relative pt-10 pb-12 text-center lg:pt-14">
-      <p class="kicker justify-center"><Icon name="video" size={16} /> Démonstration · 30 min · offerte</p>
-      <h1 class="h-page mx-auto max-w-4xl">Réserve ta démo, et vois RDV Maker tourner sur ton activité.</h1>
-      <p class="lead mx-auto mt-6 max-w-2xl">30 minutes en visio pour comprendre ce que l’outil change pour toi, poser toutes tes questions et repartir avec un plan clair.</p>
-      <ul class="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8">
+    <div class="wrap relative pt-10 pb-12 sm:text-center lg:pt-14">
+      <p class="kicker sm:justify-center"><Icon name="video" size={16} /> Démonstration · 30 min · offerte</p>
+      <h1 class="h-page max-w-4xl sm:mx-auto">Réserve ta démo, et vois RDV Maker tourner sur ton activité.</h1>
+      <p class="lead mt-6 max-w-2xl sm:mx-auto">30 minutes en visio pour comprendre ce que l’outil change pour toi, poser toutes tes questions et repartir avec un plan clair.</p>
+      <ul class="mx-auto mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap sm:justify-center sm:gap-x-8">
         <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Une démo sur ton cas</li>
         <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Avec Geoffrey, le fondateur</li>
         <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Sans engagement</li>
       </ul>
-      <div class="mt-8 flex items-center justify-center gap-4">
+      <div class="mt-8 flex items-center gap-4 sm:justify-center">
         <img src={media.geoffreyPortrait} alt="Geoffrey Drouhard, fondateur de RDV Maker" width="56" height="56" class="size-14 rounded-full object-cover ring-4 ring-peach" loading="eager" />
         <div class="text-left">
           <p class="font-semibold">Geoffrey Drouhard</p>
@@ -76,9 +76,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <!-- DÉROULÉ -->
   <section class="section bg-band">
     <div class="wrap">
-      <p class="kicker justify-center text-center"><Icon name="clock" size={16} /> Le déroulé</p>
-      <h2 class="h-section text-center">30 minutes, quatre temps.</h2>
-      <p class="lead mx-auto mt-4 max-w-2xl text-center">Tu sais à l’avance comment on utilise ce temps ensemble. Pas de blabla, pas de surprise.</p>
+      <p class="kicker sm:justify-center sm:text-center"><Icon name="clock" size={16} /> Le déroulé</p>
+      <h2 class="h-section sm:text-center">30 minutes, quatre temps.</h2>
+      <p class="lead mx-auto mt-4 max-w-2xl sm:text-center">Tu sais à l’avance comment on utilise ce temps ensemble. Pas de blabla, pas de surprise.</p>
       <ol class="relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {timeline.map((s, i) => (
           <li class="card relative flex flex-col">
@@ -101,8 +101,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <!-- CE QUE JE PEUX TE MONTRER -->
   <section class="section">
     <div class="wrap">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="kicker justify-center"><Icon name="play" size={16} /> En direct pendant la démo</p>
+      <div class="mx-auto max-w-2xl sm:text-center">
+        <p class="kicker sm:justify-center"><Icon name="play" size={16} /> En direct pendant la démo</p>
         <h2 class="h-section">Ce que je peux te montrer.</h2>
         <p class="lead mt-4">On choisit ensemble ce qui compte pour toi. Voici ce qu’on regarde le plus souvent.</p>
       </div>
@@ -123,7 +123,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <!-- TU REPARS AVEC -->
   <section class="section bg-peach-50">
     <div class="wrap">
-      <h2 class="h-section text-center">Tu repars avec…</h2>
+      <h2 class="h-section sm:text-center">Tu repars avec…</h2>
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {takeaways.map((t, i) => (
           <div class="card text-center">
@@ -143,8 +143,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <!-- TÉMOIGNAGES -->
   <section class="section">
     <div class="wrap">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="kicker justify-center"><Icon name="star" size={16} /> Avis Google</p>
+      <div class="mx-auto max-w-2xl sm:text-center">
+        <p class="kicker sm:justify-center"><Icon name="star" size={16} /> Avis Google</p>
         <h2 class="h-section">Ce qu’en disent nos clients.</h2>
       </div>
       <div class="mt-12 grid gap-5 md:grid-cols-3">

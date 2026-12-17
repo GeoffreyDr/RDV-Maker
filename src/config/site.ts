@@ -125,7 +125,7 @@ export const company = {
   email: 'contact@rdvmaker.io',
   phone: '06 44 60 58 94',
   phoneIntl: '+33644605894',
-  hours: 'Du lundi au vendredi, de 9 h à 18 h',
+  hours: 'Du lundi au vendredi, de 9\u00a0h à 18\u00a0h',
   responseTime: '48 heures',
   /** Le support client passe UNIQUEMENT par la section Support du compte RDV Maker (formulaire), jamais par email. */
   supportChannel: 'la section Support de ton compte RDV Maker',

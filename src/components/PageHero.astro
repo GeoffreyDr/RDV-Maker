@@ -4,10 +4,10 @@ const { kicker, title, lead, center = false } = Astro.props;
 ---
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
-  <div class:list={['wrap relative pt-10 pb-14 sm:pt-14 sm:pb-20', center && 'text-center']}>
+  <div class:list={['wrap relative pt-10 pb-14 sm:pt-14 sm:pb-20', center && 'sm:text-center']}>
     {kicker && <p class="kicker">{kicker}</p>}
-    <h1 class:list={['h-page max-w-4xl', center && 'mx-auto']}>{title}</h1>
-    {lead && <p class:list={['lead mt-6 max-w-2xl', center && 'mx-auto']}>{lead}</p>}
+    <h1 class:list={['h-page max-w-4xl', center && 'sm:mx-auto']}>{title}</h1>
+    {lead && <p class:list={['lead mt-6 max-w-2xl', center && 'sm:mx-auto']}>{lead}</p>}
     <slot />
   </div>
 </section>

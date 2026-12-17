@@ -109,7 +109,7 @@ const steps = [
   <!-- PROBLÈME / SOLUTION -->
   <section class="section">
     <div class="wrap">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto max-w-3xl sm:text-center">
         <h2 class="h-section">Trois abonnements, des semaines de technique, et zéro rendez-vous ?</h2>
         <p class="lead mt-5">C’est le parcours classique quand on lance ou relance son activité. Il existe un chemin plus court.</p>
       </div>
@@ -125,11 +125,11 @@ const steps = [
           <p class="mt-6 border-t border-ok/30 pt-5 font-semibold">Résultat : un seul outil, des rendez-vous en quelques heures.</p>
         </div>
       </div>
-      <div class="mx-auto mt-20 max-w-3xl text-center">
+      <div class="mx-auto mt-20 max-w-3xl sm:text-center">
         <h3 class="font-display text-2xl font-bold sm:text-3xl">Elles ont fait le choix du chemin court.</h3>
         <p class="lead mt-4">Trois utilisatrices racontent ce qui a changé dans leur activité.</p>
       </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-10 grid gap-6 md:grid-cols-3">
         {videoTestimonials.map((v) => <VideoCard {...v} />)}
       </div>
     </div>
@@ -154,7 +154,7 @@ const steps = [
   <!-- 3 ÉTAPES -->
   <section class="section">
     <div class="wrap">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto max-w-3xl sm:text-center">
         <h2 class="h-section">Démarre en trois étapes.</h2>
         <p class="lead mt-5">Que tu lances ton activité ou que tu veuilles la développer, tu offres à tes prospects une expérience impeccable dès le premier contact.</p>
       </div>
@@ -182,11 +182,13 @@ const steps = [
       </div>
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
-          <a href={`/fonctionnalites/${f.slug}/`} class="group card flex flex-col transition hover:-translate-y-1 hover:border-brand">
-            <span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={f.icon} size={24} /></span>
-            <h3 class="mt-5 text-lg">{f.name}</h3>
-            <p class="mt-2 flex-1 text-[15px] text-muted">{f.short}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">Découvrir <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+          <a href={`/fonctionnalites/${f.slug}/`} class="group card flex gap-4 transition hover:-translate-y-1 hover:border-brand max-sm:p-5 sm:flex-col sm:gap-0">
+            <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-peach text-brand-700 sm:size-12"><Icon name={f.icon} size={24} /></span>
+            <span class="flex flex-1 flex-col">
+              <h3 class="text-lg sm:mt-5">{f.name}</h3>
+              <p class="mt-1 flex-1 text-[15px] text-muted sm:mt-2">{f.short}</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 sm:mt-4">Découvrir <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+            </span>
           </a>
         ))}
       </div>
@@ -197,11 +199,11 @@ const steps = [
   <!-- AVIS (2e bloc) -->
   <section class="section">
     <div class="wrap">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="kicker justify-center"><Icon name="star" size={16} /> 5/5 sur Google</p>
+      <div class="mx-auto max-w-3xl sm:text-center">
+        <p class="kicker sm:justify-center"><Icon name="star" size={16} /> 5/5 sur Google</p>
         <h2 class="h-section">Ils ont démarré avant toi.</h2>
       </div>
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3">
         {reviewsB.map((t) => <TestimonialCard t={t} />)}
       </div>
     </div>
@@ -232,14 +234,14 @@ const steps = [
   <!-- TÉMOIGNAGES -->
   <section class="section" id="temoignages">
     <div class="wrap">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto max-w-3xl sm:text-center">
         <h2 class="h-section">Ce qu’en disent nos clients</h2>
         <p class="lead mt-4">Des avis publiés sur Google par des indépendants qui utilisent RDV Maker au quotidien.</p>
       </div>
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3">
         {reviewsA.map((t) => <TestimonialCard t={t} />)}
       </div>
-      <p class="mt-10 text-center"><a href={links.googleReviews} target="_blank" rel="noopener" class="btn-secondary">Voir tous les avis sur Google</a></p>
+      <p class="mt-8 text-center sm:mt-10"><a href={links.googleReviews} target="_blank" rel="noopener" class="btn-secondary">Voir tous les avis sur Google</a></p>
     </div>
   </section>
 

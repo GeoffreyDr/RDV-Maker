@@ -56,8 +56,8 @@ const schema = [
       <div class="card">
         <p class="font-semibold">Ce que RDV Maker remplace</p>
         <ul class="mt-4 grid gap-3 sm:grid-cols-2">{stack.map((s) => <li class="flex gap-2"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" />{s}</li>)}</ul>
-        <div class="mt-6 flex items-center justify-between rounded-2xl bg-brand px-5 py-4 font-display text-lg font-bold">
-          <span>RDV Maker, tout inclus</span><span>{euro(pricing.monthly)} / mois</span>
+        <div class="mt-6 flex items-center justify-between rounded-2xl bg-brand gap-3 px-5 py-4 font-display text-base sm:text-lg font-bold">
+          <span>RDV Maker, tout inclus</span><span class="shrink-0 whitespace-nowrap">{euro(pricing.monthly)} / mois</span>
         </div>
       </div>
     </div>

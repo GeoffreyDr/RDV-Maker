@@ -8,8 +8,8 @@ import { company, links, trialHref } from '../config/site';
 const year = new Date().getFullYear();
 ---
 <footer class="bg-band text-band-muted">
-  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-    <div>
+  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+    <div class="col-span-2 lg:col-span-1">
       <Logo class="h-7 w-auto logo-band" />
       <p class="mt-5 max-w-xs text-[15px]">L’outil tout-en-un pour obtenir, gérer et fidéliser tes clients, sans t’éparpiller entre cinq logiciels.</p>
       <a href={trialHref()} class="btn-primary mt-6 min-h-11 px-5 py-2.5 text-[15px]" data-track="cta_trial_click" data-loc="footer" data-pass>Essai gratuit 15 jours</a>
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
         <li><a href={links.login} class="hover:text-band">Connexion</a></li>
       </ul>
     </div>
-    <div>
+    <div class="col-span-2 sm:col-span-1">
       <h2 class="mb-4 text-base text-band">Contact</h2>
       <ul class="space-y-3 text-[15px]">
         <li class="flex gap-2"><Icon name="mail" size={18} class="mt-0.5 shrink-0" /><a href="/contact/#ecrire" data-contact class="hover:text-band">M’écrire</a></li>

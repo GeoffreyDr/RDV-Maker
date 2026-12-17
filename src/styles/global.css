@@ -61,6 +61,33 @@
 @utility btn-lg { @apply min-h-14 px-8 text-lg; }
 @media (max-width: 400px) { .btn, .btn-primary, .btn-secondary { white-space: normal; text-align: center; } .btn-lg { padding-inline: 1.25rem; font-size: 1rem; } }
 .wrap.grid > *, .grid > * { min-width: 0; }
+/* Mobile : les titres « équilibrés » laissaient des lignes courtes au milieu de l'écran.
+   Sous 640 px, ils remplissent toute la largeur ; seule la dernière ligne est soignée. */
+@media (max-width: 639px) {
+  h1, h2, h3, h4 { text-wrap: pretty; }
+  .h-display { font-size: 1.95rem; line-height: 1.1; }
+  .h-page { font-size: 2rem; line-height: 1.1; }
+  .h-section { font-size: 1.7rem; line-height: 1.15; }
+  .lead { font-size: 1.0625rem; }
+  .card { border-radius: 1.25rem; }
+}
+/* Carrousel horizontal sur mobile (avis, vidéos) : une carte et l'amorce de la suivante.
+   CSS hors couche pour passer devant l'utilitaire « grid » de Tailwind. */
+@media (max-width: 767px) {
+  .m-rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -1.25rem; padding: 0.25rem 1.25rem 0.75rem; scroll-padding-inline: 1.25rem; }
+  .m-rail > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .m-rail::-webkit-scrollbar { display: none; }
+}
+@media (min-width: 640px) and (max-width: 767px) { .m-rail { margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; } .m-rail > * { flex-basis: 70%; } }
+/* Rangée de filtres qui défile sur mobile au lieu de s'empiler sur 5 lignes. */
+@media (max-width: 639px) {
+  .m-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: 0.25rem; }
+  .m-chips > * { flex-shrink: 0; }
+  .m-chips::-webkit-scrollbar { display: none; }
+}
+
 @utility card { @apply rounded-3xl border border-line bg-white p-6 sm:p-8; }
 @utility chip { @apply inline-flex items-center rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; }
 @utility shot { @apply overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_60px_-30px_rgba(60,30,0,.35)]; }
