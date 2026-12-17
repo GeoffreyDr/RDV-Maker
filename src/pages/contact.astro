@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company, links } from '../config/site';
+---
+<Base title="Contact et démonstration" description={`Réserve une démonstration de RDV Maker ou écris-nous. Réponse sous ${company.responseTime}. ${company.email}, ${company.phone}.`} crumbs={[{ name: 'Contact', href: '/contact/' }]}>
+  <PageHero kicker="Contact" title="Parlons de ton activité." lead={`Réserve une démo de 30 minutes pour voir RDV Maker en action sur ton cas, ou envoie-nous un message.`} />
+  <section class="pb-20">
+    <div class="wrap grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+      <div class="card p-0 sm:p-0" id="demo">
+        <div class="border-b border-line p-6 sm:p-8">
+          <h2 class="text-2xl">Réserver une démonstration</h2>
+          <p class="mt-2 text-muted">Choisis le créneau qui t’arrange.</p>
+        </div>
+        <iframe src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_1734370000000" allow="payment" title="Calendrier de réservation d’une démonstration RDV Maker" scrolling="no" class="block min-h-[760px] w-full overflow-hidden border-0"></iframe>
+        <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+        <p class="p-4 text-center text-sm text-muted">Le calendrier ne s’affiche pas ? <a href={links.demoCalendar} class="font-medium text-brand-700 underline" data-track="cta_demo_click" data-loc="contact_fallback" data-pass>Ouvre-le dans un nouvel onglet</a>.</p>
+      </div>
+      <div class="space-y-6">
+        <div class="card border-brand bg-peach-50">
+          <p class="flex items-center gap-2 font-semibold"><Icon name="chat" size={20} class="text-brand-700" /> Déjà client ?</p>
+          <p class="mt-3 text-muted">Pour une question sur ton compte, passe par la section Support de RDV Maker.</p>
+          <p class="mt-3 text-muted">L’assistant IA t’y répond tout de suite, et le formulaire m’arrive directement : je te réponds sous {company.responseTime}.</p>
+        </div>
+        <div class="card" id="message">
+          <span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name="mail" size={22} /></span>
+          <h2 class="mt-5 text-2xl">M’écrire</h2>
+          <p class="mt-3 text-muted">Une question avant de te lancer ?</p>
+          <p class="mt-2 text-muted">Écris-moi, je te réponds personnellement sous {company.responseTime}.</p>
+          <a href="#ecrire" data-contact class="btn-primary mt-6 w-full">Écrire un message <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="card bg-peach-50">
+          <ul class="space-y-4">
+            <li class="flex gap-3"><Icon name="mail" size={20} class="mt-0.5 shrink-0 text-brand-700" /><a href={`mailto:${company.email}`} class="font-medium">{company.email}</a></li>
+            <li class="flex gap-3"><Icon name="phone" size={20} class="mt-0.5 shrink-0 text-brand-700" /><a href={`tel:${company.phoneIntl}`} class="font-medium">{company.phone}</a></li>
+            <li class="flex gap-3"><Icon name="clock" size={20} class="mt-0.5 shrink-0 text-brand-700" />{company.hours}</li>
+            <li class="flex gap-3"><Icon name="pin" size={20} class="mt-0.5 shrink-0 text-brand-700" />{company.address}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+

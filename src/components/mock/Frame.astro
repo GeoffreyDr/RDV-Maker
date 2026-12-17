@@ -1,0 +1,12 @@
+---
+/* Cadre commun des illustrations produit : fenêtre d'application aux couleurs RDV Maker. */
+interface Props { title: string; label: string }
+const { title, label } = Astro.props;
+---
+<div class="anim mx-auto w-full max-w-xl overflow-hidden rounded-[28px] border border-line bg-white text-ink shadow-[0_30px_60px_-30px_rgba(60,30,0,.45)]" role="img" aria-label={label}>
+  <div class="flex items-center gap-2 border-b border-line bg-peach-50 px-5 py-3">
+    <span class="size-2.5 rounded-full bg-ink/15"></span><span class="size-2.5 rounded-full bg-ink/15"></span><span class="size-2.5 rounded-full bg-ink/15"></span>
+    <span class="ml-2 text-sm font-semibold">{title}</span>
+  </div>
+  <div class="p-5"><slot /></div>
+</div>

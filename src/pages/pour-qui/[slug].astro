@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import TestimonialCard from '../../components/TestimonialCard.astro';
+import { personas, type Persona } from '../../data/personas';
+import { weeks } from '../../data/personasExtra';
+import { featureBySlug } from '../../data/features';
+import { testimonials } from '../../data/people';
+import { trialHref, links, pricing } from '../../config/site';
+
+export function getStaticPaths() { return personas.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Persona };
+const idx = personas.findIndex((x) => x.slug === p.slug);
+const quotes = [testimonials[idx % testimonials.length], testimonials[(idx + 3) % testimonials.length]];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) }];
+---
+<Base title={p.metaTitle} description={p.metaDescription} crumbs={[{ name: 'Pour qui', href: '/pour-qui/' }, { name: p.plural, href: `/pour-qui/${p.slug}/` }]} schema={schema}>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative pt-10 pb-16 sm:pt-14">
+      <p class="kicker">RDV Maker pour les {p.plural.toLowerCase()}</p>
+      <h1 class="h-page max-w-4xl">{p.h1}</h1>
+      <p class="lead mt-6 max-w-2xl">{p.intro}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={trialHref()} class="btn-primary btn-lg" data-track="cta_trial_click" data-loc={`persona_${p.slug}`} data-pass>Essayer gratuitement <Icon name="arrow" size={20} /></a>
+        <a href={links.demo} class="btn-secondary btn-lg" data-track="cta_demo_click" data-loc={`persona_${p.slug}`} data-pass>Réserver une démo</a>
+      </div>
+      <p class="mt-4 text-sm text-muted">{pricing.trialDays} jours d’essai gratuit. Sans engagement.</p>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">Une semaine avec RDV Maker</h2>
+      <p class="lead mt-4 max-w-2xl">Un exemple de ce que le système fait pour toi, pendant que tu travailles.</p>
+      <ol class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {(weeks[p.slug] || []).map((w) => <li class="card p-6"><p class="font-display text-sm font-bold text-brand-700">{w.when}</p><p class="mt-2">{w.what}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-band">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl !text-band">Ce qui te freine aujourd’hui</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {p.pains.map((x) => <div class="rounded-3xl bg-band-card p-7"><Icon name="x" size={22} class="text-brand" /><h3 class="mt-4 text-lg !text-band">{x.title}</h3><p class="mt-2 text-band-muted">{x.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">Comment RDV Maker t’aide</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {p.answers.map((a) => { const f = featureBySlug(a.feature); return (
+          <a href={`/fonctionnalites/${f.slug}/`} class="group card flex gap-5 hover:border-brand">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={f.icon} size={22} /></span>
+            <span><span class="block text-lg font-semibold">{f.name}</span><span class="mt-1 block text-muted">{a.text}</span></span>
+          </a>
+        ); })}
+      </div>
+      <div class="mt-12 rounded-[32px] border-2 border-brand bg-peach-50 p-8 sm:p-10">
+        <h2 class="text-2xl">Déjà prêt dans ton compte</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">{p.ready.map((r) => <li class="flex gap-3"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <h2 class="h-section text-center">Ils utilisent RDV Maker</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">{quotes.map((t) => <TestimonialCard t={t} />)}</div>
+    </div>
+  </section>
+
+  <Faq items={p.faq} />
+  <CtaBand loc={`persona_${p.slug}_final`} />
+</Base>

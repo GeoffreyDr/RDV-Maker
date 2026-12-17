@@ -1,0 +1,87 @@
+---
+/* Bannière de consentement conforme aux recommandations CNIL :
+   « Tout refuser » aussi visible que « Tout accepter », choix par finalité,
+   aucun script de mesure ou de publicité avant consentement. Choix conservé 6 mois. */
+---
+<div id="consent" class="fixed inset-x-3 bottom-3 z-[60] hidden md:inset-x-auto md:right-5 md:bottom-5 md:w-[420px]" role="dialog" aria-modal="false" aria-labelledby="consent-title">
+  <div class="rounded-3xl border border-line bg-white p-5 shadow-[0_30px_60px_-20px_rgba(60,30,0,.35)]">
+    <h2 id="consent-title" class="text-lg">Tes cookies, ton choix</h2>
+    <p class="mt-2 text-[15px] text-muted">On utilise des cookies pour mesurer l’audience du site et la performance de nos publicités. Rien n’est déposé sans ton accord. <a href="/cookies/" class="font-medium text-brand-700 underline">En savoir plus</a></p>
+    <div id="consent-prefs" class="mt-4 hidden space-y-3 rounded-2xl bg-peach-50 p-4 text-[15px]">
+      <label class="flex items-start gap-3"><input type="checkbox" checked disabled class="mt-1 size-4 accent-[#c45f00]" /> <span><strong>Essentiels</strong><br /><span class="text-muted">Mémorisent ton choix. Toujours actifs.</span></span></label>
+      <label class="flex items-start gap-3"><input type="checkbox" id="c-analytics" class="mt-1 size-4 accent-[#c45f00]" /> <span><strong>Mesure d’audience</strong><br /><span class="text-muted">Google Analytics : pages vues, parcours.</span></span></label>
+      <label class="flex items-start gap-3"><input type="checkbox" id="c-ads" class="mt-1 size-4 accent-[#c45f00]" /> <span><strong>Publicité</strong><br /><span class="text-muted">Pixel Meta : mesure de nos campagnes Facebook et Instagram.</span></span></label>
+    </div>
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <button type="button" class="btn-secondary min-h-11 px-4 py-2 text-[15px]" data-consent="refuse">Tout refuser</button>
+      <button type="button" class="btn-secondary min-h-11 border-ink/30 px-4 py-2 text-[15px]" data-consent="accept">Tout accepter</button>
+      <button type="button" class="col-span-2 py-1 text-sm font-medium text-muted underline hover:text-ink" data-consent="custom">Personnaliser</button>
+      <button type="button" class="btn-primary col-span-2 hidden min-h-11 px-4 py-2 text-[15px]" data-consent="save">Enregistrer mes choix</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Consent = { analytics: boolean; ads: boolean; ts: number };
+  const KEY = 'rdvm-consent';
+  const SIX_MONTHS = 1000 * 60 * 60 * 24 * 182;
+  const box = document.getElementById('consent')!;
+  const prefs = document.getElementById('consent-prefs')!;
+  const a = document.getElementById('c-analytics') as HTMLInputElement;
+  const ad = document.getElementById('c-ads') as HTMLInputElement;
+  const save = box.querySelector<HTMLButtonElement>('[data-consent="save"]')!;
+  const cfg = (window as any).__RDVM || {};
+
+  const read = (): Consent | null => {
+    try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); return c && Date.now() - c.ts < SIX_MONTHS ? c : null; } catch { return null; }
+  };
+  const loadScript = (src: string) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+
+  let loaded = { analytics: false, ads: false };
+  const apply = (c: Consent) => {
+    const w = window as any;
+    if (c.analytics && cfg.ga4 && !loaded.analytics) {
+      loaded.analytics = true;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('js', new Date());
+      w.gtag('config', cfg.ga4, { anonymize_ip: true });
+      loadScript(`https://www.googletagmanager.com/gtag/js?id=${cfg.ga4}`);
+    }
+    if (c.ads && cfg.pixel && !loaded.ads) {
+      loaded.ads = true;
+      const n: any = (w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
+      if (!w._fbq) w._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      loadScript('https://connect.facebook.net/fr_FR/fbevents.js');
+      w.fbq('init', cfg.pixel);
+      w.fbq('track', 'PageView');
+    }
+  };
+  const store = (c: Consent) => {
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+    box.classList.add('hidden');
+    apply(c);
+  };
+  const show = (withPrefs = false) => {
+    const c = read();
+    a.checked = !!c?.analytics; ad.checked = !!c?.ads;
+    prefs.classList.toggle('hidden', !withPrefs);
+    save.classList.toggle('hidden', !withPrefs);
+    box.classList.remove('hidden');
+  };
+
+  box.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]');
+    if (!t) return;
+    const v = t.dataset.consent;
+    if (v === 'accept') store({ analytics: true, ads: true, ts: Date.now() });
+    if (v === 'refuse') store({ analytics: false, ads: false, ts: Date.now() });
+    if (v === 'custom') { prefs.classList.remove('hidden'); save.classList.remove('hidden'); }
+    if (v === 'save') store({ analytics: a.checked, ads: ad.checked, ts: Date.now() });
+  });
+  document.querySelectorAll('[data-open-consent]').forEach((b) => b.addEventListener('click', () => show(true)));
+
+  const existing = read();
+  if (existing) apply(existing); else show(false);
+</script>

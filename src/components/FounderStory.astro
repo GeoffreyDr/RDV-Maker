@@ -1,0 +1,48 @@
+---
+/* « Qui est derrière RDV Maker » : Geoffrey, son parcours, et ce qu'il a réellement construit. */
+import Icon from './Icon.astro';
+import { media } from '../data/media';
+import { proof, links } from '../config/site';
+interface Props { full?: boolean; portrait?: boolean }
+const { full = false, portrait = false } = Astro.props;
+const photo = portrait ? { src: media.geoffreyPortrait, w: 700, h: 814 } : { src: media.geoffreyStanding, w: 880, h: 1130 };
+const chips = [`${proof.crmYears} ans de CRM`, `${proof.maltRating} sur Malt, ${proof.maltMissions} missions`, 'Supermalter'];
+---
+<section class:list={["section overflow-hidden", !full && "!pb-10"]} id="fondateur">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+    <div class="relative mx-auto hidden w-full max-w-sm lg:block">
+      <div class="absolute -inset-4 -z-10 rounded-[40px] bg-peach"></div>
+      <img src={photo.src} alt="Geoffrey Drouhard, fondateur de RDV Maker" width={photo.w} height={photo.h} loading="lazy" decoding="async" class="w-full rounded-[32px] object-cover" />
+    </div>
+    <div>
+      <div class="mb-5 flex items-center gap-4 lg:hidden">
+        <img src={media.geoffreyAvatar} alt="Geoffrey Drouhard, fondateur de RDV Maker" width="80" height="80" loading="lazy" decoding="async" class="size-20 shrink-0 rounded-full object-cover ring-4 ring-peach" />
+        <div><p class="font-display text-lg font-bold">Geoffrey Drouhard</p><p class="text-sm text-muted">Fondateur de RDV Maker</p></div>
+      </div>
+      <p class="kicker">Qui est derrière RDV Maker</p>
+      <h2 class="h-section">Je m’appelle Geoffrey. RDV Maker, c’est l’outil que j’aurais voulu avoir.</h2>
+      <div class="mt-6 space-y-4 text-base text-muted sm:text-lg">
+        <p>Je travaille sur des CRM depuis {proof.crmYears} ans : je les configure, je les automatise et je forme les équipes qui s’en servent. Indépendants, formateurs, entreprises de service : j’ai vu passer à peu près tous les outils du marché.</p>
+        <p>J’y retrouvais toujours le même problème. Des logiciels puissants, mais vides au départ, en anglais ou mal traduits, et des indépendants qui y passaient des semaines sans décrocher un seul rendez-vous.</p>
+        <p>Alors je n’ai pas tout réinventé. Je suis parti des meilleurs outils que j’utilisais déjà pour mes clients, et j’en ai fait le système que j’imaginais : <strong class="text-ink">un tunnel de rendez-vous prêt à l’emploi, des messages déjà rédigés, un démarrage rapide en vidéo et un support en français.</strong></p>
+        <p>Et je suis toujours là : quand l’assistant IA ne suffit pas, c’est moi qui te réponds.</p>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {chips.map((c) => <li class="rounded-full bg-peach-50 px-3 py-1.5 text-sm font-semibold text-brand-700">{c}</li>)}
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/fonctionnalites/" class="btn-secondary">Découvrir l’application <Icon name="arrow" size={18} /></a>
+        {!full && <a href="/a-propos/" class="inline-flex items-center gap-1 px-2 font-semibold text-brand-700 hover:underline">Mon histoire <Icon name="arrow" size={16} /></a>}
+        {full && <a href={links.malt} rel="noopener" class="inline-flex items-center gap-1 px-2 font-semibold text-brand-700 hover:underline">Mes avis Malt <Icon name="arrow" size={16} /></a>}
+      </div>
+    </div>
+  </div>
+  {full && (
+    <div class="wrap mt-16">
+      <figure class="overflow-hidden rounded-[32px] border border-line bg-peach-50 p-4 sm:p-6">
+        <img src={media.dashboard} alt="Le tableau de bord de RDV Maker : opportunités, tunnel de vente, tâches" width="1440" height="901" loading="lazy" decoding="async" class="w-full rounded-2xl" />
+        <figcaption class="mt-4 text-sm text-muted">Le tableau de bord de RDV Maker : tes opportunités, ton tunnel et tes tâches du jour.</figcaption>
+      </figure>
+    </div>
+  )}
+</section>

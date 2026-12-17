@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[]; title?: string; id?: string }
+const { items, title = 'Questions fréquentes', id = 'faq' } = Astro.props;
+/* Une phrase par paragraphe, avec un espace entre chaque (règle de Geoffrey). */
+const split = (a: string) => a.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"0-9<])/).filter(Boolean);
+---
+<section class="section" id={id}>
+  <div class="wrap max-w-[860px]">
+    <h2 class="h-section text-center">{title}</h2>
+    <div class="mt-10 divide-y divide-line rounded-3xl border border-line bg-white">
+      {items.map((it) => (
+        <details class="group px-6 py-1 sm:px-8" data-track-faq>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-semibold">
+            {it.q}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-peach text-brand-700 transition group-open:rotate-180"><Icon name="chevron" size={18} /></span>
+          </summary>
+          <div class="space-y-4 pb-6 text-muted">{split(it.a).map((x) => <p set:html={x} />)}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-track-faq]').forEach((d) => d.addEventListener('toggle', () => {
+    const w = window as any;
+    if (d.open && typeof w.gtag === 'function') w.gtag('event', 'faq_open', { question: d.querySelector('summary')?.textContent?.trim() });
+  }));
+</script>

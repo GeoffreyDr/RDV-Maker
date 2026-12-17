@@ -1,0 +1,24 @@
+---
+import Legal from '../components/Legal.astro';
+import { company, site } from '../config/site';
+const host = company.host.name ? `${company.host.name}${company.host.address ? ', ' + company.host.address : ''}${company.host.phone ? ' (' + company.host.phone + ')' : ''}` : 'à compléter';
+---
+<Legal title="Mentions légales" description="Mentions légales du site RDV Maker, édité par Sinensis Consulting." path="/mentions-legales/">
+  <p>Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance en l’économie numérique, il est précisé aux utilisateurs du site RDV Maker l’identité des différents intervenants dans le cadre de sa réalisation et de son suivi.</p>
+  <h2>Édition du site</h2>
+  <p>Le présent site, accessible à l’URL {site.url} (le « Site »), est édité par {company.legalName}, société au capital de {company.capital}, inscrite au {company.rcs}, dont le siège social est situé au {company.address}, représentée par {company.director}, dûment habilité.</p>
+  <p>Numéro individuel de TVA : {company.vat}.</p>
+  <h2>Hébergement</h2>
+  <p>Le Site est hébergé par {host}.</p>
+  <p>Il est diffusé par le réseau de {company.cdn}.</p>
+  <h2>Directeur de la publication</h2>
+  <p>Le directeur de la publication du Site est {company.director}.</p>
+  <h2>Nous contacter</h2>
+  <ul>
+    <li>Par téléphone : <a href={`tel:${company.phoneIntl}`}>{company.phone}</a></li>
+    <li>Par email : <a href={`mailto:${company.email}`}>{company.email}</a></li>
+    <li>Par courrier : {company.legalName}, {company.address}</li>
+  </ul>
+  <h2>Données personnelles</h2>
+  <p>Le traitement de vos données à caractère personnel est régi par notre <a href="/confidentialite/">politique de confidentialité</a>, conformément au Règlement général sur la protection des données 2016/679 du 27 avril 2016 (« RGPD »). L’utilisation des cookies est décrite dans notre <a href="/cookies/">politique de cookies</a>.</p>
+</Legal>

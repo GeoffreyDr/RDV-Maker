@@ -1,0 +1,147 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { features } from '../../data/features';
+import { covers } from '../../components/blog/covers';
+import { media } from '../../data/media';
+import { site, company, trialHref, pricing } from '../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p, all: posts } }));
+}
+const { p, all } = Astro.props;
+const d = p.data;
+const { Content, headings } = await render(p);
+const toc = headings.filter((h) => h.depth === 2);
+const Cover = covers[d.cover];
+const words = (p.body ?? '').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 230));
+const fmt = (x: Date) => x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const updated = d.updatedAt ?? d.publishedAt;
+const feats = d.features.map((s) => features.find((f) => f.slug === s)).filter(Boolean) as typeof features;
+const rel = d.related.map((s) => all.find((x) => x.id === s)).filter(Boolean) as typeof all;
+const url = `${site.url}/blog/${p.id}/`;
+const schema: Record<string, unknown>[] = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, url,
+  mainEntityOfPage: url, inLanguage: 'fr-FR', wordCount: words,
+  datePublished: d.publishedAt.toISOString(), dateModified: updated.toISOString(),
+  author: { '@type': 'Person', name: company.director, url: `${site.url}/a-propos/` },
+  publisher: { '@id': `${site.url}/#organization` },
+  image: new URL(site.defaultOgImage, site.url).href,
+  articleSection: d.category,
+}];
+if (d.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.metaTitle} description={d.description} crumbs={[{ name: 'Ressources', href: '/ressources/' }, { name: 'Blog', href: '/blog/' }, { name: d.title, href: `/blog/${p.id}/` }]} schema={schema}>
+  <article>
+    <div id="read-progress" class="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-brand" aria-hidden="true"></div>
+    <header class="overflow-hidden bg-gradient-to-br from-peach-50 via-white to-[#e6f0fb] pt-10 pb-14 sm:pt-14">
+      <div class="wrap grid max-w-[1200px] items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <a href="/blog/" class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand-700 shadow-sm hover:underline"><Icon name={d.icon} size={15} /> {d.category}</a>
+          <h1 class="h-page mt-5 leading-[1.08]">{d.title}</h1>
+          <p class="mt-5 text-lg text-muted">{d.description}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+            <span class="flex items-center gap-2"><img src={media.geoffreyAvatar} alt="" width="32" height="32" class="size-8 rounded-full object-cover" /> {company.director}</span>
+            <span>Mis à jour le <time datetime={updated.toISOString()}>{fmt(updated)}</time></span>
+            <span class="inline-flex items-center gap-1"><Icon name="clock" size={14} /> {minutes} min de lecture</span>
+          </div>
+        </div>
+        {Cover && <div class="relative"><Cover /></div>}
+      </div>
+    </header>
+
+    <div class="wrap grid max-w-[1200px] gap-12 pt-12 pb-16 lg:grid-cols-[1fr_280px]">
+      <div class="min-w-0 max-w-[760px]">
+        <aside class="rounded-3xl border border-ok/30 bg-ok-50 p-6 sm:p-7" aria-label="En bref">
+          <p class="flex items-center gap-2 font-display text-lg font-bold text-ok-700"><Icon name="zap" size={18} /> En bref</p>
+          <ul class="mt-4 space-y-3">
+            {d.tldr.map((t) => <li class="flex gap-3"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" /><span>{t}</span></li>)}
+          </ul>
+        </aside>
+
+        <details class="mt-8 rounded-3xl border border-line p-5 lg:hidden">
+          <summary class="cursor-pointer font-semibold">Sommaire</summary>
+          <ol class="mt-3 space-y-2 text-[15px]">{toc.map((h) => <li><a href={`#${h.slug}`} class="text-muted hover:text-brand-700">{h.text}</a></li>)}</ol>
+        </details>
+
+        <div class="prose-blog mt-10"><Content /></div>
+
+        {d.sources.length > 0 && (
+          <div class="mt-12 rounded-3xl border border-line p-6 text-sm">
+            <p class="font-semibold">Sources</p>
+            <ul class="mt-3 space-y-2">{d.sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank" class="text-brand-700 underline">{s.label}</a></li>)}</ul>
+          </div>
+        )}
+
+        <div class="mt-12 flex flex-col gap-5 rounded-3xl bg-peach-50 p-6 sm:flex-row sm:items-center sm:p-8">
+          <img src={media.geoffreyAvatar} alt="Geoffrey Drouhard" width="80" height="80" class="size-20 shrink-0 rounded-full object-cover ring-4 ring-white" loading="lazy" />
+          <div>
+            <p class="font-display text-lg font-bold">Écrit par {company.director}</p>
+            <p class="mt-1 text-muted">Plus de 8 ans à mettre en place des CRM et des automatisations pour des indépendants, des agences et des TPE. Fondateur de RDV Maker.</p>
+            <a href="/a-propos/" class="mt-2 inline-block font-semibold text-brand-700 underline">Mon parcours</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-28 space-y-6">
+          <nav aria-label="Sommaire" class="rounded-3xl border border-line p-5">
+            <p class="font-semibold">Sommaire</p>
+            <ol class="mt-3 space-y-2.5 text-[14px] leading-snug">{toc.map((h) => <li><a href={`#${h.slug}`} class="text-muted hover:text-brand-700">{h.text}</a></li>)}</ol>
+          </nav>
+          <div class="rounded-3xl bg-band p-5">
+            <p class="font-display text-lg font-bold text-band">Essaie RDV Maker</p>
+            <p class="mt-2 text-sm text-band-muted">15 jours gratuits, puis {pricing.monthly} € TTC par mois. Sans engagement.</p>
+            <a href={trialHref()} data-track="cta_trial_click" data-loc={`blog_side_${p.id}`} class="btn-primary mt-4 w-full text-sm">Essai gratuit</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {d.faq.length > 0 && <div class="bg-peach-50"><Faq items={d.faq} /></div>}
+
+    {(feats.length > 0 || rel.length > 0) && (
+      <section class="section">
+        <div class="wrap">
+          {feats.length > 0 && (<>
+            <h2 class="mb-6 text-2xl">Les fonctionnalités dont parle cet article</h2>
+            <div class="mb-14 grid gap-5 md:grid-cols-3">
+              {feats.map((f) => (
+                <a href={`/fonctionnalites/${f.slug}/`} class="group card flex items-start gap-4 transition hover:border-brand">
+                  <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={f.icon} size={22} /></span>
+                  <span><span class="block font-display text-lg font-bold">{f.name}</span><span class="mt-1 block text-sm text-muted">{f.short}</span></span>
+                </a>
+              ))}
+            </div>
+          </>)}
+          {rel.length > 0 && (<>
+            <h2 class="mb-6 text-2xl">À lire aussi</h2>
+            <div class="grid gap-5 md:grid-cols-3">
+              {rel.map((r) => (
+                <a href={`/blog/${r.id}/`} class="group card flex flex-col transition hover:border-brand">
+                  <span class="text-sm font-semibold text-brand-700">{r.data.category}</span>
+                  <span class="mt-2 font-display text-lg font-bold leading-snug">{r.data.title}</span>
+                  <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-700">Lire <Icon name="arrow" size={15} class="transition group-hover:translate-x-1" /></span>
+                </a>
+              ))}
+            </div>
+          </>)}
+        </div>
+      </section>
+    )}
+  </article>
+  <CtaBand loc={`blog_${p.id}`} />
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('read-progress'); if (!bar) return;
+      var art = document.querySelector('.prose-blog');
+      function u() { var r = art.getBoundingClientRect(); var t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); bar.style.transform = 'scaleX(' + t + ')'; }
+      addEventListener('scroll', u, { passive: true }); u();
+    })();
+  </script>
+</Base>

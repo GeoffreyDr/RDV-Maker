@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import FounderStory from '../components/FounderStory.astro';
+import Shot from '../components/Shot.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import PriceCard from '../components/PriceCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { features } from '../data/features';
+import MockAI from '../components/MockAI.astro';
+const aiTiles = [
+  { i: 'chat', t: 'Des agents IA sur tes messages', d: 'Chat du site, Facebook, Instagram, SMS : réponse et réservation 24 h/24.' },
+  { i: 'phone', t: 'Un agent vocal', d: 'Il décroche quand tu ne peux pas et prend le rendez-vous.' },
+  { i: 'sparkles', t: 'Un assistant à qui tu parles', d: '« Quels rendez-vous demain ? » : il cherche dans ton compte à ta place.' },
+  { i: 'send', t: 'La rédaction assistée', d: 'Emails, SMS, posts, pages et réponses à tes avis : un premier jet en un clic.' },
+];
+import { testimonials, videoTestimonials } from '../data/people';
+import VideoCard from '../components/VideoCard.astro';
+import { faqGeneral } from '../data/faq';
+import { media } from '../data/media';
+import { site, links, pricing, proof, trialHref } from '../config/site';
+
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const pick = (names: string[]) => names.map((n) => testimonials.find((t) => t.name === n)!).filter(Boolean);
+const reviewsA = pick(['Fanny Dumasdelage', 'Béa Cro', 'Léa Olivier']);
+const reviewsB = pick(['Isabelle', 'Anne Corman', 'Flora Jimenez']);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'RDV Maker',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, iOS, Android',
+    url: site.url,
+    description: site.defaultDescription,
+    offers: [
+      { '@type': 'Offer', name: 'Abonnement mensuel', price: pricing.monthly, priceCurrency: 'EUR', url: `${site.url}/tarifs/` },
+      { '@type': 'Offer', name: 'Abonnement annuel', price: pricing.yearly, priceCurrency: 'EUR', url: `${site.url}/tarifs/` },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqGeneral.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+];
+
+const stats = [
+  { v: proof.appointments, l: 'rendez-vous générés pour nos clients' },
+  { v: proof.attendance, l: 'de présence aux rendez-vous' },
+  { v: proof.features, l: 'fonctionnalités dans un seul outil' },
+  { v: proof.activeAccounts, l: 'comptes clients actifs' },
+];
+const classic = ['Créer une page web de A à Z', 'Configurer un outil de calendrier', 'Rédiger tous les emails', 'Les intégrer dans un troisième outil', 'Configurer les automatisations', 'Tout relier entre eux, puis tester', 'Constater que ça ne marche pas, recommencer'];
+const ours = ['Personnalise quelques textes', 'Partage ta page', 'Tes prospects réservent un créneau', 'Les emails et SMS les préparent', 'Le rendez-vous est gagné d’avance'];
+const ready = [
+  { icon: 'calendar', t: 'Un calendrier prêt à recevoir des rendez-vous' },
+  { icon: 'layout', t: 'Des landing pages pour présenter ton offre' },
+  { icon: 'send', t: `${proof.templates} emails et messages pour réussir tes rendez-vous` },
+  { icon: 'zap', t: `${proof.automations} automatisations pour gérer tes contacts` },
+];
+const steps = [
+  { t: 'Configure ton compte', d: 'Tu personnalises ta machine à rendez-vous dans la journée. Des tutoriels vidéo t’accompagnent à chaque étape.' },
+  { t: 'Obtiens des rendez-vous', d: 'Tu partages ta page. Les prospects réservent, les messages automatiques les préparent et s’assurent de leur présence.' },
+  { t: 'Fidélise tes clients', d: 'Tu suis chacun dans le CRM, tu encaisses en ligne et tu récoltes des avis 5 étoiles, automatiquement.' },
+];
+---
+<Base
+  title="RDV Maker : obtiens des rendez-vous clients, transforme-les en clients"
+  fullTitle
+  description="RDV Maker est l'outil tout-en-un des indépendants pour obtenir des rendez-vous clients : page de réservation, rappels email et SMS, CRM, paiements et avis. Tunnel prêt à l'emploi. Essai gratuit 15 jours."
+  schema={schema}
+>
+  <!-- Essai couleur : bleu ciel pastel sur l’accueil uniquement (16/12, à valider par Geoffrey) -->
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(60%_60%_at_85%_10%,#ffe2bf_0%,transparent_70%),radial-gradient(40%_50%_at_0%_60%,#fff0dd_0%,transparent_70%)]" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24">
+      <div>
+        <p class="kicker"><Icon name="sparkles" size={16} /> Pour les indépendants et les métiers du service</p>
+        <h1 class="h-display">Obtiens des <span class="whitespace-nowrap">rendez-vous</span> clients dès aujourd’hui.</h1>
+        <p class="lead mt-6 max-w-xl">Page de réservation, agenda, emails et SMS automatiques, suivi client : <strong class="text-ink">tout est déjà en place</strong> dans ton compte. Tu personnalises, tu partages, les réservations arrivent.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={trialHref()} class="btn-primary" data-track="cta_trial_click" data-loc="hero" data-pass>Démarrer mon essai gratuit <Icon name="arrow" size={20} /></a>
+          <a href={links.demo} class="btn-secondary" data-track="cta_demo_click" data-loc="hero" data-pass>Réserver une démo</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">{pricing.trialDays} jours d’essai gratuit. Sans engagement.</p>
+        <div class="mt-8 flex items-center gap-4">
+          <div class="flex -space-x-3">
+            {testimonials.filter((t) => t.photo).slice(0, 4).map((t) => <img src={t.photo} alt="" width="44" height="44" class="size-11 rounded-full border-2 border-white object-cover" loading="eager" />)}
+          </div>
+          <img src={media.googleBadge} alt="Note de 5,0 sur 5 sur Google" width="150" height="24" class="h-6 w-auto" loading="eager" />
+        </div>
+      </div>
+      <VideoFacade />
+    </div>
+  </section>
+
+  <!-- PREUVES -->
+  <section class="border-y border-line bg-peach-50">
+    <div class="wrap grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4">
+      {stats.map((s) => (
+        <div class="px-2 text-center">
+          <p class="font-display text-4xl font-extrabold text-ink sm:text-5xl">{s.v}</p>
+          <p class="mx-auto mt-2 max-w-[18ch] text-[15px] text-muted">{s.l}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROBLÈME / SOLUTION -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="h-section">Trois abonnements, des semaines de technique, et zéro rendez-vous ?</h2>
+        <p class="lead mt-5">C’est le parcours classique quand on lance ou relance son activité. Il existe un chemin plus court.</p>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        <div class="card bg-white">
+          <p class="flex items-center gap-3 font-display text-xl font-bold"><span class="grid size-10 place-items-center rounded-full bg-ink/5 text-muted"><Icon name="x" size={20} /></span> L’approche classique</p>
+          <ul class="mt-6 space-y-3">{classic.map((c) => <li class="flex gap-3 text-muted"><Icon name="x" size={18} class="mt-1 shrink-0 text-ink/30" />{c}</li>)}</ul>
+          <p class="mt-6 border-t border-line pt-5 font-semibold">Résultat : des semaines de travail et 0 rendez-vous.</p>
+        </div>
+        <div class="card border-2 border-ok bg-ok-50">
+          <p class="flex items-center gap-3 font-display text-xl font-bold"><span class="grid size-10 place-items-center rounded-full bg-ok text-white"><Icon name="check" size={20} stroke={3} /></span> L’approche RDV Maker</p>
+          <ul class="mt-6 space-y-3">{ours.map((c) => <li class="flex gap-3"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" />{c}</li>)}</ul>
+          <p class="mt-6 border-t border-ok/30 pt-5 font-semibold">Résultat : un seul outil, des rendez-vous en quelques heures.</p>
+        </div>
+      </div>
+      <div class="mx-auto mt-20 max-w-3xl text-center">
+        <h3 class="font-display text-2xl font-bold sm:text-3xl">Elles ont fait le choix du chemin court.</h3>
+        <p class="lead mt-4">Trois utilisatrices racontent ce qui a changé dans leur activité.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {videoTestimonials.map((v) => <VideoCard {...v} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÊT À L'EMPLOI -->
+  <section class="section bg-band">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+      <div>
+        <p class="kicker !text-brand">Ce qui rend RDV Maker unique</p>
+        <h2 class="h-section !text-band">Ton tunnel d’acquisition est déjà construit.</h2>
+        <p class="mt-5 text-lg text-band-muted">En plus de toutes les fonctionnalités, ton compte arrive avec un parcours complet et opérationnel. Fini les nœuds au cerveau : tu es opérationnel(le) le plus vite possible.</p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+          {ready.map((r) => <li class="flex items-start gap-3 rounded-2xl bg-band-card p-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-ink"><Icon name={r.icon} size={20} /></span><span class="text-[15px] text-band-muted">{r.t}</span></li>)}
+        </ul>
+        <a href={trialHref()} class="btn-primary mt-8" data-track="cta_trial_click" data-loc="ready" data-pass>Je déploie mon tunnel <Icon name="arrow" size={18} /></a>
+      </div>
+      <Shot src={media.dashboard} alt="Tableau de bord RDV Maker : opportunités, tunnel de vente et taux de conversion" class="!border-band" />
+    </div>
+  </section>
+
+  <!-- 3 ÉTAPES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="h-section">Démarre en trois étapes.</h2>
+        <p class="lead mt-5">Que tu lances ton activité ou que tu veuilles la développer, tu offres à tes prospects une expérience impeccable dès le premier contact.</p>
+      </div>
+      <ol class="mt-14 grid gap-6 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class="card relative">
+            <span class="grid size-12 place-items-center rounded-2xl bg-brand font-display text-xl font-extrabold">{i + 1}</span>
+            <h3 class="mt-5 text-xl">{s.t}</h3>
+            <p class="mt-2 text-muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50" id="fonctionnalites">
+    <div class="wrap">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="h-section">Tout ce qu’il faut pour obtenir, gérer et fidéliser tes clients.</h2>
+          <p class="lead mt-4">Plus besoin d’empiler cinq logiciels. Chaque outil est relié aux autres.</p>
+          <p class="mt-3 flex items-center gap-2 font-semibold text-ok-700"><Icon name="play" size={18} /> Agenda, automatisations, paiements, site : le Démarrage rapide t’explique tout en vidéo.</p>
+        </div>
+        <a href="/fonctionnalites/" class="btn-secondary shrink-0">Toutes les fonctionnalités</a>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f) => (
+          <a href={`/fonctionnalites/${f.slug}/`} class="group card flex flex-col transition hover:-translate-y-1 hover:border-brand">
+            <span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={f.icon} size={24} /></span>
+            <h3 class="mt-5 text-lg">{f.name}</h3>
+            <p class="mt-2 flex-1 text-[15px] text-muted">{f.short}</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">Découvrir <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- IA -->
+  <!-- AVIS (2e bloc) -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="kicker justify-center"><Icon name="star" size={16} /> 5/5 sur Google</p>
+        <h2 class="h-section">Ils ont démarré avant toi.</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {reviewsB.map((t) => <TestimonialCard t={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FONCTIONNALITÉS -->
+  <section class="section bg-band overflow-hidden">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class="kicker !text-brand">Intelligence artificielle</p>
+        <h2 class="h-section !text-band">Une IA qui répond à tes prospects, même quand tu es en rendez-vous.</h2>
+        <p class="mt-5 text-lg text-band-muted">Un message à 22 h, un appel pendant un rendez-vous : un agent IA répond tout de suite, en français, avec tes informations, et réserve dans ton agenda. Tu reprends la main quand tu veux.</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {aiTiles.map((a) => (
+            <li class="rounded-2xl bg-band-card p-5">
+              <Icon name={a.i} size={22} class="text-brand" />
+              <h3 class="mt-3 text-lg !text-band">{a.t}</h3>
+              <p class="mt-1 text-[15px] text-band-muted">{a.d}</p>
+            </li>
+          ))}
+        </ul>
+        <a href="/fonctionnalites/intelligence-artificielle/" class="btn-primary mt-8">Découvrir l’IA de RDV Maker <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="text-ink"><MockAI /></div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section" id="temoignages">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="h-section">Ce qu’en disent nos clients</h2>
+        <p class="lead mt-4">Des avis publiés sur Google par des indépendants qui utilisent RDV Maker au quotidien.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {reviewsA.map((t) => <TestimonialCard t={t} />)}
+      </div>
+      <p class="mt-10 text-center"><a href={links.googleReviews} target="_blank" rel="noopener" class="btn-secondary">Voir tous les avis sur Google</a></p>
+    </div>
+  </section>
+
+  <!-- TARIF -->
+  <section class="section bg-band" id="tarif">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1fr] [&>*]:min-w-0">
+      <div>
+        <h2 class="h-section !text-band">Un tarif simple, sans surprise.</h2>
+        <p class="mt-5 text-lg text-band-muted">Un seul abonnement, tout inclus : contacts, utilisateurs et rendez-vous illimités. Pas d’option cachée, pas de palier qui grimpe quand ton activité décolle.</p>
+        <ul class="mt-8 space-y-3 text-band-muted">
+          <li class="flex gap-3"><Icon name="shield" size={22} class="shrink-0 text-brand" /> Satisfait ou remboursé pendant {pricing.refundDays} jours</li>
+          <li class="flex gap-3"><Icon name="chat" size={22} class="shrink-0 text-brand" /> Support intégré à ton compte : assistant IA 24 h/24, réponse humaine sous 48 h</li>
+          <li class="flex gap-3"><Icon name="phone" size={22} class="shrink-0 text-brand" /> Application mobile incluse</li>
+        </ul>
+      </div>
+      <PriceCard compact loc="home_pricing" />
+    </div>
+  </section>
+
+  <!-- FONDATEUR -->
+  <FounderStory portrait />
+
+  <section class="pb-16">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 rounded-[32px] bg-peach-50 p-8 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
+        <div class="max-w-2xl">
+          <p class="kicker"><Icon name="wrench" size={16} /> Et si tu préfères déléguer</p>
+          <h2 class="h-section">Pas le temps de tout installer ? Je m’en occupe.</h2>
+          <p class="lead mt-4">Je cartographie ton parcours client, je construis ton système, je le documente et je forme ton équipe. Tu valides le plan, puis le résultat : je me charge du reste.</p>
+        </div>
+        <a href="/accompagnement/" class="btn-primary shrink-0">Découvrir l’accompagnement <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqGeneral} />
+  <CtaBand loc="home_final" />
+</Base>

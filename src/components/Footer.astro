@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { features } from '../data/features';
+import { personas } from '../data/personas';
+import { comparisons } from '../data/comparisons';
+import { company, links, trialHref } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-band text-band-muted">
+  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+    <div>
+      <Logo class="h-7 w-auto logo-band" />
+      <p class="mt-5 max-w-xs text-[15px]">L’outil tout-en-un pour obtenir, gérer et fidéliser tes clients, sans t’éparpiller entre cinq logiciels.</p>
+      <a href={trialHref()} class="btn-primary mt-6 min-h-11 px-5 py-2.5 text-[15px]" data-track="cta_trial_click" data-loc="footer" data-pass>Essai gratuit 15 jours</a>
+    </div>
+    <div>
+      <h2 class="mb-4 text-base text-band">Produit</h2>
+      <ul class="space-y-2.5 text-[15px]">
+        {features.map((f) => <li><a href={`/fonctionnalites/${f.slug}/`} class="hover:text-band">{f.name}</a></li>)}
+        <li><a href="/tarifs/" class="hover:text-band">Tarif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-4 text-base text-band">Pour qui</h2>
+      <ul class="space-y-2.5 text-[15px]">
+        {personas.map((p) => <li><a href={`/pour-qui/${p.slug}/`} class="hover:text-band">{p.plural}</a></li>)}
+      </ul>
+      <h2 class="mb-4 mt-8 text-base text-band">Comparatifs</h2>
+      <ul class="space-y-2.5 text-[15px]">
+        {comparisons.filter((c) => ['Calendly', 'Systeme.io', 'Brevo', 'HubSpot'].includes(c.competitor)).map((c) => <li><a href={`/comparatif/${c.slug}/`} class="hover:text-band">RDV Maker ou {c.competitor}</a></li>)}
+        <li><a href="/comparatif/" class="hover:text-band">Tous les comparatifs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-4 text-base text-band">Ressources</h2>
+      <ul class="space-y-2.5 text-[15px]">
+        <li><a href="/blog/" class="hover:text-band">Blog</a></li>
+        <li><a href="/temoignages/" class="hover:text-band">Témoignages</a></li>
+        <li><a href="/rdv-academy/" class="hover:text-band">RDV Academy</a></li>
+        <li><a href="/accompagnement/" class="hover:text-band">Mise en place sur mesure</a></li>
+        <li><a href="/ambassadeurs/" class="hover:text-band">Deviens ambassadeur</a></li>
+        <li><a href="/a-propos/" class="hover:text-band">À propos</a></li>
+        <li><a href={links.login} class="hover:text-band">Connexion</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-4 text-base text-band">Contact</h2>
+      <ul class="space-y-3 text-[15px]">
+        <li class="flex gap-2"><Icon name="mail" size={18} class="mt-0.5 shrink-0" /><a href="/contact/#ecrire" data-contact class="hover:text-band">M’écrire</a></li>
+        <li class="flex gap-2"><Icon name="phone" size={18} class="mt-0.5 shrink-0" /><a href={`tel:${company.phoneIntl}`} class="hover:text-band">{company.phone}</a></li>
+        <li class="flex gap-2"><Icon name="clock" size={18} class="mt-0.5 shrink-0" />{company.hours}</li>
+        <li class="flex gap-2"><Icon name="pin" size={18} class="mt-0.5 shrink-0" />{company.address}</li>
+        <li><a href="/contact/" class="font-semibold text-brand hover:text-brand-400">Réserver une démo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-band">
+    <div class="wrap flex flex-col gap-4 py-6 text-sm md:flex-row md:items-center md:justify-between">
+      <p>© {year} RDV Maker, édité par {company.legalName}. Tous droits réservés. <span class="text-band-soft">Intégration <a href={links.partnerSite} class="hover:text-band-muted">Go Max Level</a>.</span></p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        <li><a href="/mentions-legales/" class="hover:text-band">Mentions légales</a></li>
+        <li><a href="/cgv/" class="hover:text-band">CGV</a></li>
+        <li><a href="/confidentialite/" class="hover:text-band">Confidentialité</a></li>
+        <li><a href="/cookies/" class="hover:text-band">Cookies</a></li>
+        <li><button type="button" class="hover:text-band" data-open-consent>Gérer mes cookies</button></li>
+      </ul>
+    </div>
+    <p class="wrap pb-8 text-xs leading-relaxed text-band-soft">
+      Ce site ne fait pas partie de Meta Platforms Inc. et n’est en aucune façon affilié à Meta ; son contenu n’a pas été vérifié par Meta. Meta est une marque déposée de Meta Platforms Inc.
+      Ce site ne fait pas non plus partie de TikTok Inc. TikTok est une marque déposée de ByteDance Inc.
+    </p>
+  </div>
+</footer>

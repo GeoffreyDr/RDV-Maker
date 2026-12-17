@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { features } from '../data/features';
+import { personas } from '../data/personas';
+import { comparisons } from '../data/comparisons';
+import { links, trialHref, isPromoLive, promo } from '../config/site';
+
+const resources = [
+  { href: '/blog/', label: 'Le blog', desc: 'Guides concrets : CRM, rendez-vous, relances, IA', icon: 'file' },
+  { href: '/rdv-academy/', label: 'RDV Academy', desc: 'La méthode en 5 piliers pour remplir ton agenda', icon: 'book' },
+  { href: '/accompagnement/', label: 'Mise en place sur mesure', desc: 'Je configure tout pour toi', icon: 'wrench' },
+  { href: '/a-propos/', label: 'Qui est derrière RDV Maker', desc: 'Mon parcours et pourquoi cet outil', icon: 'heart' },
+  { href: '/ambassadeurs/', label: 'Programme ambassadeur', desc: '30 % de commission à vie', icon: 'gift' },
+];
+const path = Astro.url.pathname;
+const active = (p: string) => path.startsWith(p);
+---
+{isPromoLive() && (
+  <div class="bg-ink px-4 py-2 text-center text-sm font-medium text-white">
+    {promo.label} <strong class="text-brand">{promo.code}</strong>
+  </div>
+)}
+<header class="sticky top-0 z-50 border-b border-line/70 bg-white/90 backdrop-blur" data-header>
+  <div class="wrap flex h-[72px] items-center gap-4 xl:gap-6">
+    <a href="/" class="shrink-0" aria-label="RDV Maker, retour à l'accueil"><Logo /></a>
+
+    <nav aria-label="Navigation principale" class="ml-2 hidden flex-1 items-center gap-0.5 lg:flex xl:ml-4 xl:gap-1">
+      <!-- Fonctionnalités : méga-menu -->
+      <div class="relative" data-dd>
+        <a href="/fonctionnalites/" class:list={['flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/fonctionnalites') && 'text-brand-700']} aria-expanded="false" aria-controls="mm-features" data-dd-btn>
+          Fonctionnalités <Icon name="chevron" size={16} class="transition-transform" />
+        </a>
+        <div id="mm-features" class="absolute left-0 top-full hidden w-[760px] xl:w-[960px] pt-3" data-dd-panel>
+          <div class="grid grid-cols-2 xl:grid-cols-3 gap-1 rounded-3xl border border-line bg-white p-3 shadow-[0_30px_60px_-20px_rgba(60,30,0,.25)]">
+            {features.map((f) => (
+              <a href={`/fonctionnalites/${f.slug}/`} class="flex gap-3 rounded-2xl p-3 hover:bg-peach-50">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={f.icon} size={20} /></span>
+                <span><span class="block font-semibold">{f.name}</span><span class="block text-sm text-muted">{f.short}</span></span>
+              </a>
+            ))}
+            <a href="/fonctionnalites/" class="col-span-full mt-1 flex items-center justify-between rounded-2xl bg-peach-50 px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-peach">
+              Voir toutes les fonctionnalités <Icon name="arrow" size={18} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative" data-dd>
+        <a href="/pour-qui/" class:list={['flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/pour-qui') && 'text-brand-700']} aria-expanded="false" aria-controls="mm-personas" data-dd-btn>
+          Pour qui <Icon name="chevron" size={16} class="transition-transform" />
+        </a>
+        <div id="mm-personas" class="absolute left-0 top-full hidden w-72 pt-3" data-dd-panel>
+          <div class="rounded-3xl border border-line bg-white p-2 shadow-[0_30px_60px_-20px_rgba(60,30,0,.25)]">
+            {personas.map((p) => <a href={`/pour-qui/${p.slug}/`} class="block rounded-2xl px-4 py-3 font-medium hover:bg-peach-50">{p.plural}</a>)}
+            <a href="/pour-qui/" class="block rounded-2xl px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-peach-50">Tous les métiers</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/tarifs/" class:list={['whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/tarifs') && 'text-brand-700']}>Tarif</a>
+      <a href="/temoignages/" class:list={['whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/temoignages') && 'text-brand-700']}>Témoignages</a>
+
+      <div class="relative" data-dd>
+        <a href="/ressources/" class:list={['flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/ressources') && 'text-brand-700']} aria-expanded="false" aria-controls="mm-res" data-dd-btn>
+          Ressources <Icon name="chevron" size={16} class="transition-transform" />
+        </a>
+        <div id="mm-res" class="absolute right-0 top-full hidden w-[360px] pt-3" data-dd-panel>
+          <div class="rounded-3xl border border-line bg-white p-2 shadow-[0_30px_60px_-20px_rgba(60,30,0,.25)]">
+            {resources.map((r) => (
+              <a href={r.href} class="flex gap-3 rounded-2xl p-3 hover:bg-peach-50">
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={r.icon} size={18} /></span>
+                <span><span class="block font-semibold">{r.label}</span><span class="block text-sm text-muted">{r.desc}</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <a href="/contact/" class:list={['whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium hover:bg-peach-50 xl:px-3 xl:text-[15px]', active('/contact') && 'text-brand-700']}>Contact</a>
+    </nav>
+
+    <div class="ml-auto hidden items-center gap-3 lg:flex">
+      <a href={links.login} class="flex items-center gap-1.5 rounded-full px-3 py-2 text-[15px] font-medium text-muted hover:text-ink" aria-label="Connexion"><Icon name="login" size={17} /> <span class="hidden xl:inline">Connexion</span></a>
+      <a href={trialHref()} class="btn-primary min-h-11 px-5 py-2.5 text-[15px]" data-track="cta_trial_click" data-loc="header" data-pass>Essai gratuit</a>
+    </div>
+
+    <button type="button" class="ml-auto grid size-11 place-items-center rounded-full border border-line lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-burger>
+      <Icon name="menu" size={22} />
+    </button>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobile-menu" class="fixed inset-x-0 top-[72px] bottom-0 hidden overflow-y-auto bg-white px-5 pb-28 pt-4 lg:hidden" data-mobile>
+    <details class="border-b border-line py-2" open>
+      <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-lg font-semibold">Fonctionnalités <Icon name="chevron" size={18} /></summary>
+      <ul class="pb-3">
+        {features.map((f) => <li><a href={`/fonctionnalites/${f.slug}/`} class="flex items-center gap-3 py-2.5"><Icon name={f.icon} size={18} class="text-brand-700" />{f.name}</a></li>)}
+        <li><a href="/fonctionnalites/" class="block py-2.5 font-semibold text-brand-700">Toutes les fonctionnalités</a></li>
+      </ul>
+    </details>
+    <details class="border-b border-line py-2">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-lg font-semibold">Pour qui <Icon name="chevron" size={18} /></summary>
+      <ul class="pb-3"><li><a href="/pour-qui/" class="block py-2.5 font-semibold text-brand-700">Pour qui est RDV Maker ?</a></li>{personas.map((p) => <li><a href={`/pour-qui/${p.slug}/`} class="block py-2.5">{p.plural}</a></li>)}</ul>
+    </details>
+    <a href="/tarifs/" class="block border-b border-line py-5 text-lg font-semibold">Tarif</a>
+    <a href="/temoignages/" class="block border-b border-line py-5 text-lg font-semibold">Témoignages</a>
+    <details class="border-b border-line py-2">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-lg font-semibold">Ressources <Icon name="chevron" size={18} /></summary>
+      <ul class="pb-3"><li><a href="/ressources/" class="block py-2.5 font-semibold text-brand-700">Toutes les ressources</a></li>{resources.map((r) => <li><a href={r.href} class="block py-2.5">{r.label}</a></li>)}</ul>
+    </details>
+    <a href="/contact/" class="block border-b border-line py-5 text-lg font-semibold">Contact</a>
+    <a href={links.login} class="block py-5 text-lg font-semibold text-muted">Connexion</a>
+    <a href={trialHref()} class="btn-primary btn-lg mt-2 w-full" data-track="cta_trial_click" data-loc="mobile_menu" data-pass>Essai gratuit 15 jours</a>
+  </div>
+</header>
+
+<script>
+  const dds = document.querySelectorAll<HTMLElement>('[data-dd]');
+  const closeAll = (except?: HTMLElement) => dds.forEach((dd) => {
+    if (dd === except) return;
+    dd.querySelector('[data-dd-panel]')?.classList.add('hidden');
+    const b = dd.querySelector('[data-dd-btn]'); b?.setAttribute('aria-expanded', 'false');
+    b?.querySelector('svg')?.classList.remove('rotate-180');
+  });
+  dds.forEach((dd) => {
+    const btn = dd.querySelector<HTMLAnchorElement>('[data-dd-btn]')!;
+    const panel = dd.querySelector<HTMLElement>('[data-dd-panel]')!;
+    const open = (v: boolean) => {
+      panel.classList.toggle('hidden', !v);
+      btn.setAttribute('aria-expanded', String(v));
+      btn.querySelector('svg')?.classList.toggle('rotate-180', v);
+    };
+    btn.addEventListener('click', (e) => {
+      // Ordinateur : le survol ouvre le menu, le clic mène à la page de la rubrique.
+      // Écran tactile : le premier appui ouvre le menu, le second mène à la page.
+      if (matchMedia('(hover: hover)').matches) return;
+      if (btn.getAttribute('aria-expanded') !== 'true') { e.preventDefault(); closeAll(dd); open(true); }
+    });
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); closeAll(dd); open(true); panel.querySelector<HTMLElement>('a')?.focus(); } });
+    let t: number | undefined;
+    dd.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { clearTimeout(t); closeAll(dd); open(true); dd.dataset.hover = '1'; } });
+    dd.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) t = window.setTimeout(() => { open(false); dd.dataset.hover = ''; }, 150); });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-dd]')) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); toggleMobile(false); } });
+
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobile = document.querySelector<HTMLElement>('[data-mobile]');
+  function toggleMobile(v: boolean) {
+    if (!burger || !mobile) return;
+    mobile.classList.toggle('hidden', !v);
+    burger.setAttribute('aria-expanded', String(v));
+    burger.setAttribute('aria-label', v ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.documentElement.style.overflow = v ? 'hidden' : '';
+    document.body.dataset.noSticky = v ? '1' : '';
+  }
+  burger?.addEventListener('click', () => toggleMobile(burger.getAttribute('aria-expanded') !== 'true'));
+</script>

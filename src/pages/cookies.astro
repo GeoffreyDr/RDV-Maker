@@ -1,0 +1,30 @@
+---
+import Legal from '../components/Legal.astro';
+import { company } from '../config/site';
+---
+<Legal title="Politique de cookies" description="Les cookies utilisés sur le site RDV Maker, leur finalité et comment gérer ton consentement." path="/cookies/" updated="décembre 2026">
+  <p>Ce site utilise des cookies et technologies similaires pour fonctionner, mesurer son audience et mesurer la performance de nos publicités. Les cookies de mesure et de publicité ne sont déposés qu’avec votre accord, que vous pouvez donner, refuser ou retirer à tout moment.</p>
+  <h2>1. Qu’est-ce qu’un cookie ?</h2>
+  <p>Un cookie est un petit fichier déposé sur votre appareil lors de la visite d’un site. Il permet de mémoriser des informations, comme vos préférences ou votre parcours sur le site.</p>
+  <h2>2. Cookies utilisés</h2>
+  <h3>a. Essentiels (toujours actifs)</h3>
+  <ul>
+    <li><strong>rdvm-consent</strong> (stockage local) : mémorise vos choix en matière de cookies. Durée : 6 mois.</li>
+    <li><strong>rdvm-utm</strong> (stockage de session) : conserve la source de votre visite pour la transmettre à notre formulaire d’inscription. Supprimé à la fermeture de l’onglet.</li>
+  </ul>
+  <h3>b. Mesure d’audience (soumis à consentement)</h3>
+  <ul>
+    <li><strong>Google Analytics 4</strong> (cookies _ga, _ga_*) : statistiques de fréquentation et de navigation, adresse IP anonymisée. Durée : 13 mois maximum. Éditeur : Google Ireland Ltd.</li>
+  </ul>
+  <h3>c. Publicité (soumis à consentement)</h3>
+  <ul>
+    <li><strong>Pixel Meta</strong> (cookie _fbp) : mesure de l’efficacité de nos publicités Facebook et Instagram. Durée : 3 mois. Éditeur : Meta Platforms Ireland Ltd.</li>
+  </ul>
+  <h3>d. Contenus intégrés</h3>
+  <p>Certaines pages intègrent des contenus tiers : la vidéo de présentation (Wistia), chargée uniquement lorsque vous cliquez sur « lecture », et le calendrier de réservation de démonstration (page Contact). Ces services peuvent déposer leurs propres cookies, régis par leurs politiques respectives.</p>
+  <h2>3. Gérer vos choix</h2>
+  <p>Vous pouvez modifier vos préférences à tout moment en cliquant sur « Gérer mes cookies » en bas de chaque page, ou en supprimant les cookies depuis les réglages de votre navigateur. Refuser les cookies de mesure et de publicité n’empêche pas d’utiliser le site.</p>
+  <p><button type="button" class="btn-secondary" data-open-consent>Gérer mes cookies</button></p>
+  <h2>4. Contact</h2>
+  <p>Pour toute question : <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+</Legal>

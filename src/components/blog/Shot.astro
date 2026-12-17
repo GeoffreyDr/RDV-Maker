@@ -1,0 +1,12 @@
+---
+/* Capture réelle de l'outil ou d'un site client, dans un cadre navigateur. */
+interface Props { src: string; alt: string; url?: string; w: number; h: number }
+const { src, alt, url = 'app.rdvmaker.io', w, h } = Astro.props;
+---
+<div class="mx-auto overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_60px_-30px_rgba(60,30,0,.45)]">
+  <div class="flex items-center gap-2 border-b border-line bg-[#f6f7f9] px-4 py-2.5">
+    <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+    <span class="ml-3 truncate rounded-md bg-white px-3 py-0.5 text-xs text-muted">{url}</span>
+  </div>
+  <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" class="block h-auto w-full" />
+</div>

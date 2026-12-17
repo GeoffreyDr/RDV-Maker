@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { pricing, trialHref, euro, academy } from '../config/site';
+interface Props { compact?: boolean; loc?: string }
+const { compact = false, loc = 'pricing' } = Astro.props;
+const perMonthYearly = Math.round((pricing.yearly / 12) * 100) / 100;
+const saving = pricing.monthly * 12 - pricing.yearly;
+const list = compact ? pricing.includes.slice(0, 6) : pricing.includes;
+---
+<div class="relative mx-auto w-full max-w-[520px] rounded-[32px] border-2 border-brand bg-white p-7 text-ink shadow-[0_40px_80px_-40px_rgba(253,137,0,.7)] sm:p-10" data-price>
+  <span class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-brand px-4 py-1.5 text-sm font-bold">Tout inclus</span>
+  <div class="flex justify-center">
+    <div class="inline-flex rounded-full bg-peach-50 p-1 text-sm font-semibold" role="radiogroup" aria-label="Période de facturation">
+      <button type="button" role="radio" aria-checked="true" data-period="m" class="rounded-full px-4 py-2 aria-checked:bg-ink aria-checked:text-white">Mensuel</button>
+      <button type="button" role="radio" aria-checked="false" data-period="y" class="rounded-full px-4 py-2 aria-checked:bg-ink aria-checked:text-white">Annuel <span class="ml-1 rounded-full bg-ok px-2 py-0.5 text-xs text-white">2 mois + formation offerts</span></button>
+    </div>
+  </div>
+  <div class="mt-8 text-center">
+    <p class="font-display text-lg font-bold">{pricing.planName}</p>
+    <p class="mt-2 flex items-end justify-center gap-2">
+      <span class="font-display text-6xl font-extrabold leading-none" data-amount data-m={euro(pricing.monthly)} data-y={euro(perMonthYearly)}>{euro(pricing.monthly)}</span>
+      <span class="pb-1.5 text-muted">{pricing.taxLabel} / mois</span>
+    </p>
+    <p class="mt-3 min-h-10 text-sm text-muted" data-note data-m="Sans engagement, résiliable à tout moment." data-y={`Facturé ${euro(pricing.yearly)} ${pricing.taxLabel} par an, soit ${euro(saving)} d’économie. `}>Sans engagement, résiliable à tout moment.</p>
+  </div>
+  <div class="mt-6 overflow-hidden rounded-2xl border-2 border-ok bg-ok-50" data-bonus>
+    <div class="flex items-start gap-4 p-5">
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ok text-white"><Icon name="gift" size={24} /></span>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wide text-ok-700" data-bonus-label data-m="Bonus de l’abonnement annuel" data-y="Inclus dans ton abonnement annuel">Bonus de l’abonnement annuel</p>
+        <p class="mt-1 font-display text-lg font-bold">La formation RDV Academy offerte</p>
+        <p class="mt-1 text-[15px] text-muted">{academy.modules} modules pour remplir ton agenda, de ton offre à ta publicité. Valeur {academy.price} €.</p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+          <button type="button" class="text-ok-700 underline" data-to-yearly>Passer à l’annuel</button>
+          <a href="/rdv-academy/" class="text-ok-700 underline">Voir le programme</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <a href={trialHref()} class="btn-primary btn-lg mt-7 w-full" data-track="cta_trial_click" data-loc={loc} data-pass>Démarrer mon essai de {pricing.trialDays} jours <Icon name="arrow" size={20} /></a>
+  <p class="mt-3 text-center text-sm text-muted">{pricing.trialDays} jours gratuits, puis abonnement. {pricing.cardRequired ? 'Carte bancaire demandée à l’inscription, aucun prélèvement pendant l’essai.' : ''}</p>
+  <ul class="mt-8 space-y-3">
+    {list.map((i) => <li class="flex gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ok-50 text-ok"><Icon name="check" size={15} stroke={3} /></span><span>{i}</span></li>)}
+  </ul>
+  {!compact && (
+    <div class="mt-8 rounded-2xl bg-peach-50 p-5">
+      <p class="font-semibold">Les plus de RDV Maker</p>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">{pricing.extras.map((e) => <li class="flex gap-2 text-[15px]"><Icon name="sparkles" size={18} class="mt-0.5 shrink-0 text-brand-700" />{e}</li>)}</ul>
+    </div>
+  )}
+  {compact && <a href="/tarifs/" class="mt-6 block text-center font-semibold text-brand-700 hover:underline">Voir tout ce qui est inclus</a>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-price]').forEach((card) => {
+    const btns = card.querySelectorAll<HTMLButtonElement>('[data-period]');
+    card.querySelector('[data-to-yearly]')?.addEventListener('click', () => card.querySelector<HTMLButtonElement>('[data-period="y"]')?.click());
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const p = b.dataset.period as 'm' | 'y';
+      btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      card.querySelectorAll<HTMLElement>('[data-amount],[data-note],[data-bonus-label]').forEach((el) => { el.textContent = el.dataset[p] || ''; });
+      card.querySelector<HTMLElement>('[data-to-yearly]')?.classList.toggle('hidden', p === 'y');
+      const w = window as any; if (typeof w.gtag === 'function') w.gtag('event', 'pricing_toggle', { period: p });
+    }));
+  });
+</script>

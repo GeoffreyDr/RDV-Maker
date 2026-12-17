@@ -1,0 +1,31 @@
+---
+/* Animation : les étapes d'une automatisation s'allument une à une. */
+import Frame from '../../mock/Frame.astro';
+import Icon from '../../Icon.astro';
+const nodes = [
+  { i: 'calendar', t: 'Déclencheur', d: 'Rendez-vous réservé', c: 'hl-5' },
+  { i: 'chat', t: 'SMS + email', d: 'Confirmation immédiate', c: 'hl-20' },
+  { i: 'clock', t: 'Attendre', d: 'Jusqu’à la veille, 18:00', c: 'hl-35' },
+  { i: 'bell', t: 'Rappel', d: 'Email + SMS « Réponds OUI »', c: 'hl-50' },
+  { i: 'refresh', t: 'Si absent', d: 'Lien pour reprogrammer', c: 'hl-65' },
+];
+---
+<div class="anim">
+  <Frame title="Automatisation · Rendez-vous" label="Animation : les étapes d’une automatisation de rendez-vous s’exécutent une à une">
+    <ol class="mx-auto max-w-sm">
+      {nodes.map((n, i) => (
+        <li>
+          <div class="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-line bg-white p-3">
+            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-ink/5 text-muted"><Icon name={n.i} size={17} /></span>
+            <span class="text-sm"><strong class="block">{n.t}</strong><span class="text-muted">{n.d}</span></span>
+            <span class:list={['absolute inset-0 flex items-center gap-3 border-2 border-ok bg-ok-50 p-3 rounded-2xl', n.c]}>
+              <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-ok text-white"><Icon name={n.i} size={17} /></span>
+              <span class="text-sm"><strong class="block">{n.t}</strong><span class="text-ok-700">{n.d} · fait ✓</span></span>
+            </span>
+          </div>
+          {i < nodes.length - 1 && <span class="mx-auto block h-4 w-0.5 bg-line"></span>}
+        </li>
+      ))}
+    </ol>
+  </Frame>
+</div>

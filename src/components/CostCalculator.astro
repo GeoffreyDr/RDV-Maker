@@ -1,0 +1,53 @@
+---
+/* Calculateur : ce que coûtent les rendez-vous manqués et le temps passé à relancer, avec les chiffres du visiteur. */
+import { pricing, proof } from '../config/site';
+const attendance = parseInt(proof.attendance, 10); // 95
+---
+<div class="rounded-[32px] border border-line bg-white p-6 sm:p-10" data-calc data-price={pricing.monthly} data-target={100 - attendance}>
+  <div class="grid gap-10 lg:grid-cols-[1fr_1fr]">
+    <form class="grid gap-5" onsubmit="return false">
+      <p class="text-sm text-muted">Les valeurs ci-dessous sont des exemples : remplace-les par les tiennes.</p>
+      {[
+        { id: 'price', label: 'Valeur moyenne d’un rendez-vous (prestation, mission, vente)', unit: '€', v: 80, min: 0, step: 5 },
+        { id: 'count', label: 'Rendez-vous par mois', unit: 'rdv', v: 30, min: 0, step: 1 },
+        { id: 'noshow', label: 'Part de rendez-vous manqués aujourd’hui', unit: '%', v: 15, min: 0, step: 1 },
+        { id: 'hours', label: 'Heures par semaine à confirmer, relancer, facturer', unit: 'h', v: 3, min: 0, step: 0.5 },
+        { id: 'rate', label: 'Valeur d’une heure de ton temps', unit: '€', v: 50, min: 0, step: 5 },
+      ].map((f) => (
+        <label class="grid gap-1.5">
+          <span class="text-[15px] font-medium">{f.label}</span>
+          <span class="flex items-center gap-2 rounded-xl border border-line px-4 focus-within:border-brand">
+            <input type="number" inputmode="decimal" id={`c-${f.id}`} value={f.v} min={f.min} step={f.step} class="w-full bg-transparent py-3 text-base outline-none" />
+            <span class="text-muted">{f.unit}</span>
+          </span>
+        </label>
+      ))}
+    </form>
+    <div class="flex flex-col justify-center gap-4 rounded-3xl bg-band p-6 sm:p-8" aria-live="polite">
+      <div><p class="text-sm text-band-muted">Chiffre d’affaires perdu chaque mois en rendez-vous manqués</p><p class="font-display text-4xl font-extrabold" data-out="lost">–</p></div>
+      <div><p class="text-sm text-band-muted">Récupéré si tu passes à {attendance} % de présence, la moyenne de nos utilisateurs</p><p class="font-display text-4xl font-extrabold text-brand" data-out="saved">–</p></div>
+      <div><p class="text-sm text-band-muted">Valeur de ton temps libéré si la moitié de tes tâches répétitives s’automatise</p><p class="font-display text-4xl font-extrabold text-brand" data-out="time">–</p></div>
+      <div class="rounded-2xl bg-brand p-5 text-ink"><p class="text-sm font-semibold">À comparer avec l’abonnement RDV Maker</p><p class="mt-1 font-display text-2xl font-extrabold" data-out="net">–</p></div>
+      <p class="text-xs text-band-soft">Estimation indicative, calculée avec tes propres chiffres. Elle ne constitue pas une promesse de résultat.</p>
+    </div>
+  </div>
+</div>
+<script>
+  const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR') + ' €';
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((box) => {
+    const price = Number(box.dataset.price), target = Number(box.dataset.target);
+    const val = (id: string) => Math.max(0, Number((box.querySelector(`#c-${id}`) as HTMLInputElement).value) || 0);
+    const out = (k: string, t: string) => { const el = box.querySelector(`[data-out="${k}"]`); if (el) el.textContent = t; };
+    const run = () => {
+      const p = val('price'), c = val('count'), ns = Math.min(100, val('noshow')), h = val('hours'), r = val('rate');
+      const lost = c * (ns / 100) * p;
+      const saved = c * (Math.max(0, ns - target) / 100) * p;
+      const time = h * 4.33 * r * 0.5;
+      out('lost', fmt(lost)); out('saved', fmt(saved) + ' / mois'); out('time', fmt(time) + ' / mois');
+      const gain = saved + time;
+      out('net', gain > price ? `${fmt(gain)} récupérés pour ${price} € : ${(gain / price).toFixed(1).replace('.', ',')} fois le prix` : `${fmt(gain)} récupérés pour ${price} € par mois`);
+    };
+    box.querySelectorAll('input').forEach((i) => i.addEventListener('input', run));
+    run();
+  });
+</script>

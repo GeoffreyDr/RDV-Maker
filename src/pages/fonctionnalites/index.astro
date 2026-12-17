@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { features, integrations } from '../../data/features';
+import { trialHref, proof, links } from '../../config/site';
+const more = ['Conversations centralisées', 'Tâches et rappels', 'Formulaires', 'Questionnaires', 'Rapports d’activité', 'Formations en ligne', 'Communautés', 'Blog', 'Ton nom de domaine', 'Utilisateurs illimités'];
+---
+<Base title="Fonctionnalités : tout pour obtenir et gérer tes rendez-vous" description={`Prise de rendez-vous, CRM, emails et SMS automatiques, paiements, devis, contrats, avis clients, site et application mobile : les ${proof.features} fonctionnalités de RDV Maker réunies dans un seul outil.`} crumbs={[{ name: 'Fonctionnalités', href: '/fonctionnalites/' }]}>
+  <PageHero kicker="Fonctionnalités" title="Un seul outil à la place de cinq." lead={`${proof.features} fonctionnalités, toutes reliées entre elles. Un prospect qui réserve devient un contact suivi, rappelé, facturé, puis un client qui laisse un avis.`}>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={trialHref()} class="btn-primary btn-lg" data-track="cta_trial_click" data-loc="features_hero" data-pass>Essayer gratuitement <Icon name="arrow" size={20} /></a>
+      <a href={links.demo} class="btn-secondary btn-lg" data-track="cta_demo_click" data-loc="features_hero">Réserver une démo</a>
+    </div>
+    <p class="mt-5 flex items-center gap-2 font-semibold text-ok-700"><Icon name="play" size={18} /> Chaque fonctionnalité est expliquée pas à pas dans les vidéos du Démarrage rapide.</p>
+  </PageHero>
+  <section class="pb-20">
+    <div class="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {features.map((f) => (
+        <a href={`/fonctionnalites/${f.slug}/`} class="group card flex gap-5 transition hover:border-brand">
+          <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={f.icon} size={26} /></span>
+          <span class="flex-1">
+            <h2 class="text-xl">{f.name}</h2>
+            <p class="mt-2 text-muted">{f.short}</p>
+            <ul class="mt-4 space-y-1.5 text-[15px]">{f.points.slice(0, 3).map((p) => <li class="flex gap-2"><Icon name="check" size={16} stroke={3} class="mt-1 shrink-0 text-ok" />{p.title}</li>)}</ul>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">En savoir plus <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section bg-peach-50">
+    <div class="wrap grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="h-section">Et aussi…</h2>
+        <ul class="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">{more.map((m) => <li class="flex items-center gap-2 whitespace-nowrap"><Icon name="check" size={18} stroke={3} class="shrink-0 text-ok" />{m}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h-section">Connecté à tes outils</h2>
+        <p class="lead mt-4">Intégrations directes avec les outils du quotidien, et des centaines d’autres via Zapier.</p>
+        <ul class="mt-8 flex flex-wrap gap-2">{integrations.map((i) => <li class="chip">{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <CtaBand loc="features_index" />
+</Base>

@@ -1,0 +1,57 @@
+---
+/* Fenêtre d'inscription à l'essai gratuit : le bon de commande GHL s'ouvre dans une modale,
+   à chaque clic sur un bouton d'essai (a[data-track="cta_trial_click"]). */
+import Icon from './Icon.astro';
+import { links, pricing } from '../config/site';
+const reassure = [
+  { i: 'card', t: '0 € aujourd’hui', d: `Ta carte est demandée, mais rien n’est prélevé avant le ${pricing.trialDays + 1}e jour.` },
+  { i: 'clock', t: 'Sans engagement', d: 'Tu annules en un clic depuis ton compte, quand tu veux.' },
+  { i: 'shield', t: `Remboursé pendant ${pricing.refundDays} jours`, d: 'Même après le premier paiement, sans avoir à te justifier.' },
+  { i: 'play', t: 'Démarrage rapide inclus', d: 'Des vidéos courtes pour tout mettre en place, pas à pas.' },
+];
+---
+<dialog id="trial-modal" class="m-auto h-[100dvh] max-h-none w-full max-w-none overflow-visible bg-transparent p-0 backdrop:bg-night/70 backdrop:backdrop-blur-sm sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-5xl" aria-labelledby="trial-modal-title">
+  <div class="relative grid h-full overflow-hidden bg-white shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[28px] lg:grid-cols-[0.85fr_1.15fr]">
+    <button type="button" class="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-peach" aria-label="Fermer" data-trial-close><Icon name="x" size={18} stroke={2.5} /></button>
+    <div class="bg-peach-50 px-6 pb-6 pt-8 sm:px-8 lg:overflow-y-auto lg:py-10">
+      <h2 id="trial-modal-title" class="text-2xl sm:text-3xl">Lance ton compte RDV Maker.</h2>
+      <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 font-bold text-white"><Icon name="sparkles" size={16} /> Essai gratuit {pricing.trialDays} jours</p>
+      <p class="mt-3 font-semibold">Ensuite {pricing.monthly} € TTC par mois.</p>
+      <ul class="mt-6 hidden space-y-4 sm:block">
+        {reassure.map((r) => (
+          <li class="flex gap-3">
+            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-ok-50 text-ok"><Icon name={r.i} size={18} /></span>
+            <span><span class="block font-semibold">{r.t}</span><span class="mt-0.5 block text-[15px] text-muted">{r.d}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="flex min-h-0 flex-col pt-14 sm:pt-12">
+      <iframe data-src={links.trial} title="Inscription à l’essai gratuit RDV Maker" class="block min-h-[560px] w-full flex-1 border-0"></iframe>
+      <p class="px-6 py-3 text-center text-sm text-muted">Paiement sécurisé par Stripe. Le formulaire ne s’affiche pas ? <a href={links.trial} class="font-medium text-brand-700 underline" data-trial-direct>Ouvre-le dans un nouvel onglet</a></p>
+    </div>
+  </div>
+</dialog>
+<script>
+  const dlg = document.getElementById('trial-modal') as HTMLDialogElement | null;
+  if (dlg) {
+    const frame = dlg.querySelector('iframe') as HTMLIFrameElement;
+    const open = (href?: string) => {
+      const url = href && /^https?:/.test(href) ? href : frame.dataset.src!;
+      if (frame.src !== url) frame.src = url;
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      const w = window as any; if (typeof w.gtag === 'function') w.gtag('event', 'trial_modal_open');
+    };
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a[data-track="cta_trial_click"]') as HTMLAnchorElement | null;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); open(a.href);
+    });
+    dlg.querySelector('[data-trial-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('[data-trial-direct]')?.setAttribute('target', '_blank');
+    if (location.hash === '#essai') open();
+  }
+</script>

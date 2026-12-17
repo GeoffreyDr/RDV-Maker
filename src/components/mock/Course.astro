@@ -1,0 +1,37 @@
+---
+/* Espace de formation : vue élève d'un programme, modules et progression. */
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+const mods = [
+  { t: 'Module 1 · Poser les bases', s: 'done', n: '4 leçons' },
+  { t: 'Module 2 · Trouver tes clients', s: 'done', n: '5 leçons' },
+  { t: 'Module 3 · Ton offre irrésistible', s: 'current', n: '3 / 6 leçons' },
+  { t: 'Module 4 · Passer à l’action', s: 'locked', n: 'S’ouvre lundi' },
+];
+---
+<Frame title="Formation · Programme 6 semaines" label="Exemple d’espace de formation RDV Maker avec modules et progression de l’élève">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <p class="font-display text-lg font-bold">Lance ton activité</p>
+      <p class="text-sm text-muted">Bonjour Sophie, tu en es à 58 %</p>
+    </div>
+    <span class="grid size-14 shrink-0 place-items-center rounded-full font-display text-sm font-bold text-ok-700" style="background:conic-gradient(var(--color-ok) 58%, var(--color-ok-50) 0)"><span class="grid size-11 place-items-center rounded-full bg-white">58 %</span></span>
+  </div>
+  <ul class="mt-4 space-y-2">
+    {mods.map((m, i) => (
+      <li class:list={[['ap-5', 'ap-15', 'ap-25', 'ap-35'][i], 'flex items-center gap-3 rounded-2xl border p-3', m.s === 'current' ? 'border-brand bg-peach-50' : 'border-line']}>
+        <span class:list={['grid size-8 shrink-0 place-items-center rounded-full', m.s === 'done' ? 'bg-ok text-white' : m.s === 'current' ? 'bg-brand text-white' : 'bg-ink/5 text-muted']}>
+          <Icon name={m.s === 'done' ? 'check' : m.s === 'current' ? 'play' : 'clock'} size={14} stroke={m.s === 'done' ? 3 : 2} />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class:list={['block truncate text-sm font-semibold', m.s === 'locked' && 'text-muted']}>{m.t}</span>
+          <span class="block text-xs text-muted">{m.n}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <div class="ap-55 mt-4 flex items-center gap-3 rounded-2xl bg-ok-50 p-3 text-sm">
+    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ok text-white"><Icon name="zap" size={15} /></span>
+    <span><strong>Accès ouvert automatiquement</strong> · après le paiement</span>
+  </div>
+</Frame>

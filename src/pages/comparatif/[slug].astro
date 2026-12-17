@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Journey from '../../components/Journey.astro';
+import CostCalculator from '../../components/CostCalculator.astro';
+import TestimonialCard from '../../components/TestimonialCard.astro';
+import Faq from '../../components/Faq.astro';
+import { comparisons, type Comparison } from '../../data/comparisons';
+import { testimonials } from '../../data/people';
+import { trialHref, links, pricing } from '../../config/site';
+export function getStaticPaths() { return comparisons.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Comparison };
+const quote = testimonials.find((t) => t.name === 'Léa Olivier')!;
+---
+<Base title={c.metaTitle} fullTitle description={c.metaDescription} crumbs={[{ name: 'Comparatifs', href: '/comparatif/' }, { name: c.complement ? `RDV Maker et ${c.competitor}` : `RDV Maker ou ${c.competitor}`, href: `/comparatif/${c.slug}/` }]}>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative pt-10 pb-14 sm:pt-14">
+      <p class="kicker"><Icon name="scale" size={16} /> {c.complement ? 'Outils complémentaires' : 'Comparatif honnête'}</p>
+      <h1 class="h-page max-w-4xl">{c.h1}</h1>
+      <p class="lead mt-6 max-w-3xl">{c.lead}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {c.platform
+          ? <a href="#tableau" class="btn-primary">Voir les différences <Icon name="arrow" size={18} /></a>
+          : <a href="#calculateur" class="btn-primary">Calculer ce que ça change pour moi <Icon name="arrow" size={18} /></a>}
+        <a href="#tableau" class="btn-secondary">Voir le tableau comparatif</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50">
+    <div class="wrap grid gap-12">
+      <div class="max-w-3xl">
+        <h2 class="h-section">{c.priceQuestion.title}</h2>
+        <div class="mt-5 space-y-4 text-lg text-muted">{c.priceQuestion.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div>
+        <h3 class="mb-6 text-xl">{c.platform ? 'Ton démarrage, étape par étape' : 'Le parcours de ton client, étape par étape'}</h3>
+        <Journey rows={c.journey} competitor={c.competitor} />
+      </div>
+    </div>
+  </section>
+
+  {c.figure && (
+    <section class="pb-16">
+      <div class="wrap">
+        <figure class="mx-auto max-w-4xl overflow-hidden rounded-[32px] border border-line bg-peach-50 p-6 sm:p-10">
+          <img src={c.figure.src} alt={c.figure.alt} loading="lazy" decoding="async" class="mx-auto w-full max-w-3xl" />
+          <figcaption class="mt-6 text-center text-muted">{c.figure.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  {!c.platform && (
+  <section class="section" id="calculateur">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h2 class="h-section">Combien te coûtent tes rendez-vous manqués ?</h2>
+        <p class="lead mt-4">Le prix d’un outil se compare à ce qu’il te fait gagner. Entre tes chiffres : le calcul se fait en direct.</p>
+      </div>
+      <div class="mt-10"><CostCalculator /></div>
+    </div>
+  </section>
+  )}
+
+  {c.math && (
+    <section class="pb-16">
+      <div class="wrap">
+        <div class="grid items-center gap-8 rounded-[32px] bg-band p-8 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
+          <div><h2 class="h-section !text-band">{c.math.title}</h2><p class="mt-4 text-band-muted">{c.math.note}</p></div>
+          <ul class="divide-y divide-white/10">
+            {c.math.lines.map((l, i) => <li class:list={['flex flex-wrap justify-between gap-2 py-4', i === c.math!.lines.length - 1 && 'font-bold text-brand']}><span>{l.label}</span><span class="font-display text-lg font-bold">{l.value}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {c.complement && (
+    <section class="pb-16">
+      <div class="wrap grid gap-6 md:grid-cols-2">
+        <div class="card"><h2 class="text-2xl">Tu gardes {c.competitor} pour</h2><p class="mt-4 text-lg text-muted">{c.complement.keep}</p></div>
+        <div class="card border-2 border-brand"><h2 class="text-2xl">Tu confies à RDV Maker</h2><p class="mt-4 text-lg text-muted">{c.complement.move}</p></div>
+        <p class="text-muted md:col-span-2">{c.complement.note}</p>
+      </div>
+    </section>
+  )}
+
+  {c.limits && (
+    <section class="section bg-peach-50">
+      <div class="wrap">
+        <h2 class="h-section max-w-3xl">{c.limitsTitle ?? `Ce que ${c.competitor} fait payer en plus`}</h2>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {c.limits.map((l) => <div class="card"><h3 class="text-xl">{l.title}</h3><p class="mt-3 text-muted">{l.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pb-16 pt-16" id="tableau">
+    <div class="wrap">
+      <h2 class="h-section">Le tableau complet</h2>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-line">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <caption class="sr-only">Comparaison des fonctionnalités de RDV Maker et {c.competitor}</caption>
+          <thead class="bg-peach-50">
+            <tr><th scope="col" class="p-4 font-display sm:p-5">Critère</th><th scope="col" class="bg-brand p-4 font-display sm:p-5">RDV Maker</th><th scope="col" class="p-4 font-display sm:p-5">{c.competitor}</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {c.rows.map((r) => <tr><th scope="row" class="p-4 font-medium sm:p-5">{r.label}</th><td class="bg-peach-50/60 p-4 font-semibold sm:p-5">{r.rdv}</td><td class="p-4 text-muted sm:p-5">{r.other}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-muted">Tarifs et fonctionnalités de {c.competitor} relevés sur ses pages publiques et des comparatifs publiés en {c.checkedOn}, hors taxes sauf mention contraire. Ils peuvent avoir évolué : vérifie-les avant de décider.</p>
+      <p class="mt-2 text-sm text-muted">Sources : {c.sources.map((src, i) => <>{i > 0 && ' · '}<a href={src.url} rel="nofollow noopener" target="_blank" class="underline hover:text-ink">{src.label}</a></>)}</p>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50">
+    <div class="wrap grid gap-6 md:grid-cols-2">
+      <div class="card">
+        <h2 class="text-2xl">Là où {c.competitor} fait mieux</h2>
+        <ul class="mt-5 space-y-3">{c.otherBetter.map((x) => <li class="flex gap-3"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ink/50" />{x}</li>)}</ul>
+      </div>
+      <div class="card border-2 border-brand">
+        <h2 class="text-2xl">Là où RDV Maker fait mieux</h2>
+        <ul class="mt-5 space-y-3">{c.rdvBetter.map((x) => <li class="flex gap-3"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" />{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="h-section">Alors, lequel choisir ?</h2>
+        <p class="mt-6 text-lg text-muted">{c.verdict.chooseOther}</p>
+        <p class="mt-4 text-lg font-medium">{c.verdict.chooseRdv}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={trialHref()} class="btn-primary" data-track="cta_trial_click" data-loc={`compare_${c.slug}`} data-pass>Tester RDV Maker {pricing.trialDays} jours <Icon name="arrow" size={18} /></a>
+          <a href={links.demo} class="btn-secondary" data-track="cta_demo_click" data-loc={`compare_${c.slug}`} data-pass>Voir une démo</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">Satisfait ou remboursé pendant {pricing.refundDays} jours.</p>
+      </div>
+      <TestimonialCard t={quote} />
+    </div>
+  </section>
+  {c.faq && <Faq items={c.faq} />}
+  <CtaBand loc={`compare_${c.slug}_final`} />
+</Base>

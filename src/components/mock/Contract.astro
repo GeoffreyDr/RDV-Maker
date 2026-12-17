@@ -1,0 +1,22 @@
+---
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+---
+<Frame title="Contrat de prestation · modèle « Accompagnement »" label="Exemple de contrat à signer en ligne dans RDV Maker">
+  <div class="rounded-2xl border border-line p-5">
+    <p class="font-display text-lg font-bold">Contrat d’accompagnement</p>
+    <p class="mt-1 text-xs text-muted">Entre Studio Lumen et <span class="rounded bg-peach px-1 font-semibold text-brand-700">Claire Martin</span></p>
+    <div class="mt-4 space-y-2">
+      <div class="h-2.5 w-full rounded-full bg-ink/10"></div><div class="h-2.5 w-11/12 rounded-full bg-ink/10"></div><div class="h-2.5 w-4/5 rounded-full bg-ink/10"></div>
+    </div>
+    <div class="ap-15 mt-4 flex items-center justify-between rounded-xl bg-peach-50 px-4 py-3 text-sm"><span>Accompagnement 3 mois</span><strong>1 200 € TTC</strong></div>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <div class="rounded-xl border border-line p-3"><p class="text-xs text-muted">Prestataire</p><p class="mt-1 font-display text-lg italic text-ink/70">S. Lumen</p></div>
+      <div class="relative overflow-hidden rounded-xl border-2 border-dashed border-line p-3"><p class="text-xs text-muted">Client</p><p class="mt-1 text-sm text-muted">À signer</p><div class="hl-40 absolute inset-0 rounded-xl border-2 border-ok bg-ok-50 p-3"><p class="text-xs text-ok-700">Client</p><p class="mt-1 font-display text-lg italic">Claire Martin</p></div></div>
+    </div>
+  </div>
+  <div class="ap-60 mt-4 flex items-center gap-3 rounded-2xl bg-ok-50 p-3 text-sm">
+    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ok text-white"><Icon name="pen" size={15} /></span>
+    <span><strong>Signé électroniquement</strong> le 14/01 à 10:42 · acompte payé</span>
+  </div>
+</Frame>

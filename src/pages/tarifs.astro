@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PriceCard from '../components/PriceCard.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pricing, euro, site } from '../config/site';
+import { faqPricing } from '../data/faq';
+import { media } from '../data/media';
+import { links, proof, academy } from '../config/site';
+
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const stack = ['Un outil de prise de rendez-vous', 'Un CRM', 'Un logiciel d’emailing et d’automatisation', 'Un service d’envoi de SMS', 'Un créateur de site et de pages', 'Un outil de devis et de signature électronique', 'Un outil de gestion des avis', 'Un planificateur de réseaux sociaux'];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'RDV Maker', description: site.defaultDescription, brand: { '@type': 'Brand', name: 'RDV Maker' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: pricing.monthly, highPrice: pricing.yearly, offerCount: 2 } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqPricing.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+];
+---
+<Base title={`Tarif RDV Maker : ${pricing.monthly} € TTC par mois, tout inclus`} description={`Un seul abonnement tout inclus : ${pricing.monthly} € TTC par mois ou ${pricing.yearly} € TTC par an. Contacts, utilisateurs et rendez-vous illimités. ${pricing.trialDays} jours d'essai gratuit, satisfait ou remboursé ${pricing.refundDays} jours.`} crumbs={[{ name: 'Tarif', href: '/tarifs/' }]} schema={schema}>
+  <PageHero kicker="Tarif" title="Un tarif simple, sans surprise." lead="Une seule formule, tout inclus. Le prix ne bouge pas quand ton nombre de contacts ou d’utilisateurs augmente." center />
+  <section class="pb-20" id="essai">
+    <div class="wrap">
+      <PriceCard loc="pricing_page" />
+      <div class="mx-auto mt-10 grid max-w-[860px] gap-4 sm:grid-cols-3">
+        <div class="card p-5 text-center"><Icon name="shield" size={26} class="mx-auto text-brand-700" /><p class="mt-3 font-semibold">Satisfait ou remboursé</p><p class="mt-1 text-sm text-muted">Pendant les {pricing.refundDays} premiers jours</p></div>
+        <div class="card p-5 text-center"><Icon name="clock" size={26} class="mx-auto text-brand-700" /><p class="mt-3 font-semibold">Sans engagement</p><p class="mt-1 text-sm text-muted">Résiliable à tout moment</p></div>
+        <div class="card p-5 text-center"><Icon name="chat" size={26} class="mx-auto text-brand-700" /><p class="mt-3 font-semibold">Support dans l’outil</p><p class="mt-1 text-sm text-muted">Assistant IA 24/7, réponse humaine sous 48 h</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="kicker">En annuel</p>
+        <h2 class="h-section">2 mois offerts, et la formation RDV Academy en prime.</h2>
+        <p class="lead mt-5">Avec l’abonnement annuel, tu paies {pricing.yearly} € au lieu de {pricing.monthly * 12} €, et tu reçois RDV Academy (valeur {academy.price} €) : {academy.modules} modules pour apprendre à remplir ton agenda, de l’offre à la publicité.</p>
+        <a href="/rdv-academy/" class="btn-secondary mt-8">Découvrir RDV Academy</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card p-6 text-center"><p class="font-display text-4xl font-extrabold">{pricing.monthly * 12 - pricing.yearly} €</p><p class="mt-1 text-sm text-muted">économisés sur l’année</p></div>
+        <div class="card p-6 text-center"><p class="font-display text-4xl font-extrabold">{academy.price} €</p><p class="mt-1 text-sm text-muted">de formation offerte</p></div>
+        <div class="col-span-2 rounded-3xl bg-brand p-6 text-center"><p class="font-display text-2xl font-extrabold">{pricing.monthly * 12 - pricing.yearly + academy.price} € de valeur offerte</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-peach-50">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="h-section">Un abonnement à la place de huit.</h2>
+        <p class="lead mt-5">Pour obtenir la même chose, la plupart des indépendants empilent plusieurs logiciels, qu’il faut payer séparément, relier entre eux et maintenir. Avec RDV Maker, tout est déjà connecté.</p>
+      </div>
+      <div class="card">
+        <p class="font-semibold">Ce que RDV Maker remplace</p>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">{stack.map((s) => <li class="flex gap-2"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" />{s}</li>)}</ul>
+        <div class="mt-6 flex items-center justify-between rounded-2xl bg-brand px-5 py-4 font-display text-lg font-bold">
+          <span>RDV Maker, tout inclus</span><span>{euro(pricing.monthly)} / mois</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-4 pt-20">
+    <div class="wrap">
+      <div class="grid items-center gap-6 rounded-[32px] border-2 border-brand bg-white p-6 sm:p-10 md:grid-cols-[auto_1fr_auto]">
+        <img src={media.geoffreyAvatar} alt="" width="96" height="96" class="size-20 rounded-full" loading="lazy" />
+        <div><h2 class="text-2xl">Tu préfères qu’on installe tout pour toi ?</h2><p class="mt-2 text-muted">Geoffrey cartographie ton parcours client et construit ton système complet, documenté, avec formation de ton équipe.</p></div>
+        <a href="/accompagnement/" class="btn-secondary">Découvrir l’accompagnement</a>
+      </div>
+    </div>
+  </section>
+  <Faq items={faqPricing} title="Questions sur le tarif" />
+  <CtaBand loc="pricing_final" />
+</Base>

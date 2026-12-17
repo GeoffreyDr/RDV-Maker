@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { links, pricing, company } from '../config/site';
+const href = links.ambassador || `mailto:${company.email}?subject=Programme%20ambassadeur`;
+const steps = [
+  { t: 'Inscris-toi', d: 'Tu reçois ton lien de parrainage personnel.' },
+  { t: 'Recommande RDV Maker', d: 'Partage ton lien à ton réseau, ta communauté, tes clients.' },
+  { t: 'Touche 30 % à vie', d: 'Sur chaque abonnement payé par les personnes que tu as recommandées, tant qu’elles restent clientes.' },
+];
+const monthly = Math.round(pricing.monthly * 0.3 * 100) / 100;
+---
+<Base title="Programme ambassadeur : 30 % de commission à vie" description="Recommande RDV Maker et touche 30 % de commission à vie sur chaque abonnement de tes filleuls. Inscription gratuite." crumbs={[{ name: 'Programme ambassadeur', href: '/ambassadeurs/' }]}>
+  <PageHero kicker="Programme ambassadeur" title="Recommande RDV Maker, touche 30 % à vie." lead="Tu aimes RDV Maker et tu connais des indépendants qui galèrent avec leurs rendez-vous ? Partage-le, et sois récompensé(e) chaque mois.">
+    <a href={href} class="btn-primary btn-lg mt-8" data-track="cta_ambassador_click" data-loc="ambassador_hero">Devenir ambassadeur <Icon name="arrow" size={20} /></a>
+  </PageHero>
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <ol class="grid gap-5 md:grid-cols-3">
+        {steps.map((s, i) => <li class="card"><span class="grid size-12 place-items-center rounded-2xl bg-brand font-display text-xl font-extrabold">{i + 1}</span><h2 class="mt-5 text-xl">{s.t}</h2><p class="mt-2 text-muted">{s.d}</p></li>)}
+      </ol>
+      <div class="mt-8 rounded-[32px] bg-band p-8 sm:p-10">
+        <p class="text-lg text-band-muted">Exemple : 10 personnes recommandées et abonnées au mensuel, c’est</p>
+        <p class="mt-2 font-display text-5xl font-extrabold text-brand">{(monthly * 10).toLocaleString('fr-FR')} € par mois</p>
+        <p class="mt-2 text-band-muted">pour toi, tant qu’elles restent clientes. Montant indicatif : {monthly.toLocaleString("fr-FR")} € par abonnement à {pricing.monthly} € TTC ; les conditions exactes te sont communiquées à l’inscription.</p>
+      </div>
+    </div>
+  </section>
+</Base>

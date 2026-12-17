@@ -1,0 +1,30 @@
+---
+/* Animation : la demande d'avis part, le client laisse 5 étoiles, la note grimpe. */
+import Frame from '../../mock/Frame.astro';
+import Icon from '../../Icon.astro';
+---
+<div class="anim">
+  <Frame title="Réputation · Avis Google" label="Animation : une demande d’avis automatique aboutit à un nouvel avis 5 étoiles">
+    <div class="flex items-center gap-4 rounded-2xl bg-peach-50 p-4">
+      <div class="relative font-display text-4xl font-extrabold">
+        <span class="out-60">4,8</span><span class="ap-60 absolute inset-0">4,9</span>
+      </div>
+      <div class="text-sm">
+        <p class="flex gap-0.5 text-brand">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</p>
+        <p class="relative mt-1 text-muted"><span class="out-60">41 avis</span><span class="ap-60 absolute left-0 top-0 font-semibold text-ok-700">42 avis · +1 aujourd’hui</span></p>
+      </div>
+    </div>
+    <div class="ap-10 mt-4 flex items-center gap-3 rounded-2xl border border-line p-3 text-sm">
+      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-peach text-brand-700"><Icon name="chat" size={15} /></span>
+      <span class="flex-1">Demande d’avis envoyée à <strong>Sophie</strong></span><span class="text-xs text-muted">SMS + email</span>
+    </div>
+    <div class="ap-35 mt-3 rounded-2xl border-2 border-ok/40 bg-white p-4">
+      <p class="flex items-center justify-between text-sm"><strong>Sophie B.</strong><span class="flex gap-0.5 text-brand">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} />)}</span></p>
+      <p class="mt-1.5 text-sm text-muted">« Un accompagnement clair et concret, j’ai signé mes 3 premiers clients en un mois. Merci ! »</p>
+    </div>
+    <div class="ap-75 mt-3 ml-6 rounded-2xl bg-ink/[.04] p-3 text-sm">
+      <p class="text-xs font-semibold text-muted">Ta réponse</p>
+      <p class="mt-0.5">Merci Sophie ! Bravo pour ces premiers clients 🎉</p>
+    </div>
+  </Frame>
+</div>

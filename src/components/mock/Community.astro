@@ -1,0 +1,27 @@
+---
+/* Communauté : fil d'un groupe privé avec canaux et événement en direct. */
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+const chans = ['Annonces', 'Questions', 'Réussites', 'Présentations'];
+---
+<Frame title="Communauté · Cercle privé" label="Exemple d’espace communautaire RDV Maker avec canaux, publication et événement en direct">
+  <div class="flex flex-wrap gap-2 text-xs font-semibold">
+    {chans.map((c, i) => <span class:list={['rounded-full px-3 py-1', i === 2 ? 'bg-brand text-white' : 'bg-ink/5 text-muted']}># {c}</span>)}
+  </div>
+  <div class="ap-15 mt-4 rounded-2xl border border-line p-4">
+    <div class="flex items-center gap-3">
+      <span class="grid size-9 place-items-center rounded-full bg-ok text-sm font-bold text-white">LM</span>
+      <div><p class="text-sm font-semibold">Lucas M.</p><p class="text-xs text-muted">il y a 2 h</p></div>
+    </div>
+    <p class="mt-3 text-sm">Premier client signé grâce au module 3 ! Merci à tous pour vos retours sur mon offre 🙌</p>
+    <div class="mt-3 flex gap-4 text-xs font-semibold text-muted">
+      <span class="flex items-center gap-1"><Icon name="star" size={13} class="text-brand" /> 24</span>
+      <span class="flex items-center gap-1"><Icon name="chat" size={13} /> 8 réponses</span>
+    </div>
+  </div>
+  <div class="ap-45 mt-3 flex items-center gap-3 rounded-2xl bg-peach-50 p-3 text-sm">
+    <span class="pulse grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon name="video" size={15} /></span>
+    <span class="min-w-0 flex-1"><strong>Live questions-réponses</strong> · jeudi 18:00</span>
+    <span class="shrink-0 text-xs font-semibold text-ok-700">32 inscrits</span>
+  </div>
+</Frame>

@@ -1,0 +1,24 @@
+{
+  // Site www.rdvmaker.io : site statique (Astro) + relais vers les tunnels GHL
+  "name": "rdvmaker",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": false,
+  // À activer le jour de la bascule (voir MIGRATION.md, étape 6). Avant : tester sur l'adresse de préproduction.
+  // "routes": [{ "pattern": "www.rdvmaker.io", "custom_domain": true }],
+  "routes": [{ "pattern": "nouveau.rdvmaker.io", "custom_domain": true }],
+  "main": "worker/index.js",
+  "observability": { "enabled": true },
+  "vars": {
+    // Hôte connecté dans GHL pour les tunnels (à créer, voir MIGRATION.md étape 3)
+    "GHL_ORIGIN": "pages.rdvmaker.io",
+    // Chemins à rediriger vers GHL plutôt qu'à relayer (séparés par des virgules), si un test de relais échoue
+    "REDIRECT_TO_ORIGIN": ""
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Les pages inconnues du site passent au script (relais GHL), au lieu d'une 404 immédiate
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,0 +1,43 @@
+---
+/* Fenêtre « M'écrire » : formulaire de contact GHL dans une modale, ouverte par tout élément [data-contact]. */
+import Icon from './Icon.astro';
+import { links, company } from '../config/site';
+---
+<dialog id="contact-modal" class="m-auto w-[calc(100%-2rem)] max-w-xl overflow-visible rounded-[28px] bg-transparent p-0 backdrop:bg-night/70 backdrop:backdrop-blur-sm" aria-labelledby="contact-modal-title">
+  <div class="relative max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-white shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)]">
+    <button type="button" class="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-peach-50 text-ink hover:bg-peach" aria-label="Fermer" data-contact-close><Icon name="x" size={18} stroke={2.5} /></button>
+    <div class="bg-peach-50 px-6 pb-6 pt-8 sm:px-10">
+      <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white"><Icon name="mail" size={22} /></span>
+      <h2 id="contact-modal-title" class="mt-4 text-2xl sm:text-3xl">M’écrire</h2>
+      <p class="mt-3 text-muted">Une question avant de te lancer ?</p>
+      <p class="mt-2 text-muted">Je te réponds personnellement sous {company.responseTime}.</p>
+    </div>
+    <div class="px-3 pb-4 sm:px-6">
+      <iframe data-src={links.contactForm} id={`inline-${links.contactFormId}`} title="Formulaire de contact RDV Maker" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Contact - site rdvmaker.io" data-height="520" data-layout-iframe-id={`inline-${links.contactFormId}`} data-form-id={links.contactFormId} class="block min-h-[520px] w-full border-0"></iframe>
+    </div>
+    <p class="border-t border-line px-6 py-4 text-center text-sm text-muted sm:px-10">Déjà client ? Passe par la section Support de ton compte RDV Maker.</p>
+  </div>
+</dialog>
+<script>
+  const dlg = document.getElementById('contact-modal') as HTMLDialogElement | null;
+  if (dlg) {
+    const frame = dlg.querySelector('iframe') as HTMLIFrameElement;
+    const open = () => {
+      if (!frame.src) {
+        frame.src = frame.dataset.src!;
+        if (!document.querySelector('script[src*="form_embed.js"]')) {
+          const s = document.createElement('script'); s.src = 'https://link.rdvmaker.io/js/form_embed.js'; document.body.appendChild(s);
+        }
+      }
+      dlg.showModal();
+      const w = window as any; if (typeof w.gtag === 'function') w.gtag('event', 'contact_modal_open');
+    };
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('[data-contact]');
+      if (t) { e.preventDefault(); open(); }
+    });
+    dlg.querySelector('[data-contact-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    if (location.hash === '#ecrire') open();
+  }
+</script>

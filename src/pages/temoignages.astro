@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { testimonials, testimonialTags, videoTestimonials, shortQuotes } from '../data/people';
+import VideoCard from '../components/VideoCard.astro';
+import Quote from '../components/Quote.astro';
+import { cases, extraQuote } from '../data/services';
+import { media } from '../data/media';
+import { links } from '../config/site';
+const used = Object.keys(testimonialTags).filter((k) => testimonials.some((t) => t.tags.includes(k)));
+---
+<Base title="Témoignages et avis clients" description="Les avis Google des indépendants qui utilisent RDV Maker : prise de rendez-vous, CRM, automatisations, support. Note de 5,0 sur 5." crumbs={[{ name: 'Témoignages', href: '/temoignages/' }]}>
+  <PageHero kicker="Témoignages" title="Ils ont arrêté de jongler entre cinq outils." lead="Ces avis ont été publiés sur Google par des clients de RDV Maker. Nous les reproduisons tels quels." center>
+    <div class="mt-8 flex justify-center">
+      {links.googleReviews ? <a href={links.googleReviews} rel="noopener"><img src={media.googleBadge} alt="Note de 5,0 sur 5 sur Google" width="180" height="29" class="h-7 w-auto" /></a> : <img src={media.googleBadge} alt="Note de 5,0 sur 5 sur Google" width="180" height="29" class="h-7 w-auto" />}
+    </div>
+  </PageHero>
+  <section class="pb-16">
+    <div class="wrap">
+      <h2 class="h-section">En vidéo</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">{videoTestimonials.map((v) => <VideoCard {...v} />)}</div>
+      {shortQuotes.map((q) => <p class="mt-6 rounded-3xl bg-peach-50 p-6 text-center font-display text-xl font-bold">« {q.quote} » <span class="block text-base font-medium text-muted sm:inline">{q.name}, {q.role.toLowerCase()}</span></p>)}
+    </div>
+  </section>
+  <section class="pb-20">
+    <div class="wrap">
+      <h2 class="h-section mb-8">Leurs avis Google</h2>
+      <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer les témoignages">
+        <button type="button" class="chip aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white" aria-pressed="true" data-filter="all">Tous</button>
+        {used.map((k) => <button type="button" class="chip aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white" aria-pressed="false" data-filter={k}>{testimonialTags[k]}</button>)}
+      </div>
+      <div class="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
+        {testimonials.map((t) => <div class="mb-6 break-inside-avoid" data-tags={t.tags.join(' ')}><TestimonialCard t={t} full /></div>)}
+      </div>
+      <div class="mt-6 rounded-3xl border border-dashed border-line p-8 text-center text-muted" data-video-slot hidden>
+        <!-- Emplacement prévu pour les témoignages vidéo : retirer l'attribut hidden et insérer les vidéos ici -->
+      </div>
+    </div>
+  </section>
+  <section class="section bg-band">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker !text-brand">Mise en place sur mesure</p>
+        <h2 class="h-section !text-band">Ils ont confié la mise en place à Geoffrey</h2>
+        <p class="mt-4 text-lg text-band-muted">Avis publiés par les clients de son accompagnement sur mesure.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {cases.filter((c) => c.quote).map((c) => <Quote text={c.quote!.text} author={c.quote!.author} source={c.quote!.source} dark />)}
+        <Quote text={extraQuote.text} author={extraQuote.author} source={extraQuote.source} dark />
+      </div>
+      <a href="/accompagnement/" class="btn-primary mt-10">Découvrir l’accompagnement</a>
+    </div>
+  </section>
+  <CtaBand loc="testimonials_final" />
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-tags]').forEach((el) => { el.hidden = f !== 'all' && !el.dataset.tags!.split(' ').includes(f); });
+  }));
+</script>

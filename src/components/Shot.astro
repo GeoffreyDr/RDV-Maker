@@ -1,0 +1,10 @@
+---
+interface Props { src: string; alt: string; class?: string; eager?: boolean; w?: number; h?: number }
+const { src, alt, class: cls = '', eager = false, w = 1200, h = 760 } = Astro.props;
+---
+<div class:list={['shot', cls]}>
+  <div class="flex items-center gap-1.5 border-b border-line bg-peach-50 px-4 py-2.5" aria-hidden="true">
+    <span class="size-2.5 rounded-full bg-[#f2b8a0]"></span><span class="size-2.5 rounded-full bg-[#f5d39a]"></span><span class="size-2.5 rounded-full bg-[#bfe0b5]"></span>
+  </div>
+  <img src={src} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" class="block w-full bg-white" />
+</div>

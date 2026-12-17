@@ -1,0 +1,6 @@
+---
+import { media } from '../data/media';
+interface Props { class?: string; light?: boolean }
+const { class: cls = 'h-8 w-auto', light = false } = Astro.props;
+---
+<img src={media.logo} alt="RDV Maker" width="193" height="32" class:list={[cls, light && 'brightness-0 invert']} loading="eager" decoding="async" />

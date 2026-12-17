@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { academy } from '../config/site';
+
+const main = [
+  { href: '/blog/', icon: 'file', label: 'Le blog', desc: 'Des guides concrets sur le CRM, la prise de rendez-vous, les relances, les avis et l’IA.' },
+  { href: '/rdv-academy/', icon: 'book', label: 'RDV Academy', desc: `La formation en ${academy.modules} modules pour remplir ton agenda, de l’offre à la publicité.` },
+  { href: '/temoignages/', icon: 'star', label: 'Témoignages', desc: 'Les avis Google et les vidéos des indépendants qui utilisent RDV Maker.' },
+  { href: '/accompagnement/', icon: 'wrench', label: 'Mise en place sur mesure', desc: 'Je construis ton système avec toi, de la cartographie à la formation de ton équipe.' },
+  { href: '/ambassadeurs/', icon: 'gift', label: 'Programme ambassadeur', desc: 'Recommande RDV Maker et touche une commission sur chaque abonnement.' },
+  { href: '/a-propos/', icon: 'heart', label: 'Qui est derrière RDV Maker', desc: 'Mon parcours, et pourquoi j’ai construit cet outil.' },
+];
+---
+<Base title="Ressources : formation, témoignages et accompagnement" description="Toutes les ressources RDV Maker : la formation RDV Academy, les témoignages clients, l’accompagnement sur mesure et le programme ambassadeur." crumbs={[{ name: 'Ressources', href: '/ressources/' }]}>
+  <PageHero kicker="Ressources" title="Tout pour bien démarrer." lead="Blog, formation, témoignages, accompagnement : tout ce qui t’aide à remplir ton agenda avec RDV Maker." />
+
+  <section class="pb-16">
+    <div class="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {main.map((r) => (
+        <a href={r.href} class="group card flex flex-col transition hover:border-brand">
+          <span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={r.icon} size={24} /></span>
+          <h2 class="mt-5 text-xl">{r.label}</h2>
+          <p class="mt-2 text-muted">{r.desc}</p>
+          <span class="mt-auto inline-flex items-center gap-1 pt-5 font-semibold text-brand-700">Découvrir <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+
+  <CtaBand loc="ressources" />
+</Base>

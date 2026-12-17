@@ -1,0 +1,24 @@
+---
+/* Animation : case de consentement cochée par le visiteur, puis désinscription respectée. */
+import Frame from '../../mock/Frame.astro';
+import Icon from '../../Icon.astro';
+---
+<div class="anim">
+  <Frame title="Formulaire · Guide gratuit" label="Animation : une case de consentement non pré-cochée et une désinscription prise en compte">
+    <div class="space-y-2 text-sm">
+      <p class="rounded-xl border border-line px-3 py-2 text-muted">claire@exemple.fr</p>
+      <label class="flex items-start gap-3 rounded-xl border border-line p-3">
+        <span class="relative mt-0.5 grid size-5 shrink-0 place-items-center rounded border-2 border-ink/25">
+          <span class="hl-15 absolute -inset-0.5 grid place-items-center rounded bg-brand text-white"><Icon name="check" size={12} stroke={3} /></span>
+        </span>
+        <span>J’accepte de recevoir les conseils et offres par email. <span class="text-muted">Désinscription en un clic.</span></span>
+      </label>
+      <p class="ap-25 rounded-full bg-brand py-2.5 text-center font-bold text-white">Recevoir le guide</p>
+      <p class="ap-35 flex items-center gap-2 text-xs text-muted"><Icon name="shield" size={13} /> Consentement enregistré dans la fiche, avec sa date</p>
+    </div>
+    <div class="ap-55 mt-4 rounded-2xl bg-ink/[.04] p-3 text-xs text-muted">
+      … Tu reçois cet email car tu t’es inscrite sur mon site. <span class="relative font-semibold text-ink underline">Se désinscrire<span class="win-60-70 absolute -right-6 -top-1 text-lg no-underline">👆</span></span>
+    </div>
+    <p class="ap-75 mt-2 flex items-center gap-2 rounded-2xl bg-ok-50 p-3 text-sm font-semibold text-ok-700"><Icon name="check" size={15} stroke={3} /> Désinscrite · plus aucun email marketing</p>
+  </Frame>
+</div>

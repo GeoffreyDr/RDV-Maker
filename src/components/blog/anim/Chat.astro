@@ -1,0 +1,20 @@
+---
+/* Animation : à 22 h, l'agent IA répond au prospect et réserve un créneau. */
+import Frame from '../../mock/Frame.astro';
+import Icon from '../../Icon.astro';
+---
+<div class="anim">
+  <Frame title="Conversations · Instagram · 22:14" label="Animation : un agent IA répond à un prospect le soir et réserve un rendez-vous">
+    <div class="space-y-2.5 text-sm">
+      <p class="ap-5 max-w-[80%] rounded-2xl rounded-tl-sm bg-ink/[.05] px-3 py-2">Bonsoir, vous faites des séances le samedi ?</p>
+      <div class="win-15-27 typing flex w-14 gap-1 rounded-2xl bg-peach-50 px-3 py-3 ml-auto"><span class="size-1.5 rounded-full bg-brand"></span><span class="size-1.5 rounded-full bg-brand"></span><span class="size-1.5 rounded-full bg-brand"></span></div>
+      <p class="ap-30 ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-ink px-3 py-2 text-white">Bonsoir ! Oui, le samedi matin. Il reste samedi 10:00 ou 11:30. Lequel te va ?</p>
+      <p class="ap-45 max-w-[80%] rounded-2xl rounded-tl-sm bg-ink/[.05] px-3 py-2">10h c’est parfait</p>
+      <p class="ap-60 ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-ink px-3 py-2 text-white">C’est réservé pour samedi 10:00 ✅ Tu reçois la confirmation par SMS.</p>
+      <div class="ap-75 flex items-center gap-2 rounded-2xl border border-brand/40 bg-peach-50 p-2.5 text-xs">
+        <Icon name="calendar" size={15} class="text-brand-700" /><span><strong>Samedi 10:00</strong> ajouté à ton agenda</span>
+        <span class="ml-auto inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 font-semibold text-muted"><Icon name="sparkles" size={11} /> Agent IA</span>
+      </div>
+    </div>
+  </Frame>
+</div>

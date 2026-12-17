@@ -1,0 +1,38 @@
+---
+/* CRM : la fiche d'un client et tout son historique, au même endroit. */
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+const timeline = [
+  { i: 'layout', t: 'A rempli le formulaire du site', d: 'Lundi 9:12', c: 'bg-peach text-brand-700' },
+  { i: 'calendar', t: 'Appel découverte réservé', d: 'Lundi 9:14 · jeudi 10:00', c: 'bg-peach text-brand-700' },
+  { i: 'file', t: 'Devis accepté en ligne', d: 'Jeudi 15:40 · 1 200 €', c: 'bg-peach text-brand-700' },
+  { i: 'card', t: 'Acompte payé', d: 'Jeudi 15:42 · 360 €', c: 'bg-ok-50 text-ok' },
+];
+---
+<Frame title="Contacts · Claire Martin" label="Exemple de fiche client RDV Maker avec l’historique des échanges">
+  <div class="flex items-center gap-4">
+    <span class="grid size-14 shrink-0 place-items-center rounded-full bg-brand font-display text-xl font-bold text-white">CM</span>
+    <div class="min-w-0">
+      <p class="font-display text-lg font-bold">Claire Martin</p>
+      <p class="truncate text-sm text-muted">claire.martin@exemple.fr · 06 12 34 56 78</p>
+    </div>
+  </div>
+  <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+    <span class="rounded-full bg-ok-50 px-2.5 py-1 text-ok-700">Cliente</span>
+    <span class="rounded-full bg-peach px-2.5 py-1 text-brand-700">Accompagnement 3 mois</span>
+    <span class="rounded-full bg-ink/5 px-2.5 py-1 text-muted">Source : site</span>
+  </div>
+  <ol class="mt-5 space-y-3 border-l-2 border-line pl-4">
+    {timeline.map((e, i) => (
+      <li class:list={['relative', ['ap-5', 'ap-20', 'ap-35', 'ap-50'][i]]}>
+        <span class:list={['absolute -left-[29px] grid size-6 place-items-center rounded-full ring-4 ring-white', e.c]}><Icon name={e.i} size={13} /></span>
+        <p class="text-sm font-semibold">{e.t}</p>
+        <p class="text-xs text-muted">{e.d}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="ap-65 mt-5 flex items-center gap-3 rounded-2xl bg-peach-50 p-3 text-sm">
+    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon name="bell" size={15} /></span>
+    <span><strong>Prochaine étape</strong> · séance de lancement lundi 14:00</span>
+  </div>
+</Frame>

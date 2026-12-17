@@ -1,0 +1,9 @@
+---
+interface Props { text: string; author: string; source?: string; dark?: boolean; class?: string }
+const { text, author, source, dark = false, class: cls = '' } = Astro.props;
+---
+<figure class:list={['rounded-3xl p-7 sm:p-9', dark ? 'bg-band-card text-band' : 'bg-peach-50', cls]}>
+  <svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true" class="text-brand"><path fill="currentColor" d="M0 28V16.8C0 7.6 5 1.9 15 0l1.6 3.8C11.3 5.4 8.6 8.6 8.4 13.4H15V28H0Zm20.4 0V16.8C20.4 7.6 25.4 1.9 35.4 0L37 3.8c-5.3 1.6-8 4.8-8.2 9.6h6.6V28H20.4Z"/></svg>
+  <blockquote class:list={['mt-4 text-lg leading-relaxed', dark ? 'text-band' : 'text-ink']}>{text}</blockquote>
+  <figcaption class:list={['mt-5 text-[15px]', dark ? 'text-band-muted' : 'text-muted']}><strong class:list={[dark ? 'text-band' : 'text-ink']}>{author}</strong>{source && <span> · {source}</span>}</figcaption>
+</figure>

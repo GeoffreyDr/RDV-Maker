@@ -1,0 +1,15 @@
+---
+import Icon from '../Icon.astro';
+import { trialHref, pricing } from '../../config/site';
+interface Props { title?: string; text?: string }
+const { title = 'Tout ça est déjà prêt dans RDV Maker.', text = `Le parcours, les messages et les automatisations sont en place dès l’ouverture du compte. Essaie gratuitement pendant ${pricing.trialDays} jours.` } = Astro.props;
+---
+<aside class="not-prose my-12 overflow-hidden rounded-3xl bg-band p-6 sm:p-8">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="font-display text-xl font-bold text-band">{title}</p>
+      <p class="mt-2 text-band-muted">{text}</p>
+    </div>
+    <a href={trialHref()} data-track="cta_trial_click" data-loc="blog_inline" class="btn-primary shrink-0">Essai gratuit <Icon name="arrow" size={18} /></a>
+  </div>
+</aside>

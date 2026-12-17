@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { trialHref, links, pricing } from '../config/site';
+interface Props { title?: string; text?: string; loc?: string }
+const { title = 'Tes prochains rendez-vous clients commencent aujourd’hui.', text = `Essaie RDV Maker gratuitement pendant ${pricing.trialDays} jours. Ton tunnel est déjà prêt : tu personnalises, tu partages, les réservations arrivent.`, loc = 'cta_band' } = Astro.props;
+---
+<section class="bg-brand">
+  <div class="wrap grid items-center gap-8 py-16 md:grid-cols-[1.4fr_1fr] md:py-20">
+    <div>
+      <h2 class="h-section">{title}</h2>
+      <p class="mt-4 max-w-xl text-lg text-ink/80">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 md:items-end [&>a]:max-md:w-full">
+      <a href={trialHref()} class="btn btn-lg bg-ink text-white hover:bg-night-2" data-track="cta_trial_click" data-loc={loc} data-pass>Démarrer mon essai gratuit <Icon name="arrow" size={20} /></a>
+      <a href={links.demo} class="btn btn-lg border-2 border-ink/25 text-ink hover:border-ink/60" data-track="cta_demo_click" data-loc={loc} data-pass>Réserver une démo</a>
+      <p class="text-sm text-ink/75">{pricing.trialDays} jours d’essai. Sans engagement, résiliable en un clic.</p>
+    </div>
+  </div>
+</section>

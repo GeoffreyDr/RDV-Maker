@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { testimonials } from '../data/people';
+import { features } from '../data/features';
+import { media } from '../data/media';
+import { links, proof, pricing, trialHref } from '../config/site';
+
+const timeline = [
+  { min: '0 → 5 min', t: 'On parle de toi', d: 'Ton activité, tes clients, la façon dont tu prends tes rendez-vous aujourd’hui et ce qui te fait perdre du temps.', icon: 'chat' },
+  { min: '5 → 20 min', t: 'Je te montre RDV Maker sur ton cas', d: 'Pas une présentation générique : on part de ton activité et on regarde ce que l’outil change concrètement pour toi.', icon: 'play' },
+  { min: '20 → 25 min', t: 'On dessine ton plan', d: 'Ce qu’il faut mettre en place, dans quel ordre, et combien de temps ça prend. Tu repars avec une feuille de route claire.', icon: 'kanban' },
+  { min: '25 → 30 min', t: 'Toutes tes questions', d: 'Tarif, essai gratuit, reprise de tes contacts, accompagnement : on fait le tour, sans détour.', icon: 'sparkles' },
+];
+
+const showSlugs = ['prise-de-rendez-vous', 'emails-sms-automatises', 'crm', 'paiements-devis-contrats', 'avis-clients', 'intelligence-artificielle'];
+const show = showSlugs.map((s) => features.find((f) => f.slug === s)).filter(Boolean) as typeof features;
+
+const takeaways = [
+  { t: 'Une réponse claire', d: 'RDV Maker est-il fait pour toi ? Si ce n’est pas le cas, je te le dis, et je t’oriente vers ce qui te conviendra mieux.', icon: 'check' },
+  { t: 'Un plan d’action', d: 'Les 3 ou 4 premières choses à mettre en place pour gagner des rendez-vous, que tu choisisses RDV Maker ou non.', icon: 'clipboard' },
+  { t: 'Un démarrage facile', d: `Si tu te lances, tu sais exactement par où commencer ton essai de ${pricing.trialDays} jours : ton tunnel est déjà prêt.`, icon: 'zap' },
+];
+
+const pick = (names: string[]) => names.map((n) => testimonials.find((t) => t.name === n)).filter(Boolean) as typeof testimonials;
+const quotes = pick(['Anne Corman', 'Valéria Ilieva', 'Estelle Buissart']);
+
+const faq = [
+  { q: 'Est-ce un appel commercial déguisé ?', a: 'Non. C’est une vraie démonstration, centrée sur ton activité. Si RDV Maker n’est pas fait pour toi, je te le dis franchement.' },
+  { q: 'Je dois préparer quelque chose ?', a: 'Rien d’obligatoire. Si tu as un site, une page de réservation ou des outils que tu utilises déjà, garde-les sous la main : on gagnera du temps.' },
+  { q: 'Comment se passe la visio ?', a: 'Tu reçois le lien de la visio par email dès ta réservation, avec un rappel avant le rendez-vous. Il suffit de cliquer, rien à installer.' },
+  { q: 'Je peux tester sans démo ?', a: `Bien sûr. L’essai gratuit de ${pricing.trialDays} jours te donne accès à tout, avec ton tunnel déjà installé. La démo sert à aller plus vite et à poser tes questions.` },
+  { q: 'Et si j’ai déjà un autre outil ?', a: 'C’est le cas le plus fréquent. On regarde ensemble ce que tu utilises, ce que RDV Maker remplace et comment reprendre tes contacts.' },
+];
+
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Réserve ta démonstration de RDV Maker" description="30 minutes en visio pour voir RDV Maker sur ton activité : prise de rendez-vous, rappels automatiques, CRM, paiements et avis. Sans engagement. Choisis ton créneau." crumbs={[{ name: 'Démonstration', href: '/demo/' }]} schema={schema}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative pt-10 pb-12 text-center lg:pt-14">
+      <p class="kicker justify-center"><Icon name="video" size={16} /> Démonstration · 30 min · offerte</p>
+      <h1 class="h-page mx-auto max-w-4xl">Réserve ta démo, et vois RDV Maker tourner sur ton activité.</h1>
+      <p class="lead mx-auto mt-6 max-w-2xl">30 minutes en visio pour comprendre ce que l’outil change pour toi, poser toutes tes questions et repartir avec un plan clair.</p>
+      <ul class="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8">
+        <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Une démo sur ton cas</li>
+        <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Avec Geoffrey, le fondateur</li>
+        <li class="flex gap-2"><Icon name="check" size={20} stroke={3} class="mt-0.5 shrink-0 text-ok" />Sans engagement</li>
+      </ul>
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <img src={media.geoffreyPortrait} alt="Geoffrey Drouhard, fondateur de RDV Maker" width="56" height="56" class="size-14 rounded-full object-cover ring-4 ring-peach" loading="eager" />
+        <div class="text-left">
+          <p class="font-semibold">Geoffrey Drouhard</p>
+          <p class="text-sm text-muted">Fondateur de RDV Maker · {proof.crmYears} ans dans les CRM · {proof.maltRating} sur Malt</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDRIER, PLEINE LARGEUR (version ordinateur du widget) -->
+  <section class="pb-16 lg:pb-20" id="reserver">
+    <div class="wrap">
+      <div class="mx-auto max-w-[1100px]">
+        <p class="mb-4 flex items-center justify-center gap-2 text-sm font-semibold text-brand-700"><Icon name="calendar" size={18} /> Choisis ton créneau : tu reçois aussitôt la confirmation et le lien de la visio par email.</p>
+        <iframe src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_1734370000002" allow="payment" title="Calendrier de réservation d’une démonstration RDV Maker" scrolling="no" class="block min-h-[700px] w-full overflow-hidden border-0"></iframe>
+        <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+        <p class="mt-4 text-center text-sm text-muted">Le calendrier ne s’affiche pas ? <a href={links.demoCalendar} class="font-medium text-brand-700 underline" data-track="cta_demo_click" data-loc="demo_fallback" data-pass>Ouvre-le dans un nouvel onglet</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉROULÉ -->
+  <section class="section bg-band">
+    <div class="wrap">
+      <p class="kicker justify-center text-center"><Icon name="clock" size={16} /> Le déroulé</p>
+      <h2 class="h-section text-center">30 minutes, quatre temps.</h2>
+      <p class="lead mx-auto mt-4 max-w-2xl text-center">Tu sais à l’avance comment on utilise ce temps ensemble. Pas de blabla, pas de surprise.</p>
+      <ol class="relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {timeline.map((s, i) => (
+          <li class="card relative flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={s.icon} size={22} /></span>
+              <span class="rounded-full bg-band-card px-3 py-1 text-xs font-bold text-brand-700 ring-1 ring-brand/30">{s.min}</span>
+            </div>
+            <p class="mt-5 font-display text-sm font-bold text-muted">Temps {i + 1}</p>
+            <h3 class="mt-1 text-xl">{s.t}</h3>
+            <p class="mt-3 text-muted">{s.d}</p>
+            <div class="mt-auto pt-5" aria-hidden="true">
+              <div class="h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand" style={`width:${(i + 1) * 25}%`}></div></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CE QUE JE PEUX TE MONTRER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="kicker justify-center"><Icon name="play" size={16} /> En direct pendant la démo</p>
+        <h2 class="h-section">Ce que je peux te montrer.</h2>
+        <p class="lead mt-4">On choisit ensemble ce qui compte pour toi. Voici ce qu’on regarde le plus souvent.</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {show.map((f) => (
+          <a href={`/fonctionnalites/${f.slug}/`} class="group card flex gap-5 transition hover:-translate-y-1 hover:border-brand">
+            <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-peach text-brand-700 transition group-hover:rotate-6"><Icon name={f.icon} size={26} /></span>
+            <span>
+              <h3 class="text-lg">{f.name}</h3>
+              <p class="mt-2 text-[15px] text-muted">{f.short}</p>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TU REPARS AVEC -->
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <h2 class="h-section text-center">Tu repars avec…</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {takeaways.map((t, i) => (
+          <div class="card text-center">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-brand text-white"><Icon name={t.icon} size={28} /></span>
+            <p class="mt-5 font-display text-4xl font-extrabold text-brand/30">0{i + 1}</p>
+            <h3 class="mt-1 text-xl">{t.t}</h3>
+            <p class="mt-3 text-muted">{t.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="#reserver" class="btn-primary btn-lg" data-track="cta_demo_click" data-loc="demo_takeaways">Je choisis mon créneau <Icon name="arrow" size={20} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="kicker justify-center"><Icon name="star" size={16} /> Avis Google</p>
+        <h2 class="h-section">Ce qu’en disent nos clients.</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {quotes.map((t) => <TestimonialCard t={t} />)}
+      </div>
+      <p class="mt-8 text-center"><a href="/temoignages/" class="font-semibold text-brand-700 underline">Voir tous les témoignages</a></p>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Avant de réserver" />
+
+  <!-- RAPPEL FINAL -->
+  <section class="section pt-0">
+    <div class="wrap">
+      <div class="card flex flex-col items-center gap-6 bg-band p-8 text-center sm:p-12 md:flex-row md:text-left">
+        <span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-brand text-white"><Icon name="calendar" size={30} /></span>
+        <div class="flex-1">
+          <h2 class="text-2xl sm:text-3xl">Ton créneau t’attend.</h2>
+          <p class="mt-2 text-muted">30 minutes, en visio, sans engagement. Ou commence directement ton essai de {pricing.trialDays} jours.</p>
+        </div>
+        <div class="flex w-full flex-col gap-3 md:w-auto">
+          <a href="#reserver" class="btn-primary" data-track="cta_demo_click" data-loc="demo_bottom">Réserver ma démo <Icon name="arrow" size={18} /></a>
+          <a href={trialHref()} class="btn-secondary" data-track="cta_trial_click" data-loc="demo_bottom" data-pass>Essayer gratuitement</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

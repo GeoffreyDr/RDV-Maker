@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FounderStory from '../components/FounderStory.astro';
+import { company, proof } from '../config/site';
+const values = [
+  { icon: 'clock', t: 'Réactivité assurée', d: 'On te répond vite et de façon personnalisée, pour que tu ne te sentes jamais seul(e) face à l’outil.' },
+  { icon: 'heart', t: 'Expertise bienveillante', d: 'Une écoute attentive, par quelqu’un qui comprend les réalités de ton métier et te conseille avec tact.' },
+  { icon: 'users', t: 'Accompagnement personnalisé', d: 'Chaque activité est unique. Nos réponses s’adaptent à tes besoins et à ta façon de travailler.' },
+];
+---
+<Base title="À propos de RDV Maker et de son fondateur" description="RDV Maker est né d'une conviction : un indépendant ne devrait pas avoir besoin de cinq logiciels et de semaines de technique pour obtenir des rendez-vous. Découvre son histoire." crumbs={[{ name: 'À propos', href: '/a-propos/' }]}>
+  <PageHero kicker="À propos" title="Des rendez-vous, pas des nœuds au cerveau." lead="Lutter pour trouver des clients, bricoler des tunnels sans savoir s’ils vont convertir, empiler les abonnements : c’est épuisant, et ce n’est pas une fatalité." />
+  <section class="pb-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div class="space-y-5 text-lg text-muted">
+        <p>Ce qu’il faut à un indépendant, ce n’est pas un master en marketing digital. C’est un cadre clair, une méthode concrète et des outils déjà prêts à l’emploi.</p>
+        <p>C’est exactement ce que RDV Maker propose : un outil unique, livré avec un tunnel de prise de rendez-vous déjà construit, et un vrai humain, son fondateur, pour t’aider à le faire tourner.</p>
+        <p>Depuis le lancement, nos clients ont généré <strong class="text-ink">plus de {proof.appointments} rendez-vous</strong>, avec <strong class="text-ink">{proof.attendance} de présence</strong>.</p>
+      </div>
+      <div class="card bg-peach-50">
+        <p class="font-semibold">RDV Maker est édité par</p>
+        <p class="mt-2 text-muted">{company.legalName}<br />{company.address}<br />{company.rcs}</p>
+        <p class="mt-4 text-muted">Directeur de la publication : {company.director}</p>
+      </div>
+    </div>
+  </section>
+  <FounderStory full />
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <h2 class="h-section text-center">Ce qui ne change pas</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((v) => <div class="card"><span class="grid size-12 place-items-center rounded-2xl bg-peach text-brand-700"><Icon name={v.icon} size={22} /></span><h3 class="mt-4 text-xl">{v.t}</h3><p class="mt-2 text-muted">{v.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand loc="about_final" />
+</Base>

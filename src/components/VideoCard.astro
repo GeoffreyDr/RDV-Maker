@@ -1,0 +1,13 @@
+---
+/* Témoignage vidéo Wistia, avec la vraie miniature du lecteur. */
+import Wistia from './Wistia.astro';
+interface Props { wistia: string; name: string; role?: string; quote: string; dark?: boolean }
+const { wistia, name, role, quote, dark = false } = Astro.props;
+---
+<figure class:list={['flex h-full flex-col overflow-hidden rounded-3xl border', dark ? 'border-band bg-band-card text-band' : 'border-line bg-white']}>
+  <Wistia id={wistia} title={`Témoignage de ${name}`} />
+  <figcaption class="flex flex-1 flex-col p-6">
+    <p class:list={['font-display text-lg font-bold leading-snug', dark && '!text-band']}>« {quote} »</p>
+    <p class:list={['mt-3 text-sm', dark ? 'text-band-muted' : 'text-muted']}><strong class:list={[dark ? 'text-band' : 'text-ink']}>{name}</strong>{role ? `, ${role.toLowerCase()}` : ''}</p>
+  </figcaption>
+</figure>

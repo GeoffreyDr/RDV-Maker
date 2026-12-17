@@ -1,0 +1,181 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import ContactModal from '../components/ContactModal.astro';
+import TrialModal from '../components/TrialModal.astro';
+import Icon from '../components/Icon.astro';
+import { site, company, tracking, trialHref, pricing } from '../config/site';
+import { seo } from '../data/seo';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  crumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  fullTitle?: boolean;
+}
+const props = Astro.props;
+const o = seo[Astro.url.pathname] ?? {};
+const { ogImage = site.defaultOgImage, crumbs = [], schema = [], noindex = false } = props;
+const title = o.title ?? props.title;
+const description = o.description ?? props.description ?? site.defaultDescription;
+const fullTitle = props.fullTitle || !!o.title?.includes('RDV Maker');
+// Le suffixe de marque n'est ajouté que s'il tient dans 60 caractères.
+const pageTitle = fullTitle || `${title} | RDV Maker`.length > 60 ? title : `${title} | RDV Maker`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: 'RDV Maker',
+  url: site.url,
+  logo: 'https://assets.cdn.filesafe.space/n5nSYUypF6UZqRYSDEwo/media/6489c300ca5943f465383bb8.png',
+  email: company.email,
+  telephone: company.phoneIntl,
+  address: { '@type': 'PostalAddress', streetAddress: company.addressStreet, postalCode: company.addressZip, addressLocality: company.addressCity, addressCountry: 'FR' },
+  parentOrganization: { '@type': 'Organization', name: company.legalName },
+  founder: { '@type': 'Person', name: company.director },
+};
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: 'RDV Maker', url: site.url, inLanguage: 'fr-FR', publisher: { '@id': `${site.url}/#organization` } };
+const breadcrumb = crumbs.length
+  ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Accueil', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.url).href })) }
+  : null;
+const ld = [org, webSite, ...(breadcrumb ? [breadcrumb] : []), ...schema];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <meta name="theme-color" content="#fd8900" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://images.leadconnectorhq.com" />
+
+    <meta property="og:type" content={/^\/blog\/.+/.test(Astro.url.pathname) ? "article" : "website"} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content="RDV Maker" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline define:vars={{ ga4: tracking.ga4, pixel: tracking.metaPixel }}>
+      window.__RDVM = { ga4, pixel };
+    </script>
+  </head>
+  <body>
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Aller au contenu</a>
+    <Header />
+    {crumbs.length > 0 && (
+      <nav aria-label="Fil d'Ariane" class="wrap pt-6 text-sm text-muted">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-ink">Accueil</a></li>
+          {crumbs.map((c, i) => (
+            <li class="flex items-center gap-1.5">
+              <span aria-hidden="true">/</span>
+              {i === crumbs.length - 1 ? <span aria-current="page" class="text-ink">{c.name}</span> : <a href={c.href} class="hover:text-ink">{c.name}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+
+    <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-white/95 p-3 backdrop-blur transition-transform md:hidden" aria-hidden="true">
+      <a href={trialHref()} data-track="cta_trial_click" data-loc="sticky_mobile" data-pass class="btn-primary w-full" tabindex="-1">
+        Essai gratuit {pricing.trialDays} jours <Icon name="arrow" size={18} />
+      </a>
+    </div>
+
+    <ContactModal />
+    <TrialModal />
+    <CookieBanner />
+
+    <script>
+      // Barre CTA mobile : apparaît après le premier écran
+      const bar = document.getElementById('sticky-cta');
+      if (bar) {
+        const onScroll = () => {
+          const show = window.scrollY > 640 && !document.body.dataset.noSticky;
+          bar.classList.toggle('translate-y-full', !show);
+          bar.setAttribute('aria-hidden', String(!show));
+          bar.querySelector('a')?.setAttribute('tabindex', show ? '0' : '-1');
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // Transmission des paramètres de campagne (UTM, gclid, fbclid) vers les liens d'essai et de démo
+      const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+      const params = new URLSearchParams(location.search);
+      let stored: Record<string, string> = {};
+      try { stored = JSON.parse(sessionStorage.getItem('rdvm-utm') || '{}'); } catch {}
+      KEYS.forEach((k) => { const v = params.get(k); if (v) stored[k] = v; });
+      try { sessionStorage.setItem('rdvm-utm', JSON.stringify(stored)); } catch {}
+      if (Object.keys(stored).length) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-pass]').forEach((a) => {
+          if (!/^https?:/.test(a.getAttribute('href') || '')) return;
+          const u = new URL(a.href);
+          Object.entries(stored).forEach(([k, v]) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+          a.href = u.toString();
+        });
+      }
+
+      // Suivi des clics (envoyé seulement si l'outil de mesure a été accepté)
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const name = el.dataset.track!;
+        const loc = el.dataset.loc || location.pathname;
+        const w = window as any;
+        if (typeof w.gtag === 'function') w.gtag('event', name, { location: loc, page: location.pathname });
+        if (typeof w.fbq === 'function') w.fbq('trackCustom', name, { location: loc });
+      });
+    </script>
+    <script is:inline>
+      (function () {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var main = document.querySelector('main') || document.body;
+        var sections = [].slice.call(main.querySelectorAll('section')).slice(1);
+        var targets = [];
+        sections.forEach(function (sec) {
+          sec.querySelectorAll('h2, .lead, .kicker').forEach(function (el) { targets.push(el); });
+          sec.querySelectorAll('.grid').forEach(function (g) {
+            [].slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms'); targets.push(c); });
+          });
+          sec.querySelectorAll('figure, .card, details').forEach(function (el) { targets.push(el); });
+        });
+        var seen = new Set();
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        targets.forEach(function (el) {
+          if (seen.has(el) || el.closest('[data-filter-root] [data-cat][hidden], header, dialog')) return;
+          seen.add(el);
+          if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+          el.classList.add('reveal'); io.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

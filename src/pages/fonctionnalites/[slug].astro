@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import MockSite from '../../components/MockSite.astro';
+import MockPhone from '../../components/MockPhone.astro';
+import MockAI from '../../components/MockAI.astro';
+import MockStudio from '../../components/MockStudio.astro';
+import Booking from '../../components/mock/Booking.astro';
+import Pipeline from '../../components/mock/Pipeline.astro';
+import Workflow from '../../components/mock/Workflow.astro';
+import Contract from '../../components/mock/Contract.astro';
+import Reviews from '../../components/mock/Reviews.astro';
+import Social from '../../components/mock/Social.astro';
+import Course from '../../components/mock/Course.astro';
+import Community from '../../components/mock/Community.astro';
+import Quiz from '../../components/mock/Quiz.astro';
+const visuals: Record<string, any> = { 'prise-de-rendez-vous': Booking, crm: Pipeline, 'emails-sms-automatises': Workflow, 'paiements-devis-contrats': Contract, 'avis-clients': Reviews, 'reseaux-sociaux': Social, 'espace-de-formation': Course, communaute: Community, 'formulaires-et-quiz': Quiz };
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import TestimonialCard from '../../components/TestimonialCard.astro';
+import { features, featureBySlug, type Feature } from '../../data/features';
+import { featureExtras } from '../../data/featuresExtra';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import { testimonials } from '../../data/people';
+import { trialHref, links, pricing } from '../../config/site';
+
+export function getStaticPaths() { return features.map((f) => ({ params: { slug: f.slug }, props: { f } })); }
+const { f } = Astro.props as { f: Feature };
+const x = featureExtras[f.slug];
+const quote = testimonials.find((t) => t.tags.includes(f.slug)) ?? testimonials.find((t) => t.tags.includes('equipe'))!;
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) }];
+const videoHowto: Record<string, string> = {"prise-de-rendez-vous": "créer tes calendriers, régler tes disponibilités et partager ta page de réservation", "crm": "organiser tes contacts, ton pipeline et tes tâches", "emails-sms-automatises": "activer, modifier et créer tes automatisations", "paiements-devis-contrats": "connecter ton compte de paiement, préparer tes modèles de devis et de contrats", "avis-clients": "connecter ta fiche Google et lancer les demandes d’avis automatiques", "site-et-tunnels": "modifier ta page, ajouter un formulaire et brancher ton nom de domaine"};
+const howto = videoHowto[f.slug];
+const Visual = visuals[f.slug];
+---
+<Base title={f.metaTitle} description={f.metaDescription} crumbs={[{ name: 'Fonctionnalités', href: '/fonctionnalites/' }, { name: f.name, href: `/fonctionnalites/${f.slug}/` }]} schema={schema}>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-14 lg:pb-24">
+      <div>
+        <p class="kicker"><Icon name={f.icon} size={18} /> {f.name}</p>
+        <h1 class="h-page">{f.h1}</h1>
+        <div class="lead mt-6 space-y-3">{f.intro.map((p) => <p>{p}</p>)}</div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={trialHref()} class="btn-primary btn-lg" data-track="cta_trial_click" data-loc={`feature_${f.slug}`} data-pass>Essayer gratuitement</a>
+          <a href={links.demo} class="btn-secondary btn-lg" data-track="cta_demo_click" data-loc={`feature_${f.slug}`} data-pass>Voir une démo</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">{pricing.trialDays} jours d’essai gratuit. Sans engagement.</p>
+      </div>
+      {Visual ? <Visual /> : f.image ? <Shot src={f.image} alt={f.imageAlt!} eager /> : f.mock === 'phone' ? <MockPhone /> : f.mock === 'ai' ? <MockAI /> : <MockSite />}
+    </div>
+  </section>
+
+  {x && (
+    <section class="section">
+      <div class="wrap">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 class="h-section max-w-2xl">Comment ça marche</h2>
+          {x.stat && <p class="rounded-2xl bg-band px-6 py-4"><span class="font-display text-3xl font-extrabold text-brand">{x.stat.v}</span> <span class="text-band-muted">{x.stat.l}</span></p>}
+        </div>
+        <ol class="mt-10 grid gap-5 md:grid-cols-3">
+          {x.how.map((h, i) => (
+            <li class="relative rounded-3xl border border-line p-7">
+              <span class="font-display text-5xl font-extrabold text-brand/30">{i + 1}</span>
+              <h3 class="mt-2 text-xl">{h.t}</h3>
+              <p class="mt-2 text-muted">{h.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+
+  {f.slug === 'site-et-tunnels' && (
+    <section class="section">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="kicker"><Icon name="sparkles" size={16} /> Studio IA</p>
+          <h2 class="h-section">Ton site complet, créé en quelques minutes.</h2>
+          <p class="lead mt-5">Décris ton activité en quelques phrases, à l’écrit ou à voix haute.</p>
+          <p class="lead mt-3">Le Studio IA crée un site complet : pages, textes, images et prise de rendez-vous.</p>
+          <p class="lead mt-3">Ensuite, tu modifies ce que tu veux en le demandant simplement : « ajoute une section tarifs », « raccourcis le titre ».</p>
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              { i: 'zap', t: 'Un site complet en quelques minutes' },
+              { i: 'chat', t: 'Tu tapes ou tu parles' },
+              { i: 'pen', t: 'Chaque élément se modifie en une phrase' },
+              { i: 'layout', t: 'L’éditeur visuel reste à ta main' },
+            ].map((b) => <li class="flex items-center gap-3 font-semibold"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={b.i} size={20} /></span>{b.t}</li>)}
+          </ul>
+        </div>
+        <MockStudio />
+      </div>
+    </section>
+  )}
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">Ce que tu peux faire, concrètement</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {f.points.map((p) => (
+          <div class="card">
+            <span class="grid size-11 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={p.icon ?? 'check'} size={22} stroke={p.icon ? 2 : 3} /></span>
+            <h3 class="mt-4 text-lg">{p.title}</h3>
+            <p class="mt-2 text-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  {howto && (
+    <section class="pb-4 pt-16">
+      <div class="wrap">
+        <div class="flex flex-col gap-5 rounded-[28px] border border-ok/30 bg-ok-50 p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-ok text-white"><Icon name="play" size={26} /></span>
+          <div>
+            <h2 class="text-xl sm:text-2xl">Tout est expliqué en vidéo.</h2>
+            <p class="mt-2 text-muted">Le Démarrage rapide, inclus dans ton abonnement, te montre pas à pas comment {howto}.</p>
+            <p class="mt-1 text-muted">Pas besoin d’être technique : tu suis la vidéo, et c’est en place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+  {x && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="h-section max-w-3xl">Ce qui change pour toi</h2>
+        <div class="mt-10"><BeforeAfter items={x.ba} /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-band">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-2">
+      <div class="rounded-[32px] bg-band-card p-8 text-band sm:p-12">
+        <p class="kicker !text-brand">Exemple concret</p>
+        <h2 class="text-2xl !text-band sm:text-3xl">{f.example.who}</h2>
+        <div class="mt-6 space-y-4 text-lg text-band-muted">{f.example.story.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/).map((x) => <p>{x}</p>)}</div>
+      </div>
+      <TestimonialCard t={quote} />
+    </div>
+  </section>
+
+  <Faq items={f.faq} />
+
+  <section class="pb-20">
+    <div class="wrap">
+      <h2 class="text-2xl">À découvrir aussi</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {f.related.map((s) => { const r = featureBySlug(s); return (
+          <a href={`/fonctionnalites/${r.slug}/`} class="group card flex items-start gap-4 p-5 hover:border-brand">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={r.icon} size={20} /></span>
+            <span><span class="block font-semibold">{r.name}</span><span class="mt-1 block text-sm text-muted">{r.short}</span></span>
+          </a>
+        ); })}
+      </div>
+    </div>
+  </section>
+  <CtaBand loc={`feature_${f.slug}_final`} />
+</Base>

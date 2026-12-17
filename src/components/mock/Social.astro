@@ -1,0 +1,29 @@
+---
+/* Réseaux sociaux : une publication préparée une fois, programmée sur plusieurs réseaux. */
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+const nets = [
+  { n: 'Instagram', c: 'bg-[#e1306c]' },
+  { n: 'Facebook', c: 'bg-[#1877f2]' },
+  { n: 'LinkedIn', c: 'bg-[#0a66c2]' },
+  { n: 'Google', c: 'bg-[#34a853]' },
+];
+---
+<Frame title="Nouvelle publication" label="Exemple de publication programmée sur plusieurs réseaux sociaux dans RDV Maker">
+  <div class="flex flex-wrap gap-2">
+    {nets.map((x, i) => <span class:list={[['ap-5', 'ap-10', 'ap-15', 'ap-20'][i], 'inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-semibold']}><span class:list={['size-2.5 rounded-full', x.c]}></span>{x.n}<Icon name="check" size={12} stroke={3} class="text-ok" /></span>)}
+  </div>
+  <div class="ap-30 mt-4 overflow-hidden rounded-2xl border border-line">
+    <div class="grid aspect-[16/8] place-items-center bg-gradient-to-br from-peach to-brand/40">
+      <p class="font-display text-xl font-extrabold text-ink/80">3 conseils pour remplir ton agenda</p>
+    </div>
+    <div class="p-4 text-sm">
+      <p>Tu veux plus de rendez-vous sans passer tes soirées à relancer ? Voici les 3 réglages que je recommande à tous mes clients 👇</p>
+      <p class="ap-45 mt-2 flex items-center gap-1.5 text-xs font-bold text-ok-700"><Icon name="sparkles" size={13} /> Texte proposé par l’IA, adapté à chaque réseau</p>
+    </div>
+  </div>
+  <div class="ap-60 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ok-50 p-3 text-sm">
+    <span class="flex items-center gap-2"><span class="grid size-8 place-items-center rounded-full bg-ok text-white"><Icon name="calendar" size={15} /></span><span><strong>Programmée</strong> · jeudi à 18:00</span></span>
+    <span class="text-xs text-muted">4 réseaux, en une fois</span>
+  </div>
+</Frame>

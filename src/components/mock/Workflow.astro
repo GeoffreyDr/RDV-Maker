@@ -1,0 +1,25 @@
+---
+import Frame from './Frame.astro';
+import Icon from '../Icon.astro';
+const steps = [
+  { i: 'zap', t: 'Déclencheur', d: 'Rendez-vous réservé', c: 'bg-brand text-white' },
+  { i: 'mail', t: 'Email', d: 'Confirmation et lien de visio', c: 'bg-peach text-brand-700' },
+  { i: 'clock', t: 'Attendre', d: 'La veille, à 18 h', c: 'bg-ink/5 text-muted' },
+  { i: 'chat', t: 'SMS', d: 'Rappel du rendez-vous', c: 'bg-peach text-brand-700' },
+  { i: 'star', t: 'Après le rendez-vous', d: 'Demande d’avis Google', c: 'bg-ok-50 text-ok' },
+];
+---
+<Frame title="Automatisation : nouveau rendez-vous" label="Exemple d’automatisation RDV Maker : confirmation, rappel SMS et demande d’avis">
+  <ol class="mx-auto max-w-sm">
+    {steps.map((s, i) => (
+      <li class={['ap-5', 'ap-20', 'ap-35', 'ap-50', 'ap-65'][i]}>
+        <div class="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm">
+          <span class:list={['grid size-10 shrink-0 place-items-center rounded-xl', s.c]}><Icon name={s.i} size={20} /></span>
+          <span><span class="block text-xs font-bold uppercase tracking-wide text-muted">{s.t}</span><span class="block text-sm font-semibold">{s.d}</span></span>
+        </div>
+        {i < steps.length - 1 && <div class="mx-auto h-4 w-px bg-line"></div>}
+      </li>
+    ))}
+  </ol>
+  <p class="ap-80 mt-4 text-center text-xs text-muted">Une des 11 automatisations déjà prêtes dans ton compte</p>
+</Frame>

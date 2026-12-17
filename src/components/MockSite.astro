@@ -1,0 +1,23 @@
+---
+/* Illustration d'une page de présentation (pas de capture disponible) */
+---
+<div class="shot anim" role="img" aria-label="Illustration d’une page de présentation créée avec RDV Maker">
+  <div class="flex items-center gap-1.5 border-b border-line bg-peach-50 px-4 py-2.5">
+    <span class="size-2.5 rounded-full bg-[#f2b8a0]"></span><span class="size-2.5 rounded-full bg-[#f5d39a]"></span><span class="size-2.5 rounded-full bg-[#bfe0b5]"></span>
+    <span class="ml-3 flex-1 rounded-full bg-white px-3 py-1 text-xs text-muted">ton-domaine.fr/decouverte</span>
+  </div>
+  <div class="grid gap-6 p-6 sm:grid-cols-[1.2fr_1fr] sm:p-10">
+    <div>
+      <div class="h-3 w-24 rounded-full bg-brand/40"></div>
+      <div class="ap-5 mt-4 h-6 w-full rounded-lg bg-ink/85"></div>
+      <div class="ap-10 mt-2 h-6 w-4/5 rounded-lg bg-ink/85"></div>
+      <div class="ap-20 mt-5 space-y-2"><div class="h-2.5 rounded bg-ink/15"></div><div class="h-2.5 w-11/12 rounded bg-ink/15"></div><div class="h-2.5 w-3/4 rounded bg-ink/15"></div></div>
+      <div class="ap-30 pulse mt-6 h-10 w-44 rounded-full bg-brand"></div>
+    </div>
+    <div class="ap-40 rounded-2xl border border-line p-4">
+      <div class="h-3 w-28 rounded-full bg-ink/70"></div>
+      <div class="mt-4 grid grid-cols-7 gap-1.5">{Array.from({ length: 28 }).map((_, i) => <div class:list={['aspect-square rounded', i === 17 ? 'bg-brand' : [3, 8, 10, 15, 22].includes(i) ? 'bg-peach' : 'bg-ink/5']}></div>)}</div>
+      <div class="mt-4 grid grid-cols-3 gap-1.5">{['9:00', '10:30', '14:00'].map((h) => <div class="relative overflow-hidden rounded-lg border border-brand/40 py-1.5 text-center text-xs font-semibold text-brand-700">{h}{h === '14:00' && <span class="hl-60 absolute inset-0 grid place-items-center bg-brand text-white">14:00 ✓</span>}</div>)}</div>
+    </div>
+  </div>
+</div>

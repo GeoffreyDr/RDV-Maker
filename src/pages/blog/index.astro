@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { covers } from '../../components/blog/covers';
+import FilterBar from '../../components/FilterBar.astro';
+import { site } from '../../config/site';
+
+const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+const first = posts[0];
+const cats = [...new Set(posts.map((p) => p.data.category))];
+const slug = (c: string) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const options = cats.map((c) => ({ value: slug(c), label: c, count: posts.filter((p) => p.data.category === c).length }));
+const words = (b: string) => b.split(/\s+/).length;
+const mins = (p: (typeof posts)[number]) => Math.max(1, Math.round(words(p.body ?? '') / 230));
+const First = covers[first.data.cover];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Blog', name: 'Le blog RDV Maker', url: `${site.url}/blog/`, inLanguage: 'fr-FR',
+  publisher: { '@id': `${site.url}/#organization` },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${site.url}/blog/${p.id}/`, datePublished: p.data.publishedAt.toISOString() })),
+}];
+---
+<Base title="Blog" description="" crumbs={[{ name: 'Ressources', href: '/ressources/' }, { name: 'Blog', href: '/blog/' }]} schema={schema}>
+  <section class="bg-gradient-to-br from-peach-50 via-white to-[#e6f0fb] pt-10 pb-16 sm:pt-14">
+    <div class="wrap">
+      <p class="kicker">Le blog</p>
+      <h1 class="h-page max-w-3xl leading-[1.08]">Des guides concrets pour remplir ton agenda.</h1>
+      <p class="lead mt-4 max-w-2xl">CRM, rendez-vous, relances, avis, automatisations, IA : ce qui marche vraiment, expliqué simplement.</p>
+
+      <a href={`/blog/${first.id}/`} class="group mt-10 grid items-center gap-8 rounded-[32px] border border-line bg-white p-6 transition hover:border-brand sm:p-8 lg:grid-cols-2">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full bg-peach px-3 py-1 text-sm font-semibold text-brand-700"><Icon name="star" size={14} /> À lire en premier</span>
+          <h2 class="mt-4 text-2xl leading-tight sm:text-3xl">{first.data.title}</h2>
+          <p class="mt-3 text-muted">{first.data.description}</p>
+          <span class="mt-5 inline-flex items-center gap-2 font-semibold text-brand-700">Lire l’article · {mins(first)} min <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+        </div>
+        <div class="anim-still pointer-events-none">{First && <First />}</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section pt-12" data-filter-root>
+    <div class="wrap">
+      <h2 class="mb-6 text-2xl">Tous les articles</h2>
+      <FilterBar options={options} total={posts.length} placeholder="Chercher un sujet : relance, avis, RGPD…" noun={['article', 'articles']} />
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => {
+          const C = covers[p.data.cover];
+          return (
+            <a href={`/blog/${p.id}/`} data-cat={slug(p.data.category)} data-text={`${p.data.title} ${p.data.description} ${p.data.category} ${p.data.tldr.join(' ')}`} class="group flex flex-col overflow-hidden rounded-[28px] border border-line bg-white transition hover:-translate-y-1 hover:border-brand hover:shadow-[0_30px_60px_-30px_rgba(60,30,0,.35)]">
+              <div class="relative h-56 overflow-hidden bg-gradient-to-br from-peach-50 via-white to-[#e6f0fb]">
+                <div class="anim-still pointer-events-none absolute left-1/2 top-5 w-[560px] -translate-x-1/2 origin-top scale-[.62]">{C && <C />}</div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <span class="text-sm font-semibold text-brand-700">{p.data.category}</span>
+                <h3 class="mt-2 text-xl leading-snug">{p.data.title}</h3>
+                <p class="mt-3 line-clamp-3 text-[15px] text-muted">{p.data.description}</p>
+                <span class="mt-auto flex items-center justify-between pt-5 text-sm">
+                  <span class="inline-flex items-center gap-1 text-muted"><Icon name="clock" size={14} /> {mins(p)} min</span>
+                  <span class="inline-flex items-center gap-1 font-semibold text-brand-700">Lire <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  <CtaBand loc="blog" />
+</Base>

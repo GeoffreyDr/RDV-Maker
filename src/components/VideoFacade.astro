@@ -1,0 +1,5 @@
+---
+import Wistia from './Wistia.astro';
+import { video } from '../config/site';
+---
+<div class="shot overflow-hidden"><Wistia id={video.wistiaId} title={`${video.title} (${video.duration})`} eager /></div>

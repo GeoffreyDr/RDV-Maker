@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { personas } from '../../data/personas';
+---
+<Base title="Pour qui : coachs, consultants, formateurs, prestataires" description="RDV Maker s'adresse aux indépendants et aux entreprises de service dont l'activité passe par des rendez-vous : coachs, consultants, formateurs, prestataires de services." crumbs={[{ name: 'Pour qui', href: '/pour-qui/' }]}>
+  <PageHero kicker="Pour qui" title="Pour toutes les activités qui vivent de rendez-vous." lead="Indépendant(e), agence ou TPE : si ton chiffre d’affaires passe par des rendez-vous, des appels découverte ou des devis, RDV Maker est fait pour toi." />
+  <section class="pb-20">
+    <div class="wrap grid gap-5 md:grid-cols-2">
+      {personas.map((p) => (
+        <a href={`/pour-qui/${p.slug}/`} class="group card transition hover:border-brand">
+          <h2 class="text-2xl">{p.plural}</h2>
+          <p class="mt-3 text-muted">{p.intro}</p>
+          <span class="mt-5 inline-flex items-center gap-1 font-semibold text-brand-700">Voir comment <Icon name="arrow" size={18} class="transition group-hover:translate-x-1" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand loc="personas_index" />
+</Base>

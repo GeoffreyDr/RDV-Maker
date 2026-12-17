@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Quote from '../components/Quote.astro';
+import Faq from '../components/Faq.astro';
+import CaseVideo from '../components/CaseVideo.astro';
+import { cases, extraQuote, beforeAfter, agents } from '../data/services';
+import { media } from '../data/media';
+import { links, proof } from '../config/site';
+
+const forYou = [
+  'Tu veux un système complet, sans y passer tes soirées ni tes week-ends',
+  'Tu cherches quelqu’un qui te conseille, pas seulement quelqu’un qui exécute',
+  'Tu veux arrêter de jongler entre cinq outils et tout piloter depuis un seul endroit',
+  'Tu veux que ton équipe s’en serve vraiment, au lieu de le contourner',
+  'Tu veux un interlocuteur unique, joignable, qui connaît ton système par cœur',
+];
+const loop = [
+  { t: 'Nouveau prospect', d: 'Il arrive dans ton CRM, avec sa source.', if: 'S’il n’est pas prêt : il reçoit des conseils jusqu’au bon moment.' },
+  { t: 'Prise de rendez-vous', d: 'Il reçoit ton lien pour réserver.', if: 'S’il ne répond pas : relances WhatsApp et email, espacées.' },
+  { t: 'Rendez-vous', d: 'Confirmation et rappels partent seuls.', if: 'S’il ne vient pas : un nouveau créneau lui est proposé dans l’heure.' },
+  { t: 'Devis', d: 'Le devis part, le suivi démarre.', if: 'S’il hésite : suivi jusqu’à sa décision, ton équipe est alertée.' },
+];
+const method = [
+  { t: 'Tu me racontes', tag: 'Visio · 30 min · offert', d: 'Ton activité, tes clients, ce qui te prend du temps et ce que tu aimerais changer. On voit ensemble si je suis la bonne personne pour toi.' },
+  { t: 'Je cartographie', tag: 'Tu valides le plan', d: 'Je dessine ton parcours client idéal dans le détail : chaque étape, chaque message, chaque automatisation, chaque point où l’IA peut t’aider. Tu valides avant que je construise quoi que ce soit.' },
+  { t: 'Je construis', tag: 'Tu continues ton activité', d: 'Paramétrage, pipelines, calendriers, automatisations, agents IA, site et pages, connexions à tes outils : je réalise l’intégralité du système. Tu n’as rien à monter toi-même.' },
+  { t: 'Tu valides', tag: 'Recette, documentation, formation', d: 'On fait le tour du système ensemble, j’ajuste. Tu reçois la documentation de chaque process, puis je te forme, toi et ton équipe. Tu repars autonome.' },
+  { t: 'Je t’accompagne', tag: 'Un seul interlocuteur', d: 'Ton activité évolue, ton système aussi. Une question, une nouvelle offre, une idée d’automatisation : tu m’écris, et c’est moi qui te réponds.' },
+];
+const principles = [
+  { t: 'L’essentiel, rien d’autre', d: 'Chaque automatisation a une raison d’être. Pas de bruit, pas de doublons, pas de menus qui ne servent à personne.' },
+  { t: 'Tout en quelques clics', d: 'Les actions du quotidien sont regroupées : un prospect se gère de A à Z depuis une seule fiche.' },
+  { t: 'Une documentation claire', d: 'Chaque process est nommé, rangé et expliqué. Dans deux ans, tout le monde saura encore pourquoi il existe.' },
+  { t: 'Une équipe formée', d: 'Je forme chaque personne sur ce qu’elle utilise vraiment. Un nouvel arrivant est opérationnel en quelques heures.' },
+];
+const formulas = [
+  { t: 'Mise en place complète', d: 'Tu pars de zéro ou presque. Je construis tout ton système, de la cartographie à la formation.', fit: 'Idéal pour démarrer sur de bonnes bases.' },
+  { t: 'Migration depuis ton outil actuel', d: 'Tu utilises déjà un autre logiciel (Systeme.io, Brevo, ActiveCampaign, HubSpot…). Je reprends tes contacts, tes tunnels et tes séquences, et je reconstruis le tout autour de ton process.', fit: 'Idéal pour changer d’outil sans rien perdre.', badge: 'Fréquent' },
+  { t: 'Remise à plat', d: 'Ton compte est devenu un labyrinthe : chacun y a ajouté sa brique, rien n’est documenté. Je garde ce qui marche, je retire l’inutile, je documente et je forme ton équipe.', fit: 'Idéal si plus personne n’ose toucher à rien.' },
+];
+const faq = [
+  { q: 'Combien coûte un accompagnement ?', a: 'Chaque projet est différent, donc pas de forfait affiché. Tu reçois un devis précis, lot par lot, après la cartographie de ton process : tu sais exactement ce que tu paies et pourquoi.' },
+  { q: 'En combien de temps mon système est-il opérationnel ?', a: 'En général moins d’un mois entre la validation de ta cartographie et la mise en service. Certains projets plus ciblés se règlent en quelques jours.' },
+  { q: 'Je n’y connais rien en automatisation. C’est un problème ?', a: 'Non, c’est même le cas le plus fréquent. Tu n’interviens que deux fois : pour valider le plan, puis pour valider le résultat. Je te forme ensuite sur ce dont tu as besoin au quotidien, sans jargon.' },
+  { q: 'J’ai déjà un compte RDV Maker. Tu peux le reprendre ?', a: 'Oui. J’audite ce qui existe, je garde ce qui fonctionne et je reconstruis le reste autour de ton process.' },
+  { q: 'Tu travailles avec des clients hors de France ?', a: 'Oui, tout se fait en visio. J’accompagne déjà des entreprises en Belgique et aux Pays-Bas, toujours en français.' },
+  { q: 'Que se passe-t-il après la livraison ?', a: 'Tu gardes un interlocuteur unique. Le support RDV Maker reste inclus dans ton abonnement, et je peux faire évoluer ton système au fil de tes besoins.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Mise en place sur mesure de RDV Maker', provider: { '@type': 'Person', name: 'Geoffrey Drouhard' }, areaServed: 'FR', description: 'Cartographie du parcours client, construction du système complet (automatisations, agents IA, pages, connexions), documentation et formation.' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Mise en place sur mesure : ton système construit pour toi" description="Geoffrey, fondateur de RDV Maker, cartographie ton parcours client, construit tout ton système (automatisations, agents IA, pages), le documente et forme ton équipe. Devis après cartographie." crumbs={[{ name: 'Mise en place sur mesure', href: '/accompagnement/' }]} schema={schema}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-peach blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.2fr_1fr] lg:pt-14 lg:pb-24">
+      <div>
+        <p class="kicker"><Icon name="wrench" size={16} /> Accompagnement sur mesure</p>
+        <h1 class="h-page">Ton système, construit autour de ton activité. Pas l’inverse.</h1>
+        <p class="lead mt-6 max-w-xl">Je cartographie ta vision de ton entreprise idéale, puis je construis l’ensemble du système : parcours client, automatisations, agents IA et connexions à tes outils.</p>
+        <p class="mt-4 max-w-xl text-muted">Tu le reçois prêt à tourner, simple à utiliser et entièrement documenté, avec toutes les clés pour que ton équipe et toi soyez autonomes.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="#premier-echange" class="btn-primary" data-track="cta_services_click" data-loc="services_hero">Raconte-moi ton projet <Icon name="arrow" size={18} /></a>
+          <a href="#cas-clients" class="btn-secondary">Voir des exemples concrets</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-2 text-sm">
+          <li class="chip">{proof.activeAccounts} comptes clients actifs</li>
+          <li class="chip">{proof.maltMissions} missions Malt, notées {proof.maltRating}</li>
+          <li class="chip">Statut Supermalter</li>
+        </ul>
+      </div>
+      <div class="relative mx-auto w-full max-w-[420px]">
+        <img src={media.geoffreyPortrait} alt="Geoffrey Drouhard, fondateur de RDV Maker" width="700" height="814" class="w-full rounded-[32px] object-cover shadow-[0_40px_80px_-40px_rgba(60,30,0,.6)]" loading="eager" />
+        <div class="absolute -bottom-5 -left-4 rounded-2xl border border-line bg-white px-5 py-4 shadow-lg sm:-left-8">
+          <p class="font-display text-2xl font-extrabold">{proof.crmYears} ans</p>
+          <p class="text-sm text-muted">dans les CRM et l’automatisation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POUR TOI SI -->
+  <section class="section bg-peach-50">
+    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <h2 class="h-section">C’est pour toi si…</h2>
+        <p class="lead mt-4">RDV Maker est conçu pour que tu puisses tout faire seul(e). Mais si ton temps est mieux investi ailleurs, ou si ton activité demande un parcours sur mesure, je m’en occupe.</p>
+      </div>
+      <ul class="grid gap-3">
+        {forYou.map((f) => <li class="card flex items-start gap-4 p-5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-ok text-white"><Icon name="check" size={16} stroke={3} /></span><span class="pt-0.5">{f}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- AVANT / APRÈS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker">Concrètement, pour toi</p>
+        <h2 class="h-section">Ce qui change dans ton quotidien</h2>
+        <p class="lead mt-4">Pas une liste de fonctionnalités : ce que tu vis avant, et ce que tu vis après.</p>
+      </div>
+      <div class="mt-12"><BeforeAfter items={beforeAfter} /></div>
+    </div>
+  </section>
+
+  <!-- BOUCLE DE SUIVI -->
+  <section class="section bg-band">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker !text-brand">Zéro opportunité perdue</p>
+        <h2 class="h-section !text-band">Plus aucun prospect oublié.</h2>
+        <p class="mt-4 text-lg text-band-muted">Je prévois à l’avance tous les cas de figure, même ceux qui n’arrivent qu’une fois sur cent. Chaque prospect reste dans une boucle de suivi tant qu’il n’est ni gagné, ni perdu.</p>
+      </div>
+      <ol class="mt-12 grid gap-4 md:grid-cols-4">
+        {loop.map((s, i) => (
+          <li class="relative rounded-3xl bg-band-card p-6">
+            <span class="font-display text-sm font-bold text-brand">0{i + 1}</span>
+            <h3 class="mt-2 text-lg !text-band">{s.t}</h3>
+            <p class="mt-2 text-[15px] text-band-muted">{s.d}</p>
+            <p class="mt-4 border-t border-band pt-4 text-[15px] text-band-soft">{s.if}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-3xl bg-brand p-6 text-ink"><p class="font-display text-lg font-bold">Gagné</p><p class="mt-1">Il devient client, et passe dans ton parcours de fidélisation.</p></div>
+        <div class="rounded-3xl bg-band-card p-6"><p class="font-display text-lg font-bold">Perdu</p><p class="mt-1 text-band-muted">La raison est notée, et il sera recontacté plus tard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE -->
+  <section class="section" id="methode">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker">Comment on y arrive</p>
+        <h2 class="h-section">Ma méthode, en cinq étapes</h2>
+        <p class="lead mt-4">Tu n’interviens que deux fois : pour valider le plan, puis pour valider le résultat. Le reste, je m’en occupe.</p>
+      </div>
+      <ol class="mt-12 space-y-4">
+        {method.map((m, i) => (
+          <li class="card grid gap-4 p-6 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:p-8">
+            <span class="grid size-12 place-items-center rounded-2xl bg-brand font-display text-xl font-extrabold">{i + 1}</span>
+            <div><h3 class="text-xl">{m.t}</h3><p class="mt-2 text-muted">{m.d}</p></div>
+            <span class="w-fit rounded-full bg-peach px-3 py-1 text-sm font-semibold text-brand-700">{m.tag}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRINCIPES -->
+  <section class="section bg-peach-50">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <p class="kicker">Ma façon de construire</p>
+        <h2 class="h-section">Un système puissant, simple à utiliser.</h2>
+        <p class="lead mt-4">Un système compliqué finit toujours contourné. Alors je retire tout ce qui ne sert pas, et je construis pour que n’importe qui dans ton équipe s’y retrouve.</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {principles.map((p) => <div class="card p-6"><h3 class="text-lg">{p.t}</h3><p class="mt-2 text-[15px] text-muted">{p.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAS CLIENTS -->
+  <section class="section" id="cas-clients">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker">Cas clients</p>
+        <h2 class="h-section">La méthode, appliquée à de vrais projets</h2>
+        <p class="lead mt-4">Ils racontent eux-mêmes, en vidéo, comment leur activité a changé.</p>
+      </div>
+      <div class="mt-12 space-y-8">
+        {cases.map((c, i) => (
+          <article class="overflow-hidden rounded-[32px] border border-line bg-white">
+            <div class:list={['grid lg:grid-cols-2', i % 2 === 1 && 'lg:[&>*:first-child]:order-2']}>
+              <div class="space-y-6 bg-peach-50 p-6 sm:p-10">
+                {c.video && <CaseVideo id={c.video.short} long={c.video.long} client={c.client.split(' · ')[0]} />}
+                {c.image && <img src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" class="w-full rounded-2xl border border-line bg-white shadow-sm" />}
+              </div>
+              <div class="p-6 sm:p-10">
+                <p class="text-sm font-semibold text-brand-700">{c.client} · {c.sector}</p>
+                <h3 class="mt-2 text-2xl">{c.title}</h3>
+                <p class="mt-3 text-muted">{c.context}</p>
+                <ul class="mt-5 space-y-2">{c.done.map((d) => <li class="flex gap-2 text-[15px]"><Icon name="check" size={18} stroke={3} class="mt-0.5 shrink-0 text-ok" />{d}</li>)}</ul>
+                <p class="mt-5 rounded-2xl bg-peach p-4 font-medium">{c.result}</p>
+              </div>
+            </div>
+            {c.quote && <div class="border-t border-line p-6 sm:px-10"><Quote text={c.quote.text} author={c.quote.author} source={c.quote.source} class="!bg-transparent !p-0" /></div>}
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <Quote text={extraQuote.text} author={extraQuote.author} source={extraQuote.source} />
+        <div class="card flex flex-col justify-center bg-band">
+          <p class="font-display text-5xl font-extrabold text-brand">{proof.maltRating}</p>
+          <p class="mt-2 text-band-muted">sur Malt, sur plus de {proof.maltMissions.replace('+', '')} missions, avec le statut Supermalter réservé aux freelances les mieux évalués.</p>
+          <a href={links.malt} class="mt-5 inline-flex items-center gap-1 font-semibold text-brand hover:text-brand-400" rel="noopener">Lire tous les avis <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS IA -->
+  <section class="section bg-band">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker !text-brand">Pour aller plus loin</p>
+        <h2 class="h-section !text-band">Des agents IA, concrètement</h2>
+        <p class="mt-4 text-lg text-band-muted">Une fois ton parcours client en place, c’est souvent l’étape suivante. Des agents IA prennent en charge les tâches répétitives qui ne demandent pas ton expertise.</p>
+      </div>
+      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {agents.map((a) => <div class="rounded-3xl bg-band-card p-6"><Icon name="sparkles" size={22} class="text-brand" /><h3 class="mt-3 text-lg !text-band">{a.t}</h3><p class="mt-2 text-[15px] text-band-muted">{a.d}</p></div>)}
+        <div class="rounded-3xl border border-dashed border-band p-6"><h3 class="text-lg !text-band">L’agent dont tu as besoin</h3><p class="mt-2 text-[15px] text-band-muted">Une tâche revient sans cesse ? On regarde ensemble si un agent peut s’en charger.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker">Selon d’où tu pars</p>
+        <h2 class="h-section">Trois façons de travailler ensemble</h2>
+        <p class="lead mt-4">La méthode reste la même. Tu reçois un devis précis après la cartographie de ton process, pas avant.</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {formulas.map((f) => (
+          <div class:list={['card relative flex flex-col', f.badge && 'border-2 border-brand']}>
+            {f.badge && <span class="absolute -top-3.5 left-6 rounded-full bg-brand px-3 py-1 text-xs font-bold">{f.badge}</span>}
+            <h3 class="text-xl">{f.t}</h3>
+            <p class="mt-3 flex-1 text-muted">{f.d}</p>
+            <p class="mt-4 text-sm font-semibold text-brand-700">{f.fit}</p>
+            <a href="#premier-echange" class="btn-secondary mt-5" data-track="cta_services_click" data-loc={`services_formula`}>En parler</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIER ÉCHANGE -->
+  <section class="section bg-peach-50" id="premier-echange">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div class="lg:sticky lg:top-28">
+        <p class="kicker">Premier échange</p>
+        <h2 class="h-section">Raconte-moi ton projet</h2>
+        <p class="lead mt-4">30 minutes en visio, sans engagement. On regarde ton activité, ton parcours client et ce qui te fait perdre du temps. Tu repars avec une idée claire de ce que ton système peut faire pour toi.</p>
+        <ul class="mt-6 space-y-3">
+          {['Un échange avec Geoffrey, pas avec un commercial', 'Un avis franc, même si la réponse est « tu n’as pas besoin de moi »', 'Un devis précis seulement après la cartographie de ton process'].map((x) => <li class="flex gap-3"><Icon name="check" size={18} stroke={3} class="mt-1 shrink-0 text-ok" />{x}</li>)}
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-line bg-white">
+        <iframe src={links.servicesCalendar} id="2Q25UNmS1fWgyCTPy2gW_1734370000001" allow="payment" title="Calendrier du premier échange" scrolling="no" class="block min-h-[760px] w-full overflow-hidden border-0"></iframe>
+        <p class="p-4 text-center text-sm text-muted">Le calendrier ne s’affiche pas ? <a href={links.servicesCalendar} class="font-medium text-brand-700 underline" data-track="cta_services_click" data-loc="services_fallback">Ouvre-le dans un nouvel onglet</a>.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+
+  <Faq items={faq} />
+
+  <!-- CTA -->
+  <section class="bg-brand">
+    <div class="wrap grid items-center gap-8 py-16 md:grid-cols-[auto_1fr_auto]">
+      <img src={media.geoffreyAvatar} alt="" width="112" height="112" class="size-24 rounded-full ring-4 ring-white/60 md:size-28" loading="lazy" />
+      <div>
+        <h2 class="h-section">On commence par ton process ?</h2>
+        <p class="mt-3 text-lg text-ink/80">Un premier échange de 30 minutes en visio, sans engagement. Tu repars avec une idée claire de ce que ton système peut faire pour toi.</p>
+      </div>
+      <a href="#premier-echange" class="btn btn-lg bg-ink text-white hover:bg-night-2" data-track="cta_services_click" data-loc="services_final">Choisir un créneau <Icon name="arrow" size={20} /></a>
+    </div>
+  </section>
+</Base>

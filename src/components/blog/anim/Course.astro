@@ -1,0 +1,32 @@
+---
+/* Animation : l'élève avance, les leçons se cochent, le module suivant s'ouvre. */
+import Frame from '../../mock/Frame.astro';
+import Icon from '../../Icon.astro';
+const lessons = [
+  { t: 'Leçon 1 · Ton client idéal', c: 'hl-10' },
+  { t: 'Leçon 2 · Ton offre en une phrase', c: 'hl-25' },
+  { t: 'Leçon 3 · Ton prix', c: 'hl-40' },
+];
+---
+<div class="anim">
+  <Frame title="Formation · Lance ton activité" label="Animation : progression d’un élève dans un espace de formation">
+    <div class="flex items-center justify-between">
+      <div><p class="font-display font-bold">Module 2 · Ton offre</p><p class="text-xs text-muted">Bonjour Sophie</p></div>
+      <div class="relative grid size-14 place-items-center rounded-full bg-ok-50 font-display text-sm font-bold text-ok-700">
+        <span class="out-40">33 %</span><span class="win-40-55 absolute">66 %</span><span class="ap-55 absolute">100 %</span>
+      </div>
+    </div>
+    <ul class="mt-4 space-y-2">
+      {lessons.map((l) => (
+        <li class="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-line p-3 text-sm">
+          <span class="grid size-7 place-items-center rounded-full bg-ink/5 text-muted"><Icon name="play" size={12} /></span>{l.t}
+          <span class:list={['absolute inset-0 flex items-center gap-3 bg-ok-50 p-3 font-semibold', l.c]}><span class="grid size-7 place-items-center rounded-full bg-ok text-white"><Icon name="check" size={13} stroke={3} /></span>{l.t}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="relative mt-3 overflow-hidden rounded-2xl border border-dashed border-line p-3 text-sm text-muted">
+      <span class="flex items-center gap-2"><Icon name="clock" size={15} /> Module 3 · s’ouvre lundi</span>
+      <span class="hl-60 absolute inset-0 flex items-center gap-2 bg-peach-50 p-3 font-semibold text-brand-700"><Icon name="zap" size={15} /> Module 3 débloqué · email envoyé</span>
+    </div>
+  </Frame>
+</div>

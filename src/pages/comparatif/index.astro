@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { comparisons, categories, type Category } from '../../data/comparisons';
+const options = (Object.keys(categories) as Category[]).map((k) => ({ value: k, label: categories[k], count: comparisons.filter((c) => c.category === k).length })).filter((o) => o.count);
+// Le comparatif avec la plateforme sous-jacente reste en dernier, sans mise en avant.
+const list = [...comparisons].sort((a, b) => Number(!!a.platform) - Number(!!b.platform));
+---
+<Base title="Comparatifs : RDV Maker face aux autres outils" description="RDV Maker comparé honnêtement à Calendly, Brevo, ActiveCampaign, Mailchimp, HubSpot, Pipedrive, Systeme.io, Kajabi et d’autres : fonctionnalités, tarifs, pour qui choisir quoi." crumbs={[{ name: 'Comparatifs', href: '/comparatif/' }]}>
+  <PageHero kicker="Comparatifs" title="Choisir le bon outil, honnêtement." lead="Chaque outil a ses forces. Ces comparatifs t’aident à voir lequel correspond vraiment à ton activité, y compris quand ce n’est pas RDV Maker." />
+  <section class="pb-20" data-filter-root>
+    <div class="wrap">
+      <FilterBar options={options} total={list.length} placeholder="Chercher un outil : Calendly, Brevo…" noun={['comparatif', 'comparatifs']} />
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {list.map((c) => (
+          <a href={`/comparatif/${c.slug}/`} data-cat={c.category} data-text={`${c.competitor} ${categories[c.category]} ${c.lead}`} class="group card flex flex-col hover:border-brand">
+            <span class="text-sm font-semibold text-brand-700">{categories[c.category]}</span>
+            <h3 class="mt-2 text-2xl">RDV Maker {c.complement ? 'et' : 'ou'} {c.competitor}</h3>
+            <p class="mt-3 text-muted line-clamp-4">{c.lead}</p>
+            <span class="mt-auto inline-flex items-center gap-1 pt-5 font-semibold text-brand-700">Lire le comparatif <Icon name="arrow" size={18} class="transition group-hover:translate-x-1" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand loc="compare_index" />
+</Base>

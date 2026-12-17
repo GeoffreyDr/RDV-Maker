@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Wistia from '../components/Wistia.astro';
+import Faq from '../components/Faq.astro';
+import { situations, pillars, program, living, academyFaq, guarantee } from '../data/academy';
+import { videoTestimonials, shortQuotes } from '../data/people';
+import { media } from '../data/media';
+import { links, academy, proof, euro } from '../config/site';
+
+const checkout = links.academyCheckout;
+const totalMin = program.flatMap((s) => s.modules).reduce((a, m) => a + m.m, 0);
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Course', name: 'RDV Academy', description: 'Formation en français pour remplir ton agenda de rendez-vous clients : offre, page de rendez-vous, automatisations et publicité.', inLanguage: 'fr', provider: { '@type': 'Organization', name: 'RDV Maker' },
+    offers: { '@type': 'Offer', price: academy.price, priceCurrency: 'EUR', category: 'Paid' }, hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT7H' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: academyFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+];
+---
+<Base title="RDV Academy : la formation pour remplir ton agenda" description={`RDV Academy, la formation en français pour remplir ton agenda : ${academy.modules} modules, plus de ${academy.hours} de vidéos, accès à vie. Offre, page, automatisations, publicité. ${academy.price} € ou offerte avec l'abonnement annuel.`} crumbs={[{ name: 'RDV Academy', href: '/rdv-academy/' }]} schema={schema}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(55%_60%_at_85%_10%,#ffe2bf_0%,transparent_70%)]" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-14 lg:pb-24">
+      <div>
+        <p class="kicker"><Icon name="book" size={16} /> Formation RDV Academy</p>
+        <h1 class="h-page">Apprends à remplir ton agenda, étape par étape.</h1>
+        <p class="lead mt-6 max-w-xl">Un bel outil ne remplit pas un agenda. Une méthode, si. Geoffrey te transmet celle qu’il applique pour ses clients : <strong class="text-ink">créer ton offre, construire ton tunnel, lancer tes publicités</strong> et transformer tes rendez-vous en clients.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+          <li class="chip">{academy.modules} modules</li>
+          <li class="chip">Plus de {academy.hours} de vidéos</li>
+          <li class="chip">Accès à vie</li>
+          <li class="chip">Accessible aux débutants</li>
+        </ul>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={checkout} class="btn-primary" data-track="cta_academy_click" data-loc="academy_hero">Rejoindre RDV Academy · {academy.price} € <Icon name="arrow" size={18} /></a>
+          <a href="#programme" class="btn-secondary">Voir le programme</a>
+        </div>
+      </div>
+      <div class="shot overflow-hidden"><Wistia id={academy.wistiaId} title="Présentation de RDV Academy" eager /></div>
+    </div>
+  </section>
+
+  <!-- SITUATIONS -->
+  <section class="section bg-peach-50">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="h-section">Tu te reconnais dans l’une de ces situations ?</h2>
+        <p class="lead mt-4">Que tu partes de zéro ou que tu utilises déjà RDV Maker, la méthode part de là où tu en es.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {situations.map((s) => <div class="card p-6"><h3 class="text-lg">{s.t}</h3><p class="mt-2 text-[15px] text-muted">{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PILIERS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="kicker">La méthode</p>
+        <h2 class="h-section">Quatre piliers, un seul objectif : un agenda qui se remplit.</h2>
+        <p class="lead mt-4">Pas de théorie pour la théorie. Tu construis chaque pilier pendant la formation, et tu repars avec un système complet qui tourne.</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {pillars.map((p, i) => (
+          <div class="card flex flex-col">
+            <div class="flex items-center justify-between"><span class="grid size-12 place-items-center rounded-2xl bg-brand text-ink"><Icon name={p.icon} size={22} /></span><span class="font-display text-3xl font-extrabold text-ink/10">0{i + 1}</span></div>
+            <h3 class="mt-5 text-xl">{p.n}</h3>
+            <p class="mt-2 flex-1 text-muted">{p.d}</p>
+            <p class="mt-4 border-t border-line pt-4 text-[15px] font-medium">{p.r}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-5 flex flex-col gap-4 rounded-[32px] bg-band p-6 sm:flex-row sm:items-center sm:p-10">
+        <span class="w-fit shrink-0 whitespace-nowrap rounded-full bg-brand px-3 py-1 text-sm font-bold text-ink">Pilier bonus</span>
+        <p class="text-lg text-band-muted"><strong class="text-band">Ton état d’esprit.</strong> La plupart des projets ne s’arrêtent pas faute de compétences, mais faute d’avancer. On travaille aussi ça.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME -->
+  <section class="section bg-peach-50" id="programme">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h2 class="h-section">Le programme, étape par étape</h2>
+        <p class="lead mt-4">{academy.modules} modules en 4 étapes, environ {Math.round(totalMin / 60)} h au total. Chaque partie se termine par une mise en pratique dans ton propre compte.</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <div class="card"><span class="text-sm font-semibold text-brand-700">Parcours complet</span><h3 class="mt-2 text-xl">Tu débutes ?</h3><p class="mt-2 text-muted">Tu suis les {academy.modules} modules dans l’ordre. Chaque notion est expliquée, montrée, puis mise en pratique. Aucun prérequis, pas de jargon.</p></div>
+        <div class="card border-2 border-brand"><span class="text-sm font-semibold text-brand-700">Fast Pass · offert</span><h3 class="mt-2 text-xl">Tu as déjà des bases ?</h3><p class="mt-2 text-muted">Le Fast Pass te fait suivre un parcours resserré sur l’essentiel : ce qu’il faut faire, dans quel ordre, sans les explications que tu connais déjà.</p></div>
+      </div>
+      <div class="mt-10 space-y-6">
+        {program.map((s, i) => (
+          <div class="overflow-hidden rounded-[28px] border border-line bg-white">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line bg-white px-6 py-5 sm:px-8">
+              <span class="font-display text-sm font-bold text-brand-700">Étape {i + 1}</span>
+              <h3 class="text-xl">{s.step}</h3>
+              <span class="text-muted">{s.sub}</span>
+            </div>
+            <ul class="divide-y divide-line">
+              {s.modules.map((m) => (
+                <li class="grid grid-cols-[3.25rem_1fr] items-start gap-x-3 gap-y-1 px-5 py-4 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-4 sm:px-8">
+                  <span class="font-display text-sm font-bold text-ink/40 sm:text-base">{m.n}</span>
+                  <span class="min-w-0"><span class="font-semibold">{m.t}</span>{m.unique && <span class="ml-2 inline-block rounded-full bg-brand px-2 py-0.5 text-xs font-bold">Unique</span>}<span class="mt-0.5 block text-[15px] text-muted">{m.d}</span></span>
+                  <span class="col-start-2 text-sm text-muted sm:col-start-auto">{m.m ? `${m.m} min` : 'Offert'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION VIVANTE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h2 class="h-section">Une formation vivante, à ton rythme</h2>
+        <p class="lead mt-4">Pensée pour que tu ailles jusqu’au bout, pas pour remplir des heures de vidéo.</p>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {living.map((l) => <div class="card p-6"><Icon name="check" size={20} stroke={3} class="text-ok" /><h3 class="mt-3 text-lg">{l.t}</h3><p class="mt-2 text-[15px] text-muted">{l.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATEUR -->
+  <section class="section bg-band">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <img src={media.geoffreyStanding} alt="Geoffrey Drouhard, formateur RDV Academy" width="880" height="1130" loading="lazy" class="mx-auto w-full max-w-[380px] rounded-[32px] object-cover" />
+      <div>
+        <p class="kicker !text-brand">Geoffrey, ton formateur</p>
+        <h2 class="h-section !text-band">Ce qu’il enseigne, il le met en place chaque semaine.</h2>
+        <p class="mt-5 text-lg text-band-muted">Geoffrey construit des systèmes de prise de rendez-vous et d’automatisation pour des entreprises et des agences. RDV Maker compte aujourd’hui plus de {proof.activeAccounts.replace('+', '')} comptes clients actifs.</p>
+        <p class="mt-4 text-lg text-band-muted">RDV Academy, c’est ce qu’il aurait aimé trouver en français quand il a commencé : concret, structuré, et sans jargon inutile. Sa règle : garder les choses simples. Tu n’apprends que ce qui sert à remplir ton agenda.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+          <li class="rounded-full border border-band px-4 py-2">{proof.crmYears} ans dans les CRM</li>
+          <li class="rounded-full border border-band px-4 py-2">Supermalter</li>
+          <li class="rounded-full border border-band px-4 py-2">{proof.maltRating} sur {proof.maltMissions} missions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h2 class="h-section">Ils ont appliqué la méthode</h2>
+        <p class="lead mt-4">Témoignages d’utilisatrices et d’utilisateurs de RDV Maker, l’outil sur lequel s’appuie la formation.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {videoTestimonials.map((v) => <VideoCard {...v} />)}
+      </div>
+      {shortQuotes.map((q) => <p class="mt-6 rounded-3xl bg-peach-50 p-6 text-center font-display text-xl font-bold">« {q.quote} » <span class="block text-base font-medium text-muted sm:inline">{q.name}, {q.role.toLowerCase()}</span></p>)}
+    </div>
+  </section>
+
+  <!-- PRIX -->
+  <section class="section bg-peach-50" id="inscription">
+    <div class="wrap">
+      <h2 class="h-section text-center">Rejoins RDV Academy</h2>
+      <div class="mx-auto mt-12 grid max-w-[980px] gap-6 md:grid-cols-[1.2fr_1fr]">
+        <div class="rounded-[32px] border-2 border-brand bg-white p-6 sm:p-10">
+          <h3 class="text-2xl">RDV Academy</h3>
+          <p class="mt-3 font-display text-5xl font-extrabold">{euro(academy.price)} <span class="text-lg font-semibold text-muted">TTC</span></p>
+          <p class="mt-1 text-muted">Paiement unique, accès à vie</p>
+          <ul class="mt-6 space-y-3">
+            {[`${academy.modules} modules, plus de ${academy.hours} de vidéos`, 'Le Fast Pass offert, pour aller à l’essentiel', ...(academy.freeMonth ? [`${academy.freeMonth} : tunnel et automatisations déjà installés`] : []), 'La revue de ton tunnel de rendez-vous', 'Quiz et fiches « à retenir » à chaque section', 'Accès à vie, mises à jour incluses'].map((x) => <li class="flex gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-peach text-brand-700"><Icon name="check" size={15} stroke={3} /></span>{x}</li>)}
+          </ul>
+          <a href={checkout} class="btn-primary btn-lg mt-8 w-full" data-track="cta_academy_click" data-loc="academy_pricing">Je m’inscris <Icon name="arrow" size={20} /></a>
+        </div>
+        <div class="flex flex-col rounded-[32px] bg-band p-6 sm:p-10">
+          <h3 class="text-2xl !text-band">Offerte avec ton abonnement annuel</h3>
+          <p class="mt-3 font-display text-5xl font-extrabold text-brand">0 €</p>
+          <p class="mt-4 flex-1 text-band-muted">Pour toute souscription à l’abonnement annuel de RDV Maker. Tu as l’outil, et la méthode pour t’en servir.</p>
+          <a href="/tarifs/" class="btn mt-8 border-2 border-band text-band hover:border-brand">Voir l’abonnement annuel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTIE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid items-start gap-12 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <p class="kicker"><Icon name="shield" size={16} /> Garantie résultat</p>
+          <h2 class="h-section">Des rendez-vous clients garantis.</h2>
+          <p class="lead mt-4">Tu appliques la méthode jusqu’au bout et ton agenda reste vide ? On regarde ensemble ce qui bloque, et tu es accompagné(e) jusqu’à ce que ça fonctionne. Et si ça ne suffit pas, la formation t’est remboursée.</p>
+          <a href={checkout} class="btn-primary mt-8" data-track="cta_academy_click" data-loc="academy_guarantee">Je m’inscris, sans risque</a>
+        </div>
+        <div>
+          <ol class="space-y-4">
+            {guarantee.map((g, i) => <li class="card flex gap-5 p-6"><span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand font-display text-lg font-extrabold">{i + 1}</span><div><h3 class="text-lg">{g.t}</h3><p class="mt-1 text-muted">{g.d}</p></div></li>)}
+          </ol>
+          <p class="mt-4 text-sm text-muted">Demande à formuler dans les 6 mois suivant l’inscription, une fois par personne et par entreprise. Conditions détaillées dans les <a href="/cgv/#garantie-academy" class="font-medium text-brand-700 underline">conditions générales de vente</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={academyFaq} />
+
+  <section class="bg-brand">
+    <div class="wrap grid items-center gap-8 py-16 md:grid-cols-[auto_1fr_auto]">
+      <img src={media.geoffreyAvatar} alt="" width="112" height="112" class="size-24 rounded-full ring-4 ring-white/60" loading="lazy" />
+      <div><h2 class="h-section">Ton agenda mérite mieux.</h2><p class="mt-3 text-lg text-ink/80">Rejoins RDV Academy et applique la méthode dès cette semaine.</p></div>
+      <a href={checkout} class="btn btn-lg bg-ink text-white hover:bg-night-2" data-track="cta_academy_click" data-loc="academy_final">Rejoindre · {academy.price} €</a>
+    </div>
+  </section>
+</Base>
