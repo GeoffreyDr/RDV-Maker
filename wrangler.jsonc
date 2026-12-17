@@ -6,7 +6,7 @@
   // À activer le jour de la bascule (voir MIGRATION.md, étape 6). Avant : tester sur l'adresse de préproduction.
   // "routes": [{ "pattern": "www.rdvmaker.io", "custom_domain": true }],
   // Étape 1 (17/12) : test sur l'adresse workers.dev, en attendant l'activation de la zone rdvmaker.io
-  // "routes": [{ "pattern": "nouveau.rdvmaker.io", "custom_domain": true }],
+  "routes": [{ "pattern": "nouveau.rdvmaker.io", "custom_domain": true }],
   "main": "worker/index.js",
   "observability": { "enabled": true },
   "vars": {
