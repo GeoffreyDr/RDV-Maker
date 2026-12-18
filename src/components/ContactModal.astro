@@ -26,6 +26,8 @@ import { links, company } from '../config/site';
       if (!frame.src) {
         frame.src = frame.dataset.src!;
         if (!document.querySelector('script[src*="form_embed.js"]')) {
+          // form_embed.js cache hors écran les iframes pas encore chargées : on charge d'abord les calendriers de la page
+          document.dispatchEvent(new Event('rdvm:embeds'));
           const s = document.createElement('script'); s.src = 'https://link.rdvmaker.io/js/form_embed.js'; document.body.appendChild(s);
         }
       }

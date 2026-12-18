@@ -9,15 +9,17 @@ const { src, id, title, class: cls = 'block min-h-[760px] w-full overflow-hidden
   const boot = () => {
     const frames = document.querySelectorAll<HTMLIFrameElement>('iframe[data-cal-src]');
     if (!frames.length) return;
-    const go = (f: HTMLIFrameElement) => {
-      if (f.src) return;
-      f.src = f.dataset.calSrc!;
+    // On charge tous les calendriers de la page d'un coup : form_embed.js cache hors écran (left:-9999px)
+    // les iframes pas encore chargées, une iframe sans src resterait donc invisible.
+    const go = () => {
+      frames.forEach((f) => { if (!f.src) f.src = f.dataset.calSrc!; });
       if (!document.querySelector('script[src*="form_embed.js"]')) {
         const s = document.createElement('script'); s.src = 'https://link.rdvmaker.io/js/form_embed.js'; s.async = true; document.body.appendChild(s);
       }
     };
-    if (!('IntersectionObserver' in window)) { frames.forEach(go); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(e.target as HTMLIFrameElement); io.unobserve(e.target); } }), { rootMargin: '800px' });
+    document.addEventListener('rdvm:embeds', go, { once: true });
+    if (!('IntersectionObserver' in window) || document.querySelector('script[src*="form_embed.js"]')) { go(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '800px' });
     frames.forEach((f) => io.observe(f));
   };
   if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot, { once: true });
