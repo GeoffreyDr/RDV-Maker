@@ -18,7 +18,7 @@ const list = [...comparisons].sort((a, b) => Number(!!a.platform) - Number(!!b.p
         {list.map((c) => (
           <a href={`/comparatif/${c.slug}/`} data-cat={c.category} data-text={`${c.competitor} ${categories[c.category]} ${c.lead}`} class="group card flex flex-col hover:border-brand">
             <span class="text-sm font-semibold text-brand-700">{categories[c.category]}</span>
-            <h3 class="mt-2 text-2xl">RDV Maker {c.complement ? 'et' : 'ou'} {c.competitor}</h3>
+            <h2 class="mt-2 text-2xl">RDV Maker {c.complement ? 'et' : 'ou'} {c.competitor}</h2>
             <p class="mt-3 text-muted line-clamp-4">{c.lead}</p>
             <span class="mt-auto inline-flex items-center gap-1 pt-5 font-semibold text-brand-700">Lire le comparatif <Icon name="arrow" size={18} class="transition group-hover:translate-x-1" /></span>
           </a>

@@ -129,7 +129,7 @@ const steps = [
         <h3 class="font-display text-2xl font-bold sm:text-3xl">Elles ont fait le choix du chemin court.</h3>
         <p class="lead mt-4">Trois utilisatrices racontent ce qui a changé dans leur activité.</p>
       </div>
-      <div class="m-rail mt-10 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-10 grid gap-6 md:grid-cols-3" tabindex="0" role="region" aria-label="Témoignages vidéo">
         {videoTestimonials.map((v) => <VideoCard {...v} />)}
       </div>
     </div>
@@ -139,7 +139,7 @@ const steps = [
   <section class="section bg-band">
     <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
       <div>
-        <p class="kicker !text-brand">Ce qui rend RDV Maker unique</p>
+        <p class="kicker">Ce qui rend RDV Maker unique</p>
         <h2 class="h-section !text-band">Ton tunnel d’acquisition est déjà construit.</h2>
         <p class="mt-5 text-lg text-band-muted">En plus de toutes les fonctionnalités, ton compte arrive avec un parcours complet et opérationnel. Fini les nœuds au cerveau : tu es opérationnel(le) le plus vite possible.</p>
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -203,7 +203,7 @@ const steps = [
         <p class="kicker sm:justify-center"><Icon name="star" size={16} /> 5/5 sur Google</p>
         <h2 class="h-section">Ils ont démarré avant toi.</h2>
       </div>
-      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3" tabindex="0" role="region" aria-label="Avis clients">
         {reviewsB.map((t) => <TestimonialCard t={t} />)}
       </div>
     </div>
@@ -213,7 +213,7 @@ const steps = [
   <section class="section bg-band overflow-hidden">
     <div class="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
-        <p class="kicker !text-brand">Intelligence artificielle</p>
+        <p class="kicker">Intelligence artificielle</p>
         <h2 class="h-section !text-band">Une IA qui répond à tes prospects, même quand tu es en rendez-vous.</h2>
         <p class="mt-5 text-lg text-band-muted">Un message à 22 h, un appel pendant un rendez-vous : un agent IA répond tout de suite, en français, avec tes informations, et réserve dans ton agenda. Tu reprends la main quand tu veux.</p>
         <ul class="mt-8 grid gap-4 sm:grid-cols-2">
@@ -238,7 +238,7 @@ const steps = [
         <h2 class="h-section">Ce qu’en disent nos clients</h2>
         <p class="lead mt-4">Des avis publiés sur Google par des indépendants qui utilisent RDV Maker au quotidien.</p>
       </div>
-      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3">
+      <div class="m-rail mt-12 grid gap-6 md:grid-cols-3" tabindex="0" role="region" aria-label="Avis clients, suite">
         {reviewsA.map((t) => <TestimonialCard t={t} />)}
       </div>
       <p class="mt-8 text-center sm:mt-10"><a href={links.googleReviews} target="_blank" rel="noopener" class="btn-secondary">Voir tous les avis sur Google</a></p>

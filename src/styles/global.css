@@ -10,7 +10,7 @@
   --color-brand: #fd8900;
   --color-brand-400: #ffa23a;
   --color-brand-600: #e57a00;
-  --color-brand-700: #c45f00; /* orange RDV Maker foncé, lisible sur fond clair */
+  --color-brand-700: #a64f00; /* orange RDV Maker foncé : contraste AA (≥ 4,5:1) sur blanc et pêche */
   --color-ok: #16a34a; /* vert « check » de RDV Maker */
   --color-ok-700: #15803d;
   --color-ok-50: #ecfdf3;
@@ -46,8 +46,10 @@
 @utility btn { @apply whitespace-nowrap inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold no-underline transition; }
 /* Bandeaux « sombres » (sections fortes et pied de page) : couleurs pilotées par variables,
    pour tester une autre palette page par page sans toucher au balisage. */
-:root { --band-bg: #e3dbf8; --band-fg: #231640; --band-muted: #4d4170; --band-soft: #6b5e8e; --band-card: #ffffff; --band-line: rgb(35 22 64 / .12); --band-logo: none; }
+:root { --band-bg: #e3dbf8; --band-fg: #231640; --band-muted: #4d4170; --band-soft: #5f5282; --band-card: #ffffff; --band-line: rgb(35 22 64 / .12); --band-logo: none; }
 /* Ombres portées : séparent les sections colorées du reste de la page. */
+/* Orange vif illisible sur le violet : sur les bandeaux, l'accent orange passe en version foncée (contraste AA). */
+.bg-band .text-brand, .bg-band .\!text-brand { color: #9e4a00 !important; }
 .bg-band:is(section, footer), section.bg-peach-50 { position: relative; box-shadow: 0 -18px 40px -26px rgb(35 22 64 / .28), 0 18px 40px -26px rgb(35 22 64 / .28); z-index: 1; }
 @utility bg-band { background-color: var(--band-bg); color: var(--band-fg); }
 @utility text-band { color: var(--band-fg); }

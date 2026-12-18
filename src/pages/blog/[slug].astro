@@ -144,4 +144,8 @@ if (d.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQP
       addEventListener('scroll', u, { passive: true }); u();
     })();
   </script>
+  <script is:inline>
+    // Tableaux défilants sur mobile : accessibles au clavier et nommés pour les lecteurs d'écran et les agents
+    document.querySelectorAll('.prose-blog > table').forEach(function (t) { t.tabIndex = 0; t.setAttribute('aria-label', 'Tableau, faire défiler horizontalement'); });
+  </script>
 </Base>

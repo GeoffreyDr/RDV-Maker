@@ -1,0 +1,59 @@
+---
+/* Outils WebMCP : décrivent aux agents IA (navigateurs agentiques) les actions possibles sur le site,
+   au lieu de les laisser deviner en cliquant. Ignoré par les navigateurs qui ne gèrent pas WebMCP.
+   Doc : https://developer.chrome.com/docs/ai/webmcp/imperative-api */
+import { pricing, links, company } from '../config/site';
+const data = {
+  pricing: {
+    plan: pricing.planName,
+    monthly: `${pricing.monthly} ${pricing.currency} ${pricing.taxLabel} / mois`,
+    yearly: `${pricing.yearly} ${pricing.currency} ${pricing.taxLabel} / an (2 mois offerts + formation RDV Academy)`,
+    trial: `${pricing.trialDays} jours d'essai gratuit, sans engagement${pricing.cardRequired ? ', carte bancaire demandée à l’inscription' : ''}`,
+    refund: `Satisfait ou remboursé ${pricing.refundDays} jours`,
+    includes: pricing.includes,
+    details: '/tarifs/',
+  },
+  trial: links.trial,
+  demo: links.demo,
+  contact: '/contact/',
+  email: company.email,
+};
+---
+<script is:inline define:vars={{ data }}>
+  (function () {
+    var mc = (document.modelContext || navigator.modelContext);
+    if (!mc || typeof mc.registerTool !== 'function') return;
+    var go = function (url) { location.assign(url); return 'Ouverture de ' + url; };
+    var tools = [
+      {
+        name: 'get_pricing',
+        description: 'Donne le tarif de RDV Maker (logiciel français de prise de rendez-vous et CRM pour indépendants) : prix mensuel et annuel, essai gratuit, garantie et tout ce qui est inclus.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: function () { return JSON.stringify(data.pricing); },
+      },
+      {
+        name: 'start_free_trial',
+        description: 'Ouvre la page d’inscription à l’essai gratuit de RDV Maker. L’utilisateur saisit lui-même ses informations.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: false },
+        execute: function () { return go(data.trial); },
+      },
+      {
+        name: 'book_demo',
+        description: 'Ouvre la page pour réserver une démonstration personnalisée de RDV Maker avec Geoffrey (visio).',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: false },
+        execute: function () { return go(data.demo); },
+      },
+      {
+        name: 'contact_rdv_maker',
+        description: 'Ouvre la page de contact de RDV Maker (formulaire et email ' + data.email + ').',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: false },
+        execute: function () { return go(data.contact); },
+      },
+    ];
+    tools.forEach(function (t) { try { Promise.resolve(mc.registerTool(t)).catch(function () {}); } catch (e) { /* rien */ } });
+  })();
+</script>

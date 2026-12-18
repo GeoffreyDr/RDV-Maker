@@ -1,8 +1,11 @@
 ---
 import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserrat800 from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import AgentTools from '../components/AgentTools.astro';
 import ContactModal from '../components/ContactModal.astro';
 import TrialModal from '../components/TrialModal.astro';
 import Icon from '../components/Icon.astro';
@@ -62,6 +65,9 @@ const ld = [org, webSite, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://images.leadconnectorhq.com" />
+    <link rel="preconnect" href="https://embed-ssl.wistia.com" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat800} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content={/^\/blog\/.+/.test(Astro.url.pathname) ? "article" : "website"} />
     <meta property="og:locale" content={site.locale} />
@@ -110,6 +116,7 @@ const ld = [org, webSite, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <ContactModal />
     <TrialModal />
     <CookieBanner />
+    <AgentTools />
 
     <script>
       // Barre CTA mobile : apparaît après le premier écran

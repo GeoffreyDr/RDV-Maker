@@ -1,15 +1,31 @@
 ---
-/* Lecteur Wistia officiel : vraie miniature (et miniature animée si elle est réglée dans Wistia).
-   Les scripts se chargent quand le lecteur approche de l'écran ; tout de suite si `eager`. */
+/* Vidéo Wistia en « façade » : la page n'affiche que la vraie miniature et un bouton lecture.
+   Le lecteur Wistia (≈ 2,5 Mo de scripts + le flux vidéo) ne se charge qu'au clic,
+   et ses scripts sont préchargés au survol ou au premier toucher pour que la lecture démarre vite.
+   `eager` : vidéo du haut de page → miniature chargée en priorité (LCP). */
+import { wistiaThumb } from '../data/wistiaThumbs';
 interface Props { id: string; title: string; eager?: boolean; class?: string }
 const { id, title, eager = false, class: cls } = Astro.props;
 ---
-<div class:list={['wistia-box relative aspect-video w-full overflow-hidden bg-night', cls]} data-wistia-lazy={id} data-eager={eager ? '1' : undefined} style={`--swatch:url(https://fast.wistia.com/embed/medias/${id}/swatch)`}>
-  <wistia-player media-id={id} aspect="1.7777777777777777" title={title} class="absolute inset-0 block size-full"></wistia-player>
+<div class:list={['wistia-box group relative aspect-video w-full overflow-hidden bg-night', cls]} data-wistia-facade={id} data-title={title}>
+  <img
+    src={wistiaThumb(id, 960)}
+    srcset={`${wistiaThumb(id, 480)} 480w, ${wistiaThumb(id, 960)} 960w, ${wistiaThumb(id, 1280)} 1280w`}
+    sizes="(min-width: 1024px) 600px, 100vw"
+    alt=""
+    width="960"
+    height="540"
+    class="absolute inset-0 size-full object-cover"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+  <button type="button" class="absolute inset-0 grid place-items-center bg-black/10 transition-colors hover:bg-black/0 focus-visible:outline-none" aria-label={`Lire la vidéo : ${title}`} data-track="video_play" data-loc={id}>
+    <span class="grid size-16 place-items-center rounded-full bg-brand text-white shadow-lg ring-4 ring-white/40 transition-transform group-hover:scale-110 sm:size-20">
+      <svg viewBox="0 0 24 24" class="ml-1 size-7 sm:size-8" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.3A1 1 0 0 0 8 5.14Z"/></svg>
+    </span>
+  </button>
 </div>
-<style is:global>
-  .wistia-box wistia-player:not(:defined) { background: center / cover no-repeat var(--swatch); filter: blur(5px); }
-</style>
 <script>
   const loaded = new Set<string>();
   const add = (src: string, module = false) => {
@@ -19,17 +35,41 @@ const { id, title, eager = false, class: cls } = Astro.props;
     s.src = src; s.async = true; if (module) s.type = 'module';
     document.head.appendChild(s);
   };
-  const load = (el: HTMLElement) => {
+  const warm = (id: string) => {
     add('https://fast.wistia.com/player.js');
-    add(`https://fast.wistia.com/embed/${el.dataset.wistiaLazy}.js`, true);
+    add(`https://fast.wistia.com/embed/${id}.js`, true);
   };
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target as HTMLElement); io!.unobserve(e.target); } }), { rootMargin: '600px' })
-    : null;
-  const scan = () => document.querySelectorAll<HTMLElement>('[data-wistia-lazy]').forEach((el) => {
-    if (el.dataset.eager || !io) load(el); else io.observe(el);
+  const play = (box: HTMLElement) => {
+    const id = box.dataset.wistiaFacade!;
+    if (box.dataset.playing) return;
+    box.dataset.playing = '1';
+    warm(id);
+    const p = document.createElement('wistia-player');
+    p.setAttribute('media-id', id);
+    p.setAttribute('aspect', '1.7777777777777777');
+    p.setAttribute('autoplay', '');
+    p.setAttribute('title', box.dataset.title || '');
+    p.className = 'absolute inset-0 block size-full';
+    box.appendChild(p);
+    box.querySelector('button')?.remove();
+    customElements.whenDefined('wistia-player').then(() => {
+      // La lecture auto peut être refusée par le navigateur : le lecteur reste alors prêt, un clic suffit.
+      setTimeout(() => { try { (p as any).play?.(); } catch { /* rien */ } }, 300);
+    });
+  };
+  const bind = () => document.querySelectorAll<HTMLElement>('[data-wistia-facade]:not([data-bound])').forEach((box) => {
+    box.dataset.bound = '1';
+    const id = box.dataset.wistiaFacade!;
+    const pre = () => warm(id);
+    box.addEventListener('pointerenter', pre, { once: true });
+    box.addEventListener('touchstart', pre, { once: true, passive: true });
+    box.addEventListener('focusin', pre, { once: true });
+    box.querySelector('button')?.addEventListener('click', () => play(box));
   });
-  scan();
-  // Lecteurs ajoutés plus tard (version longue d'un cas client)
-  document.addEventListener('wistia:add', scan);
+  bind();
+  // Lecteurs ajoutés plus tard (version longue d'un cas client) : lecture directe, l'utilisateur a déjà cliqué.
+  document.addEventListener('wistia:add', () => {
+    document.querySelectorAll<HTMLElement>('[data-wistia-lazy]').forEach((el) => warm(el.dataset.wistiaLazy!));
+    bind();
+  });
 </script>
