@@ -16,3 +16,5 @@
 # Ancien sitemap déclaré dans Search Console + ancienne page cookies
 /sitemap.xml                      /sitemap-index.xml    301
 /politique-de-cookies-ue          /cookies/             301
+# Ancienne page de bienvenue de la plateforme (après paiement de l'essai) → nouvelle page du site — 18/12/2026
+/bienvenue-dans-rdvmaker          /bienvenue/           301

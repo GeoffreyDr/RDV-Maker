@@ -37,7 +37,7 @@
   };
   const loadScript = (src: string) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
 
-  let loaded = { analytics: false, ads: false };
+  let loaded = { analytics: false, ads: false, conversion: false };
   const apply = (c: Consent) => {
     const w = window as any;
     if (c.analytics && cfg.ga4 && !loaded.analytics) {
@@ -56,6 +56,11 @@
       loadScript('https://connect.facebook.net/fr_FR/fbevents.js');
       w.fbq('init', cfg.pixel);
       w.fbq('track', 'PageView');
+      if (cfg.conversion === 'trial') w.fbq('track', 'StartTrial', { currency: 'EUR', value: 0 });
+    }
+    if (c.analytics && cfg.conversion === 'trial' && !loaded.conversion) {
+      loaded.conversion = true;
+      w.gtag?.('event', 'sign_up', { method: 'essai_gratuit' });
     }
   };
   const store = (c: Consent) => {

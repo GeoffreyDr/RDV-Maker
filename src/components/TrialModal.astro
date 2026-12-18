@@ -7,6 +7,7 @@ const reassure = [
   { i: 'card', t: '0 € aujourd’hui', d: `Ta carte est demandée, mais rien n’est prélevé avant le ${pricing.trialDays + 1}e jour.` },
   { i: 'clock', t: 'Sans engagement', d: 'Tu annules en un clic depuis ton compte, quand tu veux.' },
   { i: 'shield', t: `Remboursé pendant ${pricing.refundDays} jours`, d: 'Même après le premier paiement, sans avoir à te justifier.' },
+  { i: 'users', t: 'Session découverte offerte', d: 'Un tour de la plateforme en visio avec Geoffrey : il te montre où tout se passe et comment t’en servir.' },
   { i: 'play', t: 'Démarrage rapide inclus', d: 'Des vidéos courtes pour tout mettre en place, pas à pas.' },
 ];
 ---
@@ -44,14 +45,17 @@ const reassure = [
       const w = window as any; if (typeof w.gtag === 'function') w.gtag('event', 'trial_modal_open');
     };
     dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    // Sur mobile, le bon de commande s'ouvre en pleine page : un formulaire qui défile dans une modale
+    // (défilement imbriqué, bandeau fixe) empêche d'atteindre le bouton de paiement.
+    const small = () => window.matchMedia('(max-width: 767px)').matches;
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('a[data-track="cta_trial_click"]') as HTMLAnchorElement | null;
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || small()) return;
       e.preventDefault(); open(a.href);
     });
     dlg.querySelector('[data-trial-close]')?.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.querySelector('[data-trial-direct]')?.setAttribute('target', '_blank');
-    if (location.hash === '#essai') open();
+    if (location.hash === '#essai') { if (small()) location.assign(frame.dataset.src!); else open(); }
   }
 </script>

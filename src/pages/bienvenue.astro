@@ -1,0 +1,112 @@
+---
+/* Page de bienvenue après la souscription (redirection du bon de commande de l'essai gratuit).
+   Remplace l'ancienne page « bienvenue-dans-rdvmaker » de la plateforme (301 dans _redirects).
+   Le bon de commande s'ouvre dans la modale d'essai : cette page sort de l'iframe pour s'afficher en pleine page. */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { links, company } from '../config/site';
+import { media } from '../data/media';
+
+const youtubeId = 'hIWVrDwAsIQ';
+const steps = [
+  { i: 'mail', t: 'Ouvre l’email avec tes accès', d: 'Tu viens de recevoir tes identifiants de connexion. Rien dans ta boîte de réception ? Regarde dans tes spams ou tes promotions.' },
+  { i: 'play', t: 'Regarde la vidéo de bienvenue', d: 'Deux minutes pour savoir par où commencer et ce qui t’attend dans ton compte.' },
+  { i: 'calendar', t: 'Réserve ta session découverte offerte', d: 'On fait le tour de la plateforme ensemble en visio : je te montre où tout se passe et comment t’en servir.' },
+];
+---
+<Base title="Bienvenue dans RDV Maker" description="Ton abonnement RDV Maker est actif : tes prochaines étapes." noindex>
+  <script is:inline>
+    // Le bon de commande est ouvert dans une modale (iframe) : on affiche la bienvenue en pleine page.
+    if (window.self !== window.top) { try { window.top.location.replace(window.location.href); } catch (e) { /* rien */ } }
+    // Conversion envoyée à GA4 / Meta par le bandeau cookies, seulement si la personne a donné son accord.
+    window.__RDVM = Object.assign(window.__RDVM || {}, { conversion: 'trial' });
+  </script>
+
+  <section class="relative overflow-hidden bg-peach-50">
+    <div class="wrap py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl sm:text-center">
+        <p class="kicker sm:justify-center"><Icon name="sparkles" size={16} /> Abonnement activé</p>
+        <h1 class="h-page">Bienvenue dans RDV Maker&nbsp;!</h1>
+        <p class="lead mt-5">Ton compte est prêt. Voici les trois choses à faire maintenant pour bien démarrer.</p>
+        <p class="mt-6 inline-flex items-start gap-2 rounded-2xl bg-white px-4 py-3 text-left font-semibold text-brand-700 shadow-sm ring-1 ring-brand/20 sm:items-center">
+          <Icon name="mail" size={20} /> Tes accès sont partis par email. Vérifie tes spams si tu ne les vois pas.
+        </p>
+      </div>
+
+      <ol class="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class="card flex gap-4 bg-white p-5 sm:p-6 md:flex-col">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-peach text-brand-700"><Icon name={s.i} size={22} /></span>
+            <span>
+              <span class="block text-sm font-bold text-brand-700">Étape {i + 1}</span>
+              <span class="mt-1 block font-display text-lg font-bold leading-snug">{s.t}</span>
+              <span class="mt-2 block text-[15px] text-muted">{s.d}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- VIDÉO DE BIENVENUE -->
+  <section class="section" id="video">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="h-section sm:text-center">Un mot de bienvenue.</h2>
+        <p class="lead mt-4 sm:text-center">Je t’explique en vidéo tes prochaines étapes.</p>
+        <div class="shot mt-8 overflow-hidden">
+          <div class="group relative aspect-video w-full overflow-hidden bg-night" data-yt={youtubeId}>
+            <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" width="480" height="360" class="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
+            <button type="button" class="absolute inset-0 grid place-items-center bg-black/10 transition-colors hover:bg-black/0" aria-label="Lire la vidéo de bienvenue" data-track="video_play" data-loc="bienvenue">
+              <span class="grid size-16 place-items-center rounded-full bg-brand text-white shadow-lg ring-4 ring-white/40 transition-transform group-hover:scale-110 sm:size-20">
+                <svg viewBox="0 0 24 24" class="ml-1 size-7 sm:size-8" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.3A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <a href={links.login} class="btn-primary" data-track="login_click" data-loc="bienvenue">Me connecter à mon compte <Icon name="login" size={20} /></a>
+          <a href="#session" class="btn-secondary">Réserver ma session découverte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SESSION DÉCOUVERTE -->
+  <section class="section bg-band" id="session">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl sm:text-center">
+        <p class="kicker sm:justify-center"><Icon name="gift" size={16} /> Offerte avec ton abonnement</p>
+        <h2 class="h-section">Ta session découverte avec moi.</h2>
+        <p class="lead mt-4">On fait un tour de la plateforme ensemble, en visio. Je te montre où tout se passe, comment t’en servir au quotidien, et je réponds à tes questions.</p>
+        <div class="mt-6 flex items-center gap-3 sm:justify-center">
+          <img src={media.geoffreyAvatar} alt="" width="48" height="48" class="size-12 rounded-full object-cover ring-4 ring-white" loading="lazy" />
+          <p class="text-left text-sm"><strong class="block text-band">Geoffrey Drouhard</strong><span class="text-band-muted">Fondateur de RDV Maker</span></p>
+        </div>
+      </div>
+      <div class="mx-auto mt-10 max-w-[1100px] overflow-hidden rounded-3xl bg-white p-2 shadow-sm sm:p-4">
+        <iframe src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_bienvenue" allow="payment" title="Calendrier de réservation de la session découverte RDV Maker" scrolling="no" class="block min-h-[700px] w-full overflow-hidden border-0" loading="lazy"></iframe>
+        <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+      </div>
+      <p class="mt-4 text-center text-sm text-band-muted">Le calendrier ne s’affiche pas ? <a href={links.demoCalendar} class="font-medium underline" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="h-section">Une question en route&nbsp;?</h2>
+        <p class="lead mt-4">Depuis ton compte, la section <strong class="text-ink">Support</strong> est le moyen le plus rapide de nous joindre. Tu peux aussi écrire à <a href={`mailto:${company.email}`} class="font-semibold text-brand-700 underline">{company.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+      box.querySelector('button')?.addEventListener('click', () => {
+        const id = box.dataset.yt!;
+        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Vidéo de bienvenue RDV Maker" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="absolute inset-0 size-full border-0"></iframe>`;
+      });
+    });
+  </script>
+</Base>

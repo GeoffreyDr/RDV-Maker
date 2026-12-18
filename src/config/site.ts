@@ -79,6 +79,7 @@ export const pricing = {
     'Site web, pages de vente et blog',
     'Formations en ligne et communautés',
     'Rapports d’activité',
+    'Session découverte offerte avec Geoffrey : tour de la plateforme en visio',
   ],
   extras: [
     'Assistant de support IA disponible 24 h/24, 7 j/7',
