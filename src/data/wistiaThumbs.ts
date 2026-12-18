@@ -18,5 +18,5 @@ export const wistiaThumbs: Record<string, string> = {
 
 export const wistiaThumb = (id: string, w: number) => {
   const h = wistiaThumbs[id];
-  return h ? `https://embed-ssl.wistia.com/deliveries/${h}.webp?image_crop_resized=${w}x${Math.round((w * 9) / 16)}` : `https://fast.wistia.com/embed/medias/${id}/swatch`;
+  return h ? `/vthumb/${h}-${w}.webp` : `https://fast.wistia.com/embed/medias/${id}/swatch`;
 };

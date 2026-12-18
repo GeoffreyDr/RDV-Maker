@@ -10,7 +10,7 @@ const { id, title, eager = false, class: cls, sizes = '(min-width: 768px) 33vw, 
 <div class:list={['wistia-box group relative aspect-video w-full overflow-hidden bg-night', cls]} data-wistia-facade={id} data-title={title}>
   <img
     src={wistiaThumb(id, 640)}
-    srcset={`${wistiaThumb(id, 320)} 320w, ${wistiaThumb(id, 480)} 480w, ${wistiaThumb(id, 640)} 640w, ${wistiaThumb(id, 960)} 960w, ${wistiaThumb(id, 1280)} 1280w`}
+    srcset={`${wistiaThumb(id, 320)} 320w, ${wistiaThumb(id, 480)} 480w, ${wistiaThumb(id, 640)} 640w, ${wistiaThumb(id, 800)} 800w, ${wistiaThumb(id, 960)} 960w, ${wistiaThumb(id, 1280)} 1280w`}
     sizes={sizes}
     alt=""
     width="960"

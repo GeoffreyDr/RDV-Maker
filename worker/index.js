@@ -16,6 +16,18 @@ const HOP_BY_HOP = ['connection', 'keep-alive', 'proxy-connection', 'transfer-en
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Miniatures des vidéos Wistia servies depuis www.rdvmaker.io (même origine : pas de connexion de plus,
+    // affichage plus rapide de la vidéo du haut de page). /vthumb/<empreinte>-<largeur>.webp, mises en cache 30 jours.
+    const vt = url.pathname.match(/^\/vthumb\/([a-f0-9]{32})-(\d{3,4})\.webp$/);
+    if (vt) {
+      const w = Math.min(1280, Math.max(160, Number(vt[2])));
+      const src = `https://embed-ssl.wistia.com/deliveries/${vt[1]}.webp?image_crop_resized=${w}x${Math.round((w * 9) / 16)}`;
+      const r = await fetch(src, { cf: { cacheEverything: true, cacheTtl: 2592000 } });
+      if (!r.ok) return new Response('Introuvable', { status: 404 });
+      return new Response(r.body, { headers: { 'content-type': 'image/webp', 'cache-control': 'public, max-age=2592000, immutable' } });
+    }
+
     const origin = env.GHL_ORIGIN; // ex. "pages.rdvmaker.io"
     if (!origin) return env.ASSETS.fetch(new Request(new URL('/404', url), request));
 
