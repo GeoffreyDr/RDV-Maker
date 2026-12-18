@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import CalendarEmbed from '../components/CalendarEmbed.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Quote from '../components/Quote.astro';
 import Faq from '../components/Faq.astro';
@@ -253,12 +254,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'M
         </ul>
       </div>
       <div class="overflow-hidden rounded-3xl border border-line bg-white">
-        <iframe src={links.servicesCalendar} id="2Q25UNmS1fWgyCTPy2gW_1734370000001" allow="payment" title="Calendrier du premier échange" scrolling="no" class="block min-h-[760px] w-full overflow-hidden border-0"></iframe>
+        <CalendarEmbed src={links.servicesCalendar} id="2Q25UNmS1fWgyCTPy2gW_1734370000001" title="Calendrier du premier échange" class="block min-h-[760px] w-full overflow-hidden border-0" />
         <p class="p-4 text-center text-sm text-muted">Le calendrier ne s’affiche pas ? <a href={links.servicesCalendar} class="font-medium text-brand-700 underline" data-track="cta_services_click" data-loc="services_fallback">Ouvre-le dans un nouvel onglet</a>.</p>
       </div>
     </div>
   </section>
-  <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
 
   <Faq items={faq} />
 

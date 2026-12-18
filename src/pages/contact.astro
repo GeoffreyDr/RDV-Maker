@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import CalendarEmbed from '../components/CalendarEmbed.astro';
 import { company, links } from '../config/site';
 ---
 <Base title="Contact et démonstration" description={`Réserve une démonstration de RDV Maker ou écris-nous. Réponse sous ${company.responseTime}. ${company.email}, ${company.phone}.`} crumbs={[{ name: 'Contact', href: '/contact/' }]}>
@@ -13,8 +14,7 @@ import { company, links } from '../config/site';
           <h2 class="text-2xl">Réserver une démonstration</h2>
           <p class="mt-2 text-muted">Choisis le créneau qui t’arrange.</p>
         </div>
-        <iframe src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_1734370000000" allow="payment" title="Calendrier de réservation d’une démonstration RDV Maker" scrolling="no" class="block min-h-[760px] w-full overflow-hidden border-0"></iframe>
-        <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+        <CalendarEmbed src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_1734370000000" title="Calendrier de réservation d’une démonstration RDV Maker" class="block min-h-[760px] w-full overflow-hidden border-0" />
         <p class="p-4 text-center text-sm text-muted">Le calendrier ne s’affiche pas ? <a href={links.demoCalendar} class="font-medium text-brand-700 underline" data-track="cta_demo_click" data-loc="contact_fallback" data-pass>Ouvre-le dans un nouvel onglet</a>.</p>
       </div>
       <div class="space-y-6">

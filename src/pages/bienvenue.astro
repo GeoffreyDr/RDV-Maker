@@ -4,6 +4,7 @@
    Le bon de commande s'ouvre dans la modale d'essai : cette page sort de l'iframe pour s'afficher en pleine page. */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import CalendarEmbed from '../components/CalendarEmbed.astro';
 import { links, company } from '../config/site';
 import { media } from '../data/media';
 
@@ -85,8 +86,7 @@ const steps = [
         </div>
       </div>
       <div class="mx-auto mt-10 max-w-[1100px] overflow-hidden rounded-3xl bg-white p-2 shadow-sm sm:p-4">
-        <iframe src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_bienvenue" allow="payment" title="Calendrier de réservation de la session découverte RDV Maker" scrolling="no" class="block min-h-[700px] w-full overflow-hidden border-0" loading="lazy"></iframe>
-        <script is:inline src="https://link.rdvmaker.io/js/form_embed.js" type="text/javascript"></script>
+        <CalendarEmbed src={links.demoCalendar} id="mo6NHUrUQvqCKzAGkxDg_bienvenue" title="Calendrier de réservation de la session découverte RDV Maker" class="block min-h-[700px] w-full overflow-hidden border-0" />
       </div>
       <p class="mt-4 text-center text-sm text-band-muted">Le calendrier ne s’affiche pas ? <a href={links.demoCalendar} class="font-medium underline" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a>.</p>
     </div>
