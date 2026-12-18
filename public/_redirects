@@ -10,3 +10,9 @@
 /fonctionnalites/paiements-devis-factures/  /fonctionnalites/paiements-devis-contrats/  301
 # Ancien tunnel de démo remplacé par la page /demo/ du site (17/12/2026)
 /ta-demonstration-rdvmaker        /demo/                301
+# Ancienne page d'accueil de la plateforme encore servie par le relais (doublon de l'accueil) — 18/12/2026
+/home                             /                     301
+/rdv-maker                        /                     301
+# Ancien sitemap déclaré dans Search Console + ancienne page cookies
+/sitemap.xml                      /sitemap-index.xml    301
+/politique-de-cookies-ue          /cookies/             301
