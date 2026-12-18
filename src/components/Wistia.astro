@@ -4,14 +4,14 @@
    et ses scripts sont préchargés au survol ou au premier toucher pour que la lecture démarre vite.
    `eager` : vidéo du haut de page → miniature chargée en priorité (LCP). */
 import { wistiaThumb } from '../data/wistiaThumbs';
-interface Props { id: string; title: string; eager?: boolean; class?: string }
-const { id, title, eager = false, class: cls } = Astro.props;
+interface Props { id: string; title: string; eager?: boolean; class?: string; sizes?: string }
+const { id, title, eager = false, class: cls, sizes = '(min-width: 768px) 33vw, 86vw' } = Astro.props;
 ---
 <div class:list={['wistia-box group relative aspect-video w-full overflow-hidden bg-night', cls]} data-wistia-facade={id} data-title={title}>
   <img
-    src={wistiaThumb(id, 960)}
-    srcset={`${wistiaThumb(id, 480)} 480w, ${wistiaThumb(id, 960)} 960w, ${wistiaThumb(id, 1280)} 1280w`}
-    sizes="(min-width: 1024px) 600px, 100vw"
+    src={wistiaThumb(id, 640)}
+    srcset={`${wistiaThumb(id, 320)} 320w, ${wistiaThumb(id, 480)} 480w, ${wistiaThumb(id, 640)} 640w, ${wistiaThumb(id, 960)} 960w, ${wistiaThumb(id, 1280)} 1280w`}
+    sizes={sizes}
     alt=""
     width="960"
     height="540"
